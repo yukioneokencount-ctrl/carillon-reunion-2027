@@ -18,10 +18,11 @@
 
   <h2 id="status">LINE接続確認中...</h2>
   <p id="message"></p>
-
   <button id="login" hidden>LINEログイン</button>
 
   <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxBhy3GzNlNXMW6sjMt9zaDhFy-Htcm0zfFT1bmPJo1nety9JA91MO0TCwiZAPX9WJD/exec";
+
     async function main() {
       const status = document.getElementById("status");
       const message = document.getElementById("message");
@@ -47,11 +48,37 @@
         }
 
         status.textContent = "LINEログイン成功！";
-        message.textContent = "本人登録機能の接続準備OK";
+        message.textContent = "サーバー認証中...";
+
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=UTF-8"
+          },
+          body: JSON.stringify({
+            idToken: token
+          }),
+          redirect: "follow",
+          credentials: "omit"
+        });
+
+        if (!response.ok) {
+          throw new Error("API接続失敗");
+        }
+
+        const result = await response.json();
+
+        if (result.ok === true) {
+          status.textContent = "サーバー認証成功！";
+          message.textContent = "LINEアカウントの認証が完了しました";
+        } else {
+          status.textContent = "サーバー認証失敗";
+          message.textContent = result.message;
+        }
 
       } catch (error) {
         status.textContent = "接続エラー";
-        message.textContent = error.code || "初期化失敗";
+        message.textContent = error.message || "認証処理失敗";
       }
     }
 
