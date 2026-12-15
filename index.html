@@ -1,15 +1,62 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CARILLON REUNION 2027</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 </head>
-<body style="background:#479BCB;color:white;text-align:center;padding:40px;font-family:sans-serif;">
+
+<body style="background:#479BCB;color:white;text-align:center;padding:30px;font-family:sans-serif;">
+
   <h1>CARILLON<br>REUNION 2027</h1>
   <p>WE ARE THE 26TH GENERATION.</p>
   <p>26回生 同窓会</p>
+
   <hr>
-  <p>システム接続テスト</p>
+
+  <h2 id="status">LINE接続確認中...</h2>
+  <p id="message"></p>
+
+  <button id="login" hidden>LINEログイン</button>
+
+  <script>
+    async function main() {
+      const status = document.getElementById("status");
+      const message = document.getElementById("message");
+
+      try {
+        await liff.init({
+          liffId: "2013197860-QL84Kxc8"
+        });
+
+        if (!liff.isLoggedIn()) {
+          status.textContent = "未ログイン";
+          const button = document.getElementById("login");
+          button.hidden = false;
+          button.onclick = () => liff.login();
+          return;
+        }
+
+        const token = liff.getIDToken();
+
+        if (!token) {
+          status.textContent = "IDトークン取得失敗";
+          return;
+        }
+
+        status.textContent = "LINEログイン成功！";
+        message.textContent = "本人登録機能の接続準備OK";
+
+      } catch (error) {
+        status.textContent = "接続エラー";
+        message.textContent = error.code || "初期化失敗";
+      }
+    }
+
+    main();
+  </script>
+
 </body>
 </html>
