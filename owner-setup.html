@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>CARILLON | 管理者初回登録</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6fa;color:#243b50;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}main{max-width:480px;margin:0 auto;padding:36px 20px}header{font-size:13px;font-weight:700;letter-spacing:.1em;color:#317fa9;margin-bottom:22px}section{background:white;border:1px solid #dce6ee;border-radius:18px;padding:24px}h1{font-size:24px;margin:0 0 14px}p{line-height:1.65;font-size:14px}label{display:block;font-size:13px;font-weight:700;margin:20px 0 8px}input,button{width:100%;font-size:16px;padding:14px;border-radius:10px}input{border:1px solid #b7c9d5}button{margin-top:12px;border:none;background:#243b50;color:white;font-weight:700}button:disabled{opacity:.5}#status{white-space:pre-line;overflow-wrap:anywhere}small{display:block;margin-top:18px;line-height:1.6;color:#607486}[hidden]{display:none!important}
+</style>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body><main><header>CARILLON REUNION 2027</header><section><h1>管理者 初回登録</h1><p id="status" role="status" aria-live="polite">LINE認証を確認しています…</p><form id="claim" hidden autocomplete="off"><label for="code">管理者登録コード（32桁の英数字）</label><input id="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32" required><button id="submit" type="submit">このLINEで管理者登録</button></form><small>登録コードはURL・ソースコードに記載しないでください。登録成功後はこのページを削除します。</small></section></main>
+<script>
+'use strict';
+const LIFF_ID='2013197860-QL84Kxc8';
+const API='https://script.google.com/macros/s/AKfycbxBhy3GzNlNXMW6sjMt9zaDhFy-Htcm0zfFT1bmPJo1nety9JA91MO0TCwiZAPX9WJD/exec';
+const status=document.getElementById('status'),form=document.getElementById('claim'),code=document.getElementById('code'),button=document.getElementById('submit');
+async function request(action,extra={}){
+ const idToken=liff.getIDToken();if(!idToken)throw new Error('auth');
+ const response=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,idToken,...extra}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!response.ok)throw new Error('network');return await response.json();
+}
+async function refresh(){
+ form.hidden=true;
+ const r=await request('auth');
+ if(!r.ok||!['participant','organizer','admin'].includes(r.role)||r.readOnly!==true||r.registrationEnabled!==false){status.textContent='新APIまたは公開停止状態を確認できません。登録せずに設定を確認してください。';return false;}
+ if(r.role==='admin'){status.textContent='管理者登録済み ✓\n権限：admin\n一般受付：停止中';return true;}
+ if(r.role!=='participant'){status.textContent='このアカウントでは初回登録できません。';return false;}
+ status.textContent='新API認証成功 ✓\n権限：一般ユーザー\n一般受付：停止中\n登録コードを用意してから入力してください。';form.hidden=false;return false;
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const secret=code.value.trim().toLowerCase();code.value='';if(!/^[0-9a-f]{32}$/.test(secret)){status.textContent='32桁の登録コードを入力してください。';return;}
+ if(!confirm('現在のLINEアカウントを最高管理者として登録しますか？'))return;
+ button.disabled=true;status.textContent='登録を確認しています…';
+ try{const r=await request('claimOwner',{code:secret});if(!r.ok){status.textContent='登録できませんでした。コード・有効期限・登録済み状態を確認してください。';return;}await refresh();}catch(e){form.hidden=true;status.textContent='通信結果を確認できません。ページを閉じて開き直し、権限を確認してください。';}finally{button.disabled=false;}
+});
+(async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}await refresh();}catch(e){status.textContent='認証または通信に失敗しました。LINEからページを開き直してください。';}})();
+</script></body></html>
