@@ -109,6 +109,20 @@ body:has(#photo45ReportDialog[open]){overflow:hidden}
 #notice47Public .ops-record{white-space:pre-wrap}
 #notice47Admin .primary,#album46Admin .primary{text-align:center;min-height:48px}
 #notice47Summary{padding:12px;background:#eaf6fc;color:#205777;border-radius:10px;font-weight:800;line-height:1.6;white-space:pre-line}
+/* STEP48 live UI; rehearsal screens remain restricted to read-only owner preview. */
+.live48-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.live48-actions button{margin:0;min-height:48px;text-align:center;padding:10px 6px}
+.live48-panel{margin:16px 0;padding:14px;border:1px solid #d7e1e7;border-radius:12px;background:#fff;scroll-margin-top:12px}
+.live48-panel h3{margin:6px 0 12px}.live48-panel .primary{text-align:center;min-height:48px}.live48-panel .primary:disabled{opacity:.5}
+.live48-note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6}
+.live48-notice{white-space:pre-wrap;overflow-wrap:anywhere}
+.live48-dialog{box-sizing:border-box;width:min(440px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto;padding:18px;border:1px solid #d7e1e7;border-radius:18px;background:#fff;color:var(--ink);overflow:auto}
+.live48-dialog::backdrop{background:rgba(19,37,53,.70)}.live48-dialog h3{margin:0 0 12px}.live48-dialog .primary{text-align:center;margin-top:10px;min-height:50px}.live48-dialog .primary:disabled{opacity:.45}
+body:has(.live48-dialog[open]){overflow:hidden}
+#live48QRCanvas{width:min(250px,100%);height:auto;aspect-ratio:1;image-rendering:pixelated;background:white}
+#live48QRToken{overflow-wrap:anywhere;font-size:11px}
+#live48RoleList select,#live48Candidates{width:100%}
+#live48ReceiptMessage[data-ok=true]{color:#226344;background:#e6f5ed;padding:10px;border-radius:9px}
+.live48-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style></head><body>
 <div id="gate" class="gate"><div><strong>WE ARE THE 26TH GENERATION.</strong><h1>CARILLON<br>REUNION 2027</h1><p id="gateMessage" role="status">LINEアカウントを確認しています…</p><button id="retry" class="primary" hidden>もう一度確認する</button></div></div>
 <div id="app" class="app" hidden><header class="top"><span>CARILLON REUNION 2027</span><span id="previewBadge" class="preview">管理者プレビュー</span></header><div id="connection" class="status" role="status" hidden></div><div id="draft40Banner" class="draft40banner" hidden>管理者専用：設定の表示プレビュー中（未公開・未保存） <button type="button" id="draft40Exit" class="secondary-btn">実データの表示に戻す</button></div>
@@ -127,7 +141,25 @@ body:has(#photo45ReportDialog[open]){overflow:hidden}
 <dialog id="photo45ReportDialog" aria-labelledby="photo45ReportTitle"><h3 id="photo45ReportTitle">写真を通報する</h3><p id="photo45Target"></p><form id="photo45ReportForm"><label for="photo45Reason">理由</label><select id="photo45Reason" required><option value="">選択してください</option><option>本人の掲載許可がない</option><option>不適切な内容</option><option>同窓会と関係がない</option><option>その他</option></select><label for="photo45Detail">詳細（任意）</label><textarea id="photo45Detail" maxlength="200" placeholder="幹事だけが確認します"></textarea><button class="primary" type="submit">幹事に通報（練習）</button><button id="photo45Cancel" class="secondary-btn" type="button">戻る</button></form></dialog>
 </div></details></div><div class="panel" id="photoShare"><h3>写真共有</h3><p id="photoText">準備中。公開後にご案内します。</p><a id="photoLink" class="link" hidden rel="noopener noreferrer" target="_blank">写真共有ページを開く</a><details id="album46Public" hidden><summary>写真アルバムの参加者画面（練習）</summary><div id="album46Card"><h3>思い出の写真</h3><p id="album46PublicStatus"></p><a id="album46Link" class="link" hidden target="_blank" rel="noopener noreferrer">アルバムを開く（設定見本）</a></div><p class="small">開催後に公開する画面の見本です。本番データには反映されません。</p></details></div><div class="panel" id="lottery"><div class="kicker">LOTTERY</div><h3>大抽選会</h3><p>詳細は今後のお知らせをご確認ください。</p><details id="lot43PublicPreview" hidden><summary>参加者画面を試す（管理者専用）</summary><p class="small">当日に公開する画面の見本です。受付完了で自動エントリーされます。</p><div class="settings40"><label for="lot43Person">練習用の参加者</label><select id="lot43Person"></select><p id="lot43EntryState" role="status"></p><div id="lot43OwnWin" class="lot43-show" hidden><p class="lot43-eyebrow">CONGRATULATIONS!</p><h2>当選おめでとう！</h2><p id="lot43OwnPrize" class="lot43-prize"></p></div><details class="setting-block"><summary>景品一覧を見る</summary><div id="lot43PublicPrizes"></div></details></div></details></div></div></div>
 <div id="notices" data-page hidden><header class="subhead"><p>NEWS & UPDATES</p><h1>お知らせ</h1></header><div class="section" id="notice47Public" hidden><div class="panel"><h3>お知らせ・通知の確認（練習）</h3><p class="small">架空の参加者だけに表示するお知らせの見本です。</p><div class="settings40"><label for="notice47Person">練習用の参加者</label><select id="notice47Person"></select></div><div id="notice47Inbox"></div></div></div><div class="section" id="allNotices"></div></div>
-<div id="mypage" data-page hidden><header class="subhead"><p>MY PAGE</p><h1>マイページ</h1></header><div class="section"><div class="panel"><span id="role" class="pill">LINE認証済み</span><h3 style="margin-top:12px">本人登録</h3><div id="profile"><p>登録状況を確認中…</p></div><button id="startRegistration" class="primary" hidden>本人登録・参加希望アンケート　›</button><p class="small">上の登録状況は実データです。下の正式申込プレビューとは別です。</p><button class="secondary-btn" id="openFormalPreview" hidden>正式参加申込を試す　›</button></div><div id="registrationPanel" class="panel reg-form" hidden><div class="kicker">REGISTRATION</div><h3>本人登録・参加希望アンケート</h3><div class="reg-preview" id="regPreview">管理者プレビュー：入力・確認・完了画面を試せます。実際の申請は送信されません。</div><div id="regEntry"><p class="reg-step">STEP 1 / 3　区分選択</p><p>あなたはどちらですか？</p><div class="reg-choice"><button type="button" id="chooseAlumni" aria-pressed="false">卒業生<br><small>26期生の方</small></button><button type="button" id="chooseTeacher" aria-pressed="false">先生<br><small>お世話になった先生方</small></button></div><form id="regForm" hidden><p class="reg-step">STEP 2 / 3　本人情報・参加希望</p><fieldset id="alumniFields" disabled><label class="form-label" for="regClass">卒業時のクラス<span class="required">必須</span></label><select id="regClass" required><option value="">選択してください</option><option value="1">1組</option><option value="2">2組</option><option value="3">3組</option><option value="4">4組</option><option value="5">5組</option><option value="6">6組</option></select><label class="form-label" for="oldName">卒業時の氏名<span class="required">必須</span></label><input type="text" id="oldName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="currentName">現在の氏名（変更がある場合）</label><input type="text" id="currentName" maxlength="80" autocomplete="off" placeholder="任意"></fieldset><fieldset id="teacherFields" disabled hidden><label class="form-label" for="teacherName">お名前<span class="required">必須</span></label><input type="text" id="teacherName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="teacherDetail">当時の担当クラス・教科・部活動など</label><input type="text" id="teacherDetail" maxlength="200" autocomplete="off" placeholder="任意"></fieldset><fieldset><legend class="form-label">参加希望<span class="required">必須</span></legend><p class="small">現時点でのご希望をお聞かせください。正式な参加申込ではありません。</p><div class="choices"><label class="attend-yes"><input type="radio" name="attendance" value="参加希望" required>参加希望</label><label class="attend-maybe"><input type="radio" name="attendance" value="検討中">検討中</label><label class="attend-no"><input type="radio" name="attendance" value="不参加希望">不参加希望</label></div></fieldset><label class="form-label" for="regComment">その他ご意見・ご要望（任意）</label><textarea id="regComment" maxlength="1000" placeholder="ご自由にご記入ください"></textarea><p class="small">入力内容は本人確認・同窓会の運営に使用します。本人確認後に登録が完了します。</p><button class="primary" type="submit">入力内容を確認する　›</button></form></div><div id="regReview" hidden><p class="reg-step">STEP 3 / 3　入力内容の確認</p><dl id="regReviewFields" class="kv reg-review"></dl><p class="small">入力内容に誤りがないかご確認ください。</p><button type="button" class="primary" id="regSubmit">テスト申請する（送信なし）</button><button type="button" class="secondary-btn" id="regEdit">入力内容を修正する</button></div><div id="regDone" hidden><h3 id="regDoneTitle">テスト申請完了！</h3><p id="regDoneText">実際の名簿や申請データには何も保存していません。</p><button type="button" id="regAgain" class="secondary-btn">もう一度試す</button></div><p id="regMessage" class="reg-message" role="status" hidden></p><button type="button" id="regClose" class="secondary-btn">マイページに戻る</button></div><div id="formalPanel" class="panel reg-form" hidden><div class="kicker">ATTENDANCE / MY TICKET</div><h3>正式参加申込</h3><div class="reg-preview">管理者プレビュー：以下はすべて架空の登録・料金・規約です。申込・キャンセル・入金処理は送信されません。</div><label class="form-label" for="formalDemoCategory">参加区分（テスト用）</label><select id="formalDemoCategory"><option value="alumni">卒業生（10,000円）</option><option value="teacherFree">先生（無料招待）</option><option value="teacherPaid">先生（5,000円）</option></select><label class="form-label" for="formalDemoState">受付状況（テスト用）</label><select id="formalDemoState"><option value="open">正式申込受付中</option><option value="closed">正式申込受付停止中</option><option value="pending">本人登録承認待ち</option><option value="unconfirmed">参加費未確定</option><option value="cancelOnly">申込終了・取消期限内（参加済み）</option><option value="late">キャンセル期限終了（参加済み）</option><option value="paid">入金済み・取消期限内（参加済み）</option></select><div class="ticket-preview"><span class="pill" id="formalDemoBadge">未回答</span><h3 id="formalDemoTitle" class="current-status" role="status">出欠未回答</h3><p class="status-time" id="formalStatusTime">テスト状態：未更新</p><dl id="formalDemoFields" class="kv"></dl><p id="formalDemoHint" class="small"></p></div><div id="formalDemoForm" hidden><h3>出欠の回答</h3><div class="choices"><label class="attend-yes"><input type="radio" name="formalChoice" value="参加">参加する</label><label class="attend-no"><input type="radio" name="formalChoice" value="不参加">参加しない</label></div><div class="policy-demo"><b>参加条件・キャンセル規約（サンプル）</b><p>実際の支払い方法・キャンセル期限・キャンセル料・返金条件は未確定です。この画面では、期限内の取消と期限後の問い合わせの流れのみを試せます。実際の規約が確定するまで正式受付は開始しません。</p></div><label class="check-agree"><input type="checkbox" id="formalAgree">上記のサンプル条件を確認しました</label><button class="primary" type="button" id="formalReviewBtn">回答内容を確認　›</button></div><div id="formalConfirmPanel" hidden><h3 id="formalConfirmTitle">申込内容の確認</h3><dl class="kv" id="formalConfirmFields"></dl><div id="cancelWarning" class="cancel-warning" hidden><strong>まだキャンセルされていません。</strong><p>確定すると、正式出欠が不参加になり、参加チケットは無効になります。入金済みの場合の返金・キャンセル料は実際の規約に従います。</p><label class="check-agree"><input type="checkbox" id="cancelAgree">参加を取り消すことを確認しました。</label></div><button class="primary" id="formalConfirmBtn" type="button">テスト確定（送信なし）</button><button class="secondary-btn" id="formalBackBtn" type="button">戻る</button></div><div id="ticketPreview" class="ticket-demo" hidden><div class="kicker">CARILLON REUNION 2027</div><h3>参加チケット</h3><p>2027.12.30 THU</p><div class="qr41ticket"><span class="qr41tag">TEST TICKET / 練習専用</span><img id="qr41Personal" alt="受付練習用QRコード" width="210" height="210"><strong id="qr41PersonalCode"></strong><p class="small">架空の受付データに対応する練習用コードです。本番では使用できません。</p></div></div><details id="cancelArea" class="cancel-area" hidden><summary>参加内容の変更・キャンセルについて</summary><p class="small" id="cancelAreaHint"></p><button id="formalCancelBtn" class="cancel-link" type="button" hidden>キャンセル手続きへ進む　›</button></details><p id="formalDemoMessage" class="reg-message" role="status" hidden></p><button type="button" id="formalResetBtn" class="secondary-btn">テスト状態をリセット</button><button type="button" id="formalCloseBtn" class="secondary-btn">マイページに戻る</button></div><div id="adminPanel" class="panel" hidden><h3>管理者メニュー</h3><p>最高管理者として認証済み。現在は読み取り専用プレビューです。</p><button class="primary" id="teacherCounts">先生の登録状況を確認　›</button><p id="teacherResult" role="status"></p><button class="primary" id="openOps" type="button">運営ダッシュボード　›</button>
+<div id="mypage" data-page hidden><header class="subhead"><p>MY PAGE</p><h1>マイページ</h1></header><div class="section"><div class="panel"><span id="role" class="pill">LINE認証済み</span><h3 style="margin-top:12px">本人登録</h3><div id="profile"><p>登録状況を確認中…</p></div><button id="startRegistration" class="primary" hidden>本人登録・参加希望アンケート　›</button><p id="previewProfileNote" class="small">上の登録状況は実データです。下の正式申込プレビューとは別です。</p><button class="secondary-btn" id="openFormalPreview" hidden>正式参加申込を試す　›</button></div><div id="registrationPanel" class="panel reg-form" hidden><div class="kicker">REGISTRATION</div><h3>本人登録・参加希望アンケート</h3><div class="reg-preview" id="regPreview">管理者プレビュー：入力・確認・完了画面を試せます。実際の申請は送信されません。</div><div id="regEntry"><p class="reg-step">STEP 1 / 3　区分選択</p><p>あなたはどちらですか？</p><div class="reg-choice"><button type="button" id="chooseAlumni" aria-pressed="false">卒業生<br><small>26期生の方</small></button><button type="button" id="chooseTeacher" aria-pressed="false">先生<br><small>お世話になった先生方</small></button></div><form id="regForm" hidden><p class="reg-step">STEP 2 / 3　本人情報・参加希望</p><fieldset id="alumniFields" disabled><label class="form-label" for="regClass">卒業時のクラス<span class="required">必須</span></label><select id="regClass" required><option value="">選択してください</option><option value="1">1組</option><option value="2">2組</option><option value="3">3組</option><option value="4">4組</option><option value="5">5組</option><option value="6">6組</option></select><label class="form-label" for="oldName">卒業時の氏名<span class="required">必須</span></label><input type="text" id="oldName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="currentName">現在の氏名（変更がある場合）</label><input type="text" id="currentName" maxlength="80" autocomplete="off" placeholder="任意"></fieldset><fieldset id="teacherFields" disabled hidden><label class="form-label" for="teacherName">お名前<span class="required">必須</span></label><input type="text" id="teacherName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="teacherDetail">当時の担当クラス・教科・部活動など</label><input type="text" id="teacherDetail" maxlength="200" autocomplete="off" placeholder="任意"></fieldset><fieldset><legend class="form-label">参加希望<span class="required">必須</span></legend><p class="small">現時点でのご希望をお聞かせください。正式な参加申込ではありません。</p><div class="choices"><label class="attend-yes"><input type="radio" name="attendance" value="参加希望" required>参加希望</label><label class="attend-maybe"><input type="radio" name="attendance" value="検討中">検討中</label><label class="attend-no"><input type="radio" name="attendance" value="不参加希望">不参加希望</label></div></fieldset><label class="form-label" for="regComment">その他ご意見・ご要望（任意）</label><textarea id="regComment" maxlength="1000" placeholder="ご自由にご記入ください"></textarea><p class="small">入力内容は本人確認・同窓会の運営に使用します。本人確認後に登録が完了します。</p><button class="primary" type="submit">入力内容を確認する　›</button></form></div><div id="regReview" hidden><p class="reg-step">STEP 3 / 3　入力内容の確認</p><dl id="regReviewFields" class="kv reg-review"></dl><p class="small">入力内容に誤りがないかご確認ください。</p><button type="button" class="primary" id="regSubmit">テスト申請する（送信なし）</button><button type="button" class="secondary-btn" id="regEdit">入力内容を修正する</button></div><div id="regDone" hidden><h3 id="regDoneTitle">テスト申請完了！</h3><p id="regDoneText">実際の名簿や申請データには何も保存していません。</p><button type="button" id="regAgain" class="secondary-btn">もう一度試す</button></div><p id="regMessage" class="reg-message" role="status" hidden></p><button type="button" id="regClose" class="secondary-btn">マイページに戻る</button></div><div id="formalPanel" class="panel reg-form" hidden><div class="kicker">ATTENDANCE / MY TICKET</div><h3>正式参加申込</h3><div class="reg-preview">管理者プレビュー：以下はすべて架空の登録・料金・規約です。申込・キャンセル・入金処理は送信されません。</div><label class="form-label" for="formalDemoCategory">参加区分（テスト用）</label><select id="formalDemoCategory"><option value="alumni">卒業生（10,000円）</option><option value="teacherFree">先生（無料招待）</option><option value="teacherPaid">先生（5,000円）</option></select><label class="form-label" for="formalDemoState">受付状況（テスト用）</label><select id="formalDemoState"><option value="open">正式申込受付中</option><option value="closed">正式申込受付停止中</option><option value="pending">本人登録承認待ち</option><option value="unconfirmed">参加費未確定</option><option value="cancelOnly">申込終了・取消期限内（参加済み）</option><option value="late">キャンセル期限終了（参加済み）</option><option value="paid">入金済み・取消期限内（参加済み）</option></select><div class="ticket-preview"><span class="pill" id="formalDemoBadge">未回答</span><h3 id="formalDemoTitle" class="current-status" role="status">出欠未回答</h3><p class="status-time" id="formalStatusTime">テスト状態：未更新</p><dl id="formalDemoFields" class="kv"></dl><p id="formalDemoHint" class="small"></p></div><div id="formalDemoForm" hidden><h3>出欠の回答</h3><div class="choices"><label class="attend-yes"><input type="radio" name="formalChoice" value="参加">参加する</label><label class="attend-no"><input type="radio" name="formalChoice" value="不参加">参加しない</label></div><div class="policy-demo"><b>参加条件・キャンセル規約（サンプル）</b><p>実際の支払い方法・キャンセル期限・キャンセル料・返金条件は未確定です。この画面では、期限内の取消と期限後の問い合わせの流れのみを試せます。実際の規約が確定するまで正式受付は開始しません。</p></div><label class="check-agree"><input type="checkbox" id="formalAgree">上記のサンプル条件を確認しました</label><button class="primary" type="button" id="formalReviewBtn">回答内容を確認　›</button></div><div id="formalConfirmPanel" hidden><h3 id="formalConfirmTitle">申込内容の確認</h3><dl class="kv" id="formalConfirmFields"></dl><div id="cancelWarning" class="cancel-warning" hidden><strong>まだキャンセルされていません。</strong><p>確定すると、正式出欠が不参加になり、参加チケットは無効になります。入金済みの場合の返金・キャンセル料は実際の規約に従います。</p><label class="check-agree"><input type="checkbox" id="cancelAgree">参加を取り消すことを確認しました。</label></div><button class="primary" id="formalConfirmBtn" type="button">テスト確定（送信なし）</button><button class="secondary-btn" id="formalBackBtn" type="button">戻る</button></div><div id="ticketPreview" class="ticket-demo" hidden><div class="kicker">CARILLON REUNION 2027</div><h3>参加チケット</h3><p>2027.12.30 THU</p><div class="qr41ticket"><span class="qr41tag">TEST TICKET / 練習専用</span><img id="qr41Personal" alt="受付練習用QRコード" width="210" height="210"><strong id="qr41PersonalCode"></strong><p class="small">架空の受付データに対応する練習用コードです。本番では使用できません。</p></div></div><details id="cancelArea" class="cancel-area" hidden><summary>参加内容の変更・キャンセルについて</summary><p class="small" id="cancelAreaHint"></p><button id="formalCancelBtn" class="cancel-link" type="button" hidden>キャンセル手続きへ進む　›</button></details><p id="formalDemoMessage" class="reg-message" role="status" hidden></p><button type="button" id="formalResetBtn" class="secondary-btn">テスト状態をリセット</button><button type="button" id="formalCloseBtn" class="secondary-btn">マイページに戻る</button></div><section id="live48Survey" class="panel settings40" hidden><h3>参加希望アンケート</h3><p class="small">この回答は正式参加申込ではありません。受付期間中は変更できます。</p><label for="live48Attendance">参加希望を変更する</label><select id="live48Attendance"><option value="参加希望">参加する予定</option><option value="検討中">検討中</option><option value="不参加希望">参加しない予定</option></select><button id="live48SurveySave" class="primary" type="button">回答を保存する</button><p id="live48SurveyMsg" role="status" class="small"></p></section>
+<section id="live48Formal" class="panel settings40" hidden><h3>正式参加申込・チケット</h3><div id="live48FormalStatus"></div><p id="live48FormalMessage" class="live48-note" role="status"></p><div id="live48FormalApply" hidden><h3>参加条件</h3><p id="live48PolicyText" class="live48-notice"></p><label class="check-agree"><input id="live48FormalAgree" type="checkbox"><span>上記の条件・参加費を確認しました</span></label><button id="live48AttendYes" class="primary" type="button" disabled>参加する　›</button><button id="live48AttendNo" class="secondary-btn" type="button" disabled>参加しない</button></div>
+<div id="live48Ticket" class="qr41ticket" hidden><div class="kicker">CARILLON REUNION 2027</div><h3>参加チケット</h3><p>2027.12.30 THU</p><canvas id="live48QRCanvas" width="260" height="260" hidden aria-label="本人の受付用QRコード"></canvas><button id="live48GetQR" type="button" class="primary">受付用QRコードを表示</button><details id="live48TokenDetails" hidden><summary>読み取り用コード</summary><p id="live48QRToken"></p></details><p class="small">本人の受付に使用します。他の人には共有しないでください。</p></div>
+<details id="live48CancelArea" class="cancel-area" hidden><summary>参加内容の変更・キャンセルについて</summary><p id="live48CancelHint" class="small"></p><button id="live48Cancel" type="button" class="cancel-link" hidden>キャンセルの確認へ進む　›</button></details><button id="live48RefreshFormal" class="secondary-btn" type="button">参加状況を更新</button></section>
+<section id="live48Admin" class="panel settings40" hidden><h3>運営ダッシュボード <span class="ops-version43">STEP48</span></h3><p id="live48AdminNote" class="small"></p><div class="live48-actions"><button class="secondary-btn" type="button" data-live48="live48RosterPanel">名簿・入金</button><button class="secondary-btn" type="button" data-live48="live48PendingPanel">本人登録の承認</button><button class="primary" type="button" data-live48="live48ReceiptPanel" id="live48OpenReceipt">当日受付・QR</button><button class="secondary-btn" type="button" data-live48="live48SettingsPanel" id="live48OpenSettings">開催・募集設定</button><button class="secondary-btn" type="button" data-live48="live48NoticePanel" id="live48OpenNotices">お知らせ管理</button><button class="secondary-btn" type="button" data-live48="live48RolesPanel" id="live48OpenRoles">幹事権限</button></div>
+<p id="live48AdminMsg" class="live48-note" role="status"></p>
+<section id="live48RosterPanel" class="live48-panel" hidden><h3>名簿・参加状況・入金</h3><div id="live48Metrics" class="ops-metrics"></div><button id="live48Reload" class="secondary-btn" type="button">最新データを取得 ↻</button><label for="live48Class">クラス・区分</label><select id="live48Class"><option value="all">全体</option><option value="1">1組</option><option value="2">2組</option><option value="3">3組</option><option value="4">4組</option><option value="5">5組</option><option value="6">6組</option><option value="teacher">先生</option></select><label for="live48Search">氏名検索</label><input id="live48Search" type="search" autocomplete="off"><label for="live48Filter">絞り込み</label><select id="live48Filter"><option value="all">全員</option><option value="registered">承認済み</option><option value="formal">正式参加</option><option value="unpaid">正式参加・未入金／未確認</option></select><p id="live48RosterCount" class="small"></p><div id="live48RosterList"></div></section>
+<section id="live48PendingPanel" class="live48-panel" hidden><h3>本人登録の承認</h3><button id="live48ReloadPending" class="secondary-btn" type="button">最新データを取得 ↻</button><h3>卒業生</h3><div id="live48PendingList"></div><div id="live48TeacherPendingSection"><h3>先生（最高管理者のみ承認）</h3><div id="live48TeacherPendingList"></div></div></section>
+<section id="live48ReceiptPanel" class="live48-panel" hidden><h3>当日受付</h3><p class="small">受付確定はサーバー側で開催当日・正式参加・入金状況を確認します。</p><div class="ops-metrics" id="live48ReceiptMetrics"></div><button id="live48Scan" class="primary" type="button">カメラでQRを読み取る</button><p id="live48ReceiptMessage" class="live48-note" role="status"></p><label for="live48Input">QRコードの文字列</label><input id="live48Input" maxlength="80" autocomplete="off"><button id="live48Lookup" class="secondary-btn" type="button">コードを照合する</button><label for="live48Manual">手動で参加者を選択する</label><select id="live48Manual"></select><button id="live48ManualLookup" class="secondary-btn" type="button">選択した参加者を照合する</button><button id="live48ReceiptRefresh" class="secondary-btn" type="button">受付状況を更新</button></section>
+<section id="live48SettingsPanel" class="live48-panel" hidden><h3>開催・募集・入金設定</h3><p class="small">参加費・支払い方法・規約は実際に決まってから有効にしてください。設定は一括で保存します。</p><button id="live48SettingsRefresh" class="secondary-btn" type="button">現在の設定を取得</button><form id="live48SettingsForm" hidden>
+<div class="setting-block"><h3>開催情報</h3><label for="live48Venue">会場名</label><input id="live48Venue" maxlength="150"><label for="live48Area">会場エリア</label><input id="live48Area" maxlength="80"><label class="check-agree"><input id="live48VenueOK" type="checkbox"><span>会場を確定</span></label><label for="live48OpenTime">開宴（日本時間）</label><input id="live48OpenTime" type="datetime-local"><label for="live48EndTime">終了（日本時間）</label><input id="live48EndTime" type="datetime-local"><label class="check-agree"><input id="live48PublishEvent" type="checkbox"><span>開催情報を公開する</span></label><label for="live48AlbumUrl">開催後のアルバムURL（任意）</label><input id="live48AlbumUrl" type="url" maxlength="500"></div>
+<div class="setting-block"><h3>参加費・支払い方法</h3><label for="live48Fee">卒業生参加費（円）</label><input id="live48Fee" type="number" min="0" max="100000" step="1" required><label class="check-agree"><input id="live48FeeOK" type="checkbox"><span>卒業生の参加費を確定</span></label><label for="live48TFee">先生参加費（円・無料は0円）</label><input id="live48TFee" type="number" min="0" max="100000" step="1" required><label class="check-agree"><input id="live48TFeeOK" type="checkbox"><span>先生の参加費を確定</span></label><label for="live48PayMode">支払い方法</label><select id="live48PayMode"><option value="undecided">未定</option><option value="advance">事前払いのみ</option><option value="cash">当日現金払い</option><option value="mixed">事前払い・当日現金払い</option><option value="free">無料</option></select><p class="small">送金・返金は行いません。実際の支払いを確認して入金管理画面で記録してください。</p></div>
+<div class="setting-block"><h3>参加希望・正式申込</h3><label class="check-agree"><input id="live48SurveyOn" type="checkbox"><span>参加希望アンケート受付を開始</span></label><label for="live48FormalStart">正式受付開始（日本時間）</label><input id="live48FormalStart" type="datetime-local"><label for="live48FormalEnd">正式受付終了（日本時間）</label><input id="live48FormalEnd" type="datetime-local"><label for="live48PolicyVersion">参加規約の版番号</label><input id="live48PolicyVersion" maxlength="80" placeholder="例：2027-v1"><label for="live48Policy">参加規約・支払い方法・取消・返金条件</label><textarea id="live48Policy" maxlength="2000"></textarea><label for="live48CancelUntil">自己キャンセル可能期限</label><input id="live48CancelUntil" type="datetime-local"><label class="check-agree"><input id="live48CancelOn" type="checkbox"><span>期限内の自己キャンセルを許可する（入金済みなどは管理者へ）</span></label><label class="check-agree"><input id="live48FormalOn" type="checkbox"><span>正式参加申込受付を有効にする</span></label></div>
+<div class="setting-block"><h3>受付・入金管理</h3><p id="live48KeyStatus" class="small"></p><label class="check-agree"><input id="live48QRon" type="checkbox"><span>本人用QRチケットを発行する</span></label><label class="check-agree"><input id="live48CashOn" type="checkbox"><span>当日現金受付を許可する</span></label><label class="check-agree"><input id="live48CorrectionOn" type="checkbox"><span>最高管理者による入金記録の変更を許可する</span></label></div><label class="check-agree"><input id="live48SettingsAgree" type="checkbox"><span>設定内容を確認しました</span></label><button id="live48SettingsSave" type="submit" class="primary" disabled>設定を一括保存する</button></form><p id="live48SettingsMessage" class="live48-note" role="status"></p></section>
+<section id="live48NoticePanel" class="live48-panel" hidden><h3>お知らせ管理</h3><p class="small">アプリ内のお知らせのみ。LINE通知は送られません。</p><button id="live48NoticeRefresh" class="secondary-btn" type="button">現在のお知らせを取得</button><form id="live48NoticeForm"><label for="live48NoticeTitle">タイトル</label><input id="live48NoticeTitle" maxlength="100" required><label for="live48NoticeBody">内容</label><textarea id="live48NoticeBody" maxlength="1000" required></textarea><label for="live48NoticeStart">公開開始（空欄ならすぐ）</label><input id="live48NoticeStart" type="datetime-local"><label for="live48NoticeEnd">公開終了（開始日時も必要・任意）</label><input id="live48NoticeEnd" type="datetime-local"><label class="check-agree"><input id="live48NoticePublished" type="checkbox"><span>公開する</span></label><button id="live48NoticeSave" class="primary" type="submit">保存する</button><button id="live48NoticeNew" class="secondary-btn" type="button">新規作成</button></form><p id="live48NoticeMessage" class="small" role="status"></p><div id="live48NoticeList"></div></section>
+<section id="live48RolesPanel" class="live48-panel" hidden><h3>幹事権限管理</h3><p class="small">承認済み卒業生の中から最大12人。最高管理者だけが変更できます。</p><button id="live48RoleRefresh" type="button" class="secondary-btn">候補者を取得</button><div id="live48RoleList"></div></section>
+</section>
+<dialog id="live48Dialog" class="live48-dialog settings40" aria-labelledby="live48DialogTitle"><h3 id="live48DialogTitle"></h3><div id="live48DialogBody"></div><p id="live48DialogMessage" class="live48-note" role="status"></p><label id="live48DialogAgreeLabel" class="check-agree"><input id="live48DialogAgree" type="checkbox"><span id="live48DialogAgreeText">内容を確認しました</span></label><button id="live48DialogCommit" class="primary" type="button" disabled>確定する</button><button id="live48DialogClose" class="secondary-btn" type="button">閉じる</button></dialog>
+<div id="adminPanel" class="panel" hidden><h3>管理者メニュー</h3><p>最高管理者として認証済み。現在は読み取り専用プレビューです。</p><button class="primary" id="teacherCounts">先生の登録状況を確認　›</button><p id="teacherResult" role="status"></p><button class="primary" id="openOps" type="button">運営ダッシュボード　›</button>
 <div id="opsPanel" class="ops" hidden>
 <div class="kicker">OPERATION / 26TH GENERATION</div><h3>運営ダッシュボード <span class="ops-version43">STEP47</span></h3><p class="small">管理者専用・実データの読み取りプレビュー。画面内の練習操作は本番データに反映されません。</p>
 <div class="ops-tabs" role="group" aria-label="運営メニュー"><button data-ops="overview" aria-pressed="true">集計</button><button data-ops="roster" aria-pressed="false">名簿</button><button data-ops="pending" aria-pressed="false">承認待ち</button><button data-ops="practice" aria-pressed="false">操作練習</button></div>
@@ -178,34 +210,33 @@ body:has(#photo45ReportDialog[open]){overflow:hidden}
 <button id="opsClose" class="secondary-btn" type="button">運営ダッシュボードを閉じる</button></div></div></div></div>
 </main><nav class="nav" aria-label="メインメニュー"><button data-go="home" aria-current="page"><span data-icon="home"></span>ホーム</button><button data-go="event"><span data-icon="calendar"></span>開催情報</button><button data-go="notices"><span data-icon="bell"></span>お知らせ</button><button data-go="mypage"><span data-icon="person"></span>マイページ</button></nav></div>
 <script>
-// CARILLON STEP47
+// CARILLON STEP48
 'use strict';
 const LIFF_ID='2013197860-QL84Kxc8';const API='https://script.google.com/macros/s/AKfycbxBhy3GzNlNXMW6sjMt9zaDhFy-Htcm0zfFT1bmPJo1nety9JA91MO0TCwiZAPX9WJD/exec';
 const $=id=>document.getElementById(id);let eventData=null,auth=null,timer=null,profileLoaded=false;const iconPaths={home:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-9 12a3 3 0 0 0 6 0"/>',person:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2m1-15a3 3 0 0 1 0 6m1 3c3 0 4 3 4 6"/>',camera:'<rect x="2" y="6" width="20" height="15" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 6l2-3h6l2 3"/>',gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8C1 8 6 0 12 8c6-8 11 0 0 0"/>'};document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPaths[el.dataset.icon]+'</svg>'});
 async function request(action,extra={}){const token=liff.getIDToken();if(!token)throw Error('auth');const res=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,idToken:token,...extra}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error('network');return res.json();}
 function text(id,v){$(id).textContent=v}function message(v){text('connection',v);$('connection').hidden=false}function gate(v,retry=false){$('app').hidden=true;$('gate').hidden=false;text('gateMessage',v);$('retry').hidden=!retry;}
-function showPage(p,focus){if(!['home','event','notices','mypage'].includes(p))return;if(p!=='mypage'&&!$('reception41').hidden)qr41Clear();document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.id!==p);document.querySelectorAll('.nav button').forEach(el=>{if(el.dataset.go===p)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});window.scrollTo(0,0);if(focus)$(focus)?.scrollIntoView({block:'start'});if(p==='mypage'&&!profileLoaded)loadProfile();}
+function showPage(p,focus){if(!['home','event','notices','mypage'].includes(p))return;if(p!=='mypage'&&!$('reception41').hidden)qr41Clear();document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.id!==p);document.querySelectorAll('.nav button').forEach(el=>{if(el.dataset.go===p)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});window.scrollTo(0,0);if(focus)$(focus)?.scrollIntoView({block:'start'});if(p==='mypage'&&(!profileLoaded||live48()))loadProfile();}
 document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>showPage(el.dataset.go,el.dataset.focus)));$('retry').addEventListener('click',()=>location.reload());
 const labels={survey:'同窓会準備スタート',eventDecided:'開催概要決定',formal:'正式参加申込',weekBefore:'開催まであと1週間',dayBefore:'いよいよ明日！',eve:'開催前夜',eventDay:'本日開催！',during:'開催中！',post:'THANK YOU!'};const seasonMap={winter:'❄',spring:'✿',green:'✦',summer:'✧',autumn:'🍁',christmas:'✦'};function localSeason(){const m=Number(new Intl.DateTimeFormat('en',{month:'numeric',timeZone:'Asia/Tokyo'}).format(new Date()));return m<=2?'winter':m<=4?'spring':m<=6?'green':m<=8?'summer':m<=11?'autumn':'christmas'}
 function visual(){const state=eventData?.state||{};const chosen=$('phaseSelect').value,chosenSeason=$('seasonSelect').value;const phase=chosen==='auto'?(state.visualPhase||state.phase||'survey'):chosen;const season=chosenSeason==='auto'?(state.season||localSeason()):chosenSeason;const hero=$('hero'),dec=$('decoration');hero.dataset.phase=phase;dec.dataset.season=season;dec.replaceChildren();let symbol=seasonMap[season]||'✦';if(['eve','during'].includes(phase))symbol='✧';const points=[[11,16],[86,13],[73,32],[18,39],[94,48],[45,16],[7,60],[62,48]];points.forEach(([x,y],i)=>{const s=document.createElement('span');s.textContent=symbol;s.style.left=x+'%';s.style.top=y+'%';s.style.fontSize=(i%3===0?25:14)+'px';dec.append(s)});text('phase',(chosen!=='auto'?'演出プレビュー｜':'')+(labels[phase]||'開催日 2027.12.30 THU'));if(chosen==='auto'&&state.phase==='during'){text('greeting','LET’S PARTY!');text('greetingDetail','今日という日を、思いっきり楽しもう。')}else if(chosen==='auto'&&state.phase==='post'){text('greeting','THANK YOU!');text('greetingDetail','また会える日を楽しみに。')}else{text('greeting','同窓会に向けて準備スタート！');text('greetingDetail','まずは参加希望アンケートにご協力ください。')}clearInterval(timer);$('countdown').hidden=true;if(chosen==='auto'&&Number.isFinite(state.countdownAt)){const tick=()=>{const s=Math.max(0,Math.floor((state.countdownAt-Date.now())/1000));$('countdown').hidden=s===0;text('countdown',String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0'));if(s===0)clearInterval(timer)};tick();timer=setInterval(tick,1000)}}
 $('phaseSelect').addEventListener('change',visual);$('seasonSelect').addEventListener('change',visual);
-function panel(message){const p=document.createElement('p');p.className='panel';p.textContent=message;return p}function notices(target,rows){target.replaceChildren();if(!Array.isArray(rows)||!rows.length){target.append(panel('現在公開中のお知らせはありません。'));return;}rows.forEach(n=>{const article=document.createElement('article');article.className='panel';const title=document.createElement('h3');title.className='notice-title';title.textContent=String(n.title||'お知らせ');const p=document.createElement('p');p.textContent=String(n.body||'');article.append(title,p);target.append(article)})}function field(dl,key,value){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;dl.append(dt,dd)}function renderEvent(){const e=eventData;const dl=$('eventFields');dl.replaceChildren();field(dl,'開催日','2027年12月30日（木）');field(dl,'会場',e.venue||'準備中');field(dl,'エリア',e.venueArea||'準備中');field(dl,'開宴',e.openTime?e.openTime.split('T')[1]:'準備中');field(dl,'終了',e.endTime?e.endTime.split('T')[1]:'準備中');field(dl,'卒業生参加費',Number.isFinite(e.fee)?e.fee.toLocaleString('ja-JP')+'円':'準備中');field(dl,'先生参加費','別途ご案内');notices($('latest'),e.latestNotices);notices($('allNotices'),e.notices);if(typeof e.photoUrl==='string'&&e.photoUrl.startsWith('https://')){try{const url=new URL(e.photoUrl);if(url.protocol==='https:'){$('photoLink').href=url.href;$('photoLink').hidden=false;text('photoText','写真を共有するページはこちら。')}}catch{}}visual()}
-async function loadProfile(){profileLoaded=true;const root=$('profile');root.replaceChildren(panel('登録状況を確認しています…'));try{const r=await request('getRegistration');root.replaceChildren();if(!r.ok){root.append(panel('登録状況はまだ確認できません。'));return;}const p=r.registration||r.profile||r;if(r.registered===false||p.registered===false||p.status==='未登録'||(!p.status&&!r.registered)){root.append(panel('まだ本人登録されていません。'));return;}const dl=document.createElement('dl');dl.className='kv';field(dl,'区分',p.category==='teacher'?'先生':'卒業生');field(dl,'登録状況',p.status||'確認中');if(p.classNo)field(dl,'卒業時のクラス',p.classNo+'組');if(p.name||p.oldName)field(dl,'お名前',p.currentName||p.name||p.oldName);if(p.attendance)field(dl,'参加希望',p.attendance);root.append(dl)}catch{root.replaceChildren(panel('通信に失敗しました。ページを開き直してください。'))}}
+function panel(message){const p=document.createElement('p');p.className='panel';p.textContent=message;return p}function notices(target,rows){target.replaceChildren();if(!Array.isArray(rows)||!rows.length){target.append(panel('現在公開中のお知らせはありません。'));return;}rows.forEach(n=>{const article=document.createElement('article');article.className='panel';const title=document.createElement('h3');title.className='notice-title';title.textContent=String(n.title||'お知らせ');const p=document.createElement('p');p.textContent=String(n.body||'');article.append(title,p);target.append(article)})}function field(dl,key,value){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;dl.append(dt,dd)}function renderEvent(){const e=eventData;const dl=$('eventFields');dl.replaceChildren();field(dl,'開催日','2027年12月30日（木）');field(dl,'会場',e.venue||'準備中');field(dl,'エリア',e.venueArea||'準備中');field(dl,'開宴',e.openTime?e.openTime.split('T')[1]:'準備中');field(dl,'終了',e.endTime?e.endTime.split('T')[1]:'準備中');field(dl,'卒業生参加費',Number.isFinite(e.fee)?e.fee.toLocaleString('ja-JP')+'円':'準備中');field(dl,'先生参加費','別途ご案内');notices($('latest'),e.latestNotices);notices($('allNotices'),e.notices);$('photoLink').hidden=true;$('photoLink').removeAttribute('href');text('photoText','準備中。公開後にご案内します。');if(typeof e.photoUrl==='string'&&e.photoUrl.startsWith('https://')){try{const url=new URL(e.photoUrl);if(url.protocol==='https:'){$('photoLink').href=url.href;$('photoLink').hidden=false;text('photoText','写真を共有するページはこちら。')}}catch{}}visual()}
+async function loadProfile(){if(live48())return loadLive48Profile();profileLoaded=true;const root=$('profile');root.replaceChildren(panel('登録状況を確認しています…'));try{const r=await request('getRegistration');root.replaceChildren();if(!r.ok){root.append(panel('登録状況はまだ確認できません。'));return;}const p=r.registration||r.profile||r;if(r.registered===false||p.registered===false||p.status==='未登録'||(!p.status&&!r.registered)){root.append(panel('まだ本人登録されていません。'));return;}const dl=document.createElement('dl');dl.className='kv';field(dl,'区分',p.category==='teacher'?'先生':'卒業生');field(dl,'登録状況',p.status||'確認中');if(p.classNo)field(dl,'卒業時のクラス',p.classNo+'組');if(p.name||p.oldName)field(dl,'お名前',p.currentName||p.name||p.oldName);if(p.attendance)field(dl,'参加希望',p.attendance);root.append(dl)}catch{root.replaceChildren(panel('通信に失敗しました。ページを開き直してください。'))}}
 $('teacherCounts').addEventListener('click',async()=>{$('teacherCounts').disabled=true;text('teacherResult','確認しています…');try{const r=await request('getTeacherCounts');if(!r.ok||!r.counts)throw Error();const c=r.counts;text('teacherResult','承認済み：'+Number(c.registered)+'人\n承認待ち：'+Number(c.pending)+'人\n正式参加：'+Number(c.attending)+'人')}catch{text('teacherResult','取得できませんでした。')}finally{$('teacherCounts').disabled=false}});
 
 // STEP37: 管理者プレビュー専用。実際の書き込みは行わない。
 let regCategory='',regDraft=null;
 function regMessage(v){text('regMessage',v);$('regMessage').hidden=!v;}
 function clearReg(){ $('regForm').reset();regDraft=null;regCategory='';$('regForm').hidden=true;$('alumniFields').disabled=true;$('teacherFields').disabled=true;$('alumniFields').hidden=false;$('teacherFields').hidden=true;['chooseAlumni','chooseTeacher'].forEach(id=>$(id).setAttribute('aria-pressed','false'));$('regEntry').hidden=false;$('regReview').hidden=true;$('regDone').hidden=true;$('regReviewFields').replaceChildren();regMessage(''); }
-function openReg(){if(!auth||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true)return;showPage('mypage');clearReg();$('registrationPanel').hidden=false;$('registrationPanel').scrollIntoView({block:'start'});}
+async function openReg(){if(live48()){showPage('mypage');await loadLive48Profile();if(!live48Profile?.ok)return;if(live48Profile.registered){const target=!$('live48Formal').hidden&&eventData.state?.formalOpen?'live48Formal':!$('live48Survey').hidden?'live48Survey':'profile';$(target).scrollIntoView({block:'start'});return;}if(!auth.registrationEnabled)return;clearReg();$('registrationPanel').hidden=false;$('registrationPanel').scrollIntoView({block:'start'});return;}if(!auth||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true)return;showPage('mypage');clearReg();$('registrationPanel').hidden=false;$('registrationPanel').scrollIntoView({block:'start'});}
 function chooseReg(category){if(!['alumni','teacher'].includes(category))return;regCategory=category;$('regForm').hidden=false;const alumni=category==='alumni';$('alumniFields').disabled=!alumni;$('alumniFields').hidden=!alumni;$('teacherFields').disabled=alumni;$('teacherFields').hidden=alumni;$('chooseAlumni').setAttribute('aria-pressed',String(alumni));$('chooseTeacher').setAttribute('aria-pressed',String(!alumni));regMessage('');}
 $('chooseAlumni').addEventListener('click',()=>chooseReg('alumni'));$('chooseTeacher').addEventListener('click',()=>chooseReg('teacher'));
 $('survey').addEventListener('click',openReg);$('startRegistration').addEventListener('click',openReg);
 $('regForm').addEventListener('submit',e=>{e.preventDefault();if(!regCategory)return;const attendance=$('regForm').querySelector('input[name=attendance]:checked')?.value;const comment=$('regComment').value.trim();if(!['参加希望','検討中','不参加希望'].includes(attendance)){regMessage('参加希望を選択してください。');return;}let registration;if(regCategory==='alumni'){const classNo=$('regClass').value,oldName=$('oldName').value.trim(),currentName=$('currentName').value.trim();if(!/^[1-6]$/.test(classNo)||!oldName){regMessage('クラスと卒業時の氏名を入力してください。');return;}registration={classNo,oldName,currentName,attendance,comment};}else{const name=$('teacherName').value.trim(),detail=$('teacherDetail').value.trim();if(!name){regMessage('お名前を入力してください。');return;}registration={name,detail,attendance,comment};}regDraft={action:regCategory==='alumni'?'submitRegistration':'submitTeacher',registration};const dl=$('regReviewFields');dl.replaceChildren();field(dl,'区分',regCategory==='alumni'?'卒業生':'先生');if(regCategory==='alumni'){field(dl,'クラス',registration.classNo+'組');field(dl,'卒業時氏名',registration.oldName);field(dl,'現在の氏名',registration.currentName||'変更なし');}else{field(dl,'氏名',registration.name);field(dl,'当時の担当等',registration.detail||'未入力');}field(dl,'参加希望',attendance);field(dl,'ご意見・ご要望',comment||'未入力');$('regEntry').hidden=true;$('regReview').hidden=false;regMessage('');$('registrationPanel').scrollIntoView({block:'start'});});
 $('regEdit').addEventListener('click',()=>{$('regReview').hidden=true;$('regEntry').hidden=false;regDraft=null;regMessage('');});
-$('regSubmit').addEventListener('click',()=>{if(!regDraft||!auth||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true)return; // no network request: preview only
-clearReg();$('regEntry').hidden=true;$('regDone').hidden=false;$('registrationPanel').scrollIntoView({block:'start'});});
-$('regAgain').addEventListener('click',clearReg);$('regClose').addEventListener('click',()=>{clearReg();$('registrationPanel').hidden=true;window.scrollTo(0,0);});
+$('regSubmit').addEventListener('click',async()=>{if(live48()){if(!regDraft||!auth.registrationEnabled||live48Busy)return;const data=regDraft;live48Busy=true;$('regSubmit').disabled=true;$('regEdit').disabled=true;try{const result=await live48Call(data.action,{registration:data.registration});clearReg();$('regEntry').hidden=true;$('regDone').hidden=false;await loadLive48Profile();$('registrationPanel').scrollIntoView({block:'start'});}catch(e){regMessage(live48Error(e));}finally{live48Busy=false;$('regSubmit').disabled=false;$('regEdit').disabled=false;}return;}if(!regDraft||!auth||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true)return;clearReg();$('regEntry').hidden=true;$('regDone').hidden=false;$('registrationPanel').scrollIntoView({block:'start'});});
+$('regAgain').addEventListener('click',()=>{if(live48()){$('registrationPanel').hidden=true;loadLive48Profile();}else clearReg();});$('regClose').addEventListener('click',()=>{clearReg();$('registrationPanel').hidden=true;window.scrollTo(0,0);});
 
 
 // STEP38B: local-only preview; no network writes or storage.
@@ -604,5 +635,1574 @@ $('notice47View').addEventListener('click',()=>{if(!notice47AdminActive())return
 $('notice47Reset').addEventListener('click',()=>{if(!notice47AdminActive()||!window.confirm('通知の練習履歴を消去しますか？'))return;notice47Sent=new Set();notice47Log=[];$('notice47Title').value='';$('notice47Body').value='';$('notice47Type').value='normal';$('notice47Audience').value='all';$('notice47Line').checked=false;notice47Render(true);text('notice47Message','練習履歴をリセットしました。');});
 notice47Render(true);
 
-(async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}auth=await request('auth');if(!auth.ok||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true||auth.registrationEnabled!==false){gate('現在準備中です。公開までお待ちください。');return;}eventData=await request('getEvent');if(!eventData.ok||eventData.date!=='2027-12-30'){gate('開催情報を取得できません。管理者プレビュー設定をご確認ください。',true);return;}renderEvent();$('designPreview').hidden=false;$('adminPanel').hidden=false;$('lot43PublicPreview').hidden=false;$('photo44Public').hidden=false;$('album46Public').hidden=false;$('notice47Public').hidden=false;text('role','最高管理者');$('survey').disabled=false;text('survey','参加希望アンケートを試す　›');$('startRegistration').hidden=false;$('openFormalPreview').hidden=false;$('gate').hidden=true;$('app').hidden=false;}catch{gate('LINE認証または通信に失敗しました。LINEから開き直してください。',true)}})();
+
+// STEP48: live API integration
+/*
+QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase
+Modified by qrcode-terminal contributors for CommonJS.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+const live48QrModule=(()=>{const cache=Object.create(null),defs={
+"QR8bitByte":function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},
+"QRBitBuffer":function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},
+"QRErrorCorrectLevel":function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},
+"QRMaskPattern":function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},
+"QRMath":function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},
+"QRMode":function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},
+"QRPolynomial":function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},
+"QRRSBlock":function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},
+"QRUtil":function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},
+"index":function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}
+};return function get(id){id=id.replace(/^\.\//,"");if(cache[id])return cache[id].exports;if(!Object.prototype.hasOwnProperty.call(defs,id))throw Error("QR module");const m={exports:{}};cache[id]=m;defs[id](m,m.exports,get);return m.exports;};})();
+
+// STEP48 - live UI works only with the matching server protocol. No writes on page initialization.
+const live48=()=>auth?.ok===true&&auth?.release===48&&auth.readOnly===false&&['admin','organizer','participant'].includes(auth.role);
+const live48Admin=()=>live48()&&auth.adminToolsEnabled===true&&['admin','organizer'].includes(auth.role);
+const live48Owner=()=>live48Admin()&&auth.role==='admin';
+let live48Profile=null,live48ProfileTask=null,live48FormalData=null,live48Busy=false,live48AdminBusy=false,live48Snapshot=null,live48Settings=null,live48NoticeEdit='',live48DialogAction=null,live48DialogAllowed=null,live48DialogBusy=false,live48DialogFailed=false,live48ScanBusy=false;
+function live48Error(e){return e?.message&&e.name!=='TypeError'?String(e.message).slice(0,250):'通信に失敗しました。再操作の前に最新状況を確認してください。';}
+async function live48Call(action,extra={}){
+ const r=await request(action,extra);
+ if(!r?.ok)throw new Error((r?.message||'操作できません。受付条件や権限を確認してください。')+(r?.operationId?'（操作ID：'+r.operationId+'）':''));
+ if(r.auditWarning)message('操作は完了しましたが、履歴の結果記録に要確認項目があります。管理者へ連絡してください。');
+ return r;
+}
+function live48Init(){
+ const owner=live48Owner();text('previewBadge',auth.ownerOnly?'オーナー限定':'正式版');$('previewBadge').hidden=!owner;
+ text('role',owner?'最高管理者':auth.role==='organizer'?'幹事':'LINE認証済み');
+ $('previewProfileNote').hidden=true;$('openFormalPreview').hidden=true;$('adminPanel').hidden=true;$('designPreview').hidden=true;
+ for(const id of ['photoContestTile','lotteryTile','photo','lottery','lot43PublicPreview','photo44Public','album46Public','notice47Public'])$(id).hidden=true;
+ $('live48Admin').hidden=!live48Admin();$('live48OpenSettings').hidden=!owner||!auth.settingsEnabled;$('live48OpenNotices').hidden=!owner||!auth.settingsEnabled;$('live48OpenRoles').hidden=!owner;$('live48OpenReceipt').hidden=!auth.receptionEnabled;$('live48TeacherPendingSection').hidden=!owner;
+ text('live48AdminNote',auth.ownerOnly?'オーナー限定：実データ接続中。一般公開は停止中です。':'実データの運営画面です。確定操作は本番に反映されます。');
+ text('regPreview','本人情報・参加希望を登録します。承認後に登録状況を確認できます。');
+ text('regSubmit','申請する');text('regDoneTitle','申請完了！');text('regDoneText','申請を受け付けました。マイページから承認状況を確認できます。');text('regAgain','登録状況へ');
+ live48RenderHome();
+}
+function live48RenderHome(){
+ $('survey').disabled=!auth.registrationEnabled;
+ text('survey',auth.registrationEnabled?'本人登録・参加希望アンケート　›':'参加希望アンケート：受付期間外');
+ if(eventData.state?.formalOpen===true){$('survey').disabled=false;text('survey','正式参加申込・参加状況　›');}
+ if(eventData.state?.surveyOpen!==true&&eventData.state?.formalOpen!==true){text('greetingDetail','開催情報やお知らせをご確認ください。');}
+ $('photoShare').hidden=!eventData.photoUrl;
+}
+async function live48RefreshEvent(){const [a,e]=[await request('auth'),await live48Call('getEvent')];if(a?.release!==48||!a.ok||a.readOnly!==false){gate('現在準備中です。開き直してください。');throw Error('公開状態を確認してください');}auth=a;eventData=e;renderEvent();live48Init();}
+function live48Fields(root,rows){const dl=document.createElement('dl');dl.className='kv';for(const [k,v] of rows)field(dl,k,String(v??'—'));root.replaceChildren(dl);}
+function live48ProfileInfo(r){return r?.registration||r?.profile||r;}
+async function loadLive48Profile(){
+ if(!live48())return;if(live48ProfileTask)return live48ProfileTask;
+ profileLoaded=true;
+ live48ProfileTask=(async()=>{try{
+   live48Profile=await live48Call('getRegistration');const r=live48Profile,p=live48ProfileInfo(r);
+   if(!r.registered){$('profile').replaceChildren(panel(r.status==='却下'?'申請が却下されました。再申請できます。':'本人登録がまだ完了していません。'));}
+   else{live48Fields($('profile'),[['区分',p.category==='teacher'?'先生':'卒業生'],['登録状況',p.status||'確認中'],...(p.classNo?[['クラス',p.classNo+'組']]:[]),['お名前',p.currentName||p.name||p.oldName||''],['参加希望',p.attendance||'未回答']]);}
+   $('startRegistration').hidden=r.registered===true||auth.registrationEnabled!==true;
+   $('live48Survey').hidden=!r.registered||auth.registrationEnabled!==true;
+   if(r.registered&&['参加希望','検討中','不参加希望'].includes(p.attendance))$('live48Attendance').value=p.attendance;
+   $('live48Formal').hidden=!r.registered||p.status!=='承認済み'||auth.formalEnabled!==true;
+   if(!$('live48Formal').hidden)await loadLive48Formal();
+ }catch(e){live48Profile=null;$('profile').replaceChildren(panel('登録状況を確認できませんでした。開き直してください。'));$('startRegistration').hidden=true;$('live48Survey').hidden=true;$('live48Formal').hidden=true;}
+ finally{live48ProfileTask=null;}})();return live48ProfileTask;
+}
+$('live48SurveySave').addEventListener('click',async()=>{if(!live48()||!live48Profile?.registered||!auth.registrationEnabled||live48Busy)return;const a=$('live48Attendance').value;if(!window.confirm('参加希望を「'+a+'」に変更しますか？'))return;live48Busy=true;$('live48SurveySave').disabled=true;try{await live48Call('updateSurvey48',{attendance:a,confirmed:true});text('live48SurveyMsg','回答を保存しました。');await loadLive48Profile();}catch(e){text('live48SurveyMsg',live48Error(e));}finally{live48Busy=false;$('live48SurveySave').disabled=false;}});
+function live48ClearQR(){const c=$('live48QRCanvas'),ctx=c.getContext('2d');ctx?.clearRect(0,0,c.width,c.height);c.hidden=true;$('live48TokenDetails').hidden=true;text('live48QRToken','');}
+function live48FormalButtons(){const b=!live48FormalData?.canApply||!$('live48FormalAgree').checked||live48Busy;$('live48AttendYes').disabled=b;$('live48AttendNo').disabled=b;}
+async function loadLive48Formal(){
+ live48ClearQR();live48FormalData=null;$('live48FormalApply').hidden=true;$('live48Ticket').hidden=true;$('live48CancelArea').hidden=true;$('live48FormalAgree').checked=false;
+ try{
+  const r=await live48Call('getFormalStatus');live48FormalData=r;
+  const fee=r.category==='teacher'?r.fee:eventData?.fee;
+  live48Fields($('live48FormalStatus'),[['正式出欠',r.formalAttendance],['入金状況',r.payment],['参加費',Number.isFinite(fee)?fee.toLocaleString('ja-JP')+'円':'未確定']]);
+  text('live48FormalMessage',r.canApply?'正式参加の回答をお願いします。':r.formalAttendance==='参加'?'正式参加申込済みです。':r.formalAttendance==='不参加'?'現在は不参加です。':'正式受付の開始をお待ちください。');
+  $('live48FormalApply').hidden=!r.canApply;text('live48PolicyText',r.policy?.text||'');
+  $('live48Ticket').hidden=r.formalAttendance!=='参加'||!auth.receptionEnabled;
+  $('live48CancelArea').hidden=r.formalAttendance!=='参加';$('live48Cancel').hidden=!r.canCancel;
+  text('live48CancelHint',(r.policy?.cancelUntil?'自己キャンセル期限：'+r.policy.cancelUntil.replace('T',' ')+'（日本時間）\n':'')+(r.canCancel?'期限内・対象の入金状況の場合のみ手続きできます。':'変更については幹事へご連絡ください。'));
+ }catch(e){$('live48FormalStatus').replaceChildren();text('live48FormalMessage',live48Error(e));}
+ live48FormalButtons();
+}
+$('live48FormalAgree').addEventListener('change',live48FormalButtons);$('live48RefreshFormal').addEventListener('click',loadLive48Formal);
+function live48TextBlock(msg){return opsNode('p',msg,'live48-notice');}
+function live48DialogUpdate(){const ok=!!live48DialogAction&&!live48DialogBusy&&!live48DialogFailed&&$('live48DialogAgree').checked&&(!live48DialogAllowed||live48DialogAllowed());$('live48DialogCommit').disabled=!ok;$('live48DialogClose').disabled=live48DialogBusy;}
+function live48OpenDialog(title,body,opts={}){
+ if($('live48Dialog').open)return;
+ text('live48DialogTitle',title);$('live48DialogBody').replaceChildren(...body);text('live48DialogMessage','');
+ $('live48DialogAgree').checked=false;$('live48DialogAgreeLabel').hidden=!opts.commit;$('live48DialogCommit').hidden=!opts.commit;
+ text('live48DialogAgreeText',opts.agree||'内容を確認しました');text('live48DialogCommit',opts.label||'確定する');
+ live48DialogAction=opts.commit||null;live48DialogAllowed=opts.allowed||null;live48DialogBusy=false;live48DialogFailed=false;live48DialogUpdate();$('live48Dialog').showModal();
+}
+function live48CloseDialog(){if(live48DialogBusy)return;live48DialogAction=null;live48DialogAllowed=null;if($('live48Dialog').open)$('live48Dialog').close();}
+$('live48DialogAgree').addEventListener('change',live48DialogUpdate);$('live48DialogClose').addEventListener('click',live48CloseDialog);
+$('live48Dialog').addEventListener('cancel',e=>{e.preventDefault();live48CloseDialog();});
+$('live48DialogCommit').addEventListener('click',async()=>{if(!live48()||live48DialogBusy||live48DialogFailed||!live48DialogAction||$('live48DialogCommit').disabled)return;live48DialogBusy=true;live48DialogUpdate();try{const next=await live48DialogAction();live48DialogBusy=false;live48CloseDialog();if(typeof next==='function')await next();}catch(e){live48DialogFailed=true;text('live48DialogMessage',live48Error(e)+'\n再操作の前に状況を確認してください。');}finally{live48DialogBusy=false;live48DialogUpdate();}});
+function live48FormalIntent(choice){
+ const r=live48FormalData;if(!live48()||!r?.canApply||!$('live48FormalAgree').checked||live48Busy)return;
+ const version=r.policy.version;
+ live48OpenDialog('正式参加申込の確認',[live48TextBlock('回答：'+choice+'\n正式な回答として保存します。')],{label:'回答を確定する',agree:'回答と参加条件を確認しました',commit:async()=>{await live48Call('submitFormal',{choice,policyVersion:version,confirmed:true});return async()=>{await loadLive48Profile();text('live48FormalMessage','正式回答を保存しました。');};}});
+}
+$('live48AttendYes').addEventListener('click',()=>live48FormalIntent('参加'));$('live48AttendNo').addEventListener('click',()=>live48FormalIntent('不参加'));
+$('live48Cancel').addEventListener('click',()=>{const r=live48FormalData;if(!live48()||!r?.canCancel)return;live48OpenDialog('参加キャンセルの最終確認',[live48TextBlock('まだキャンセルされていません。\n確定すると正式出欠が不参加になり、QRチケットは使用できなくなります。\n規約：\n'+(r.policy?.text||''))],{label:'参加を取り消す',agree:'参加を取り消すことを確認しました',commit:async()=>{await live48Call('cancelFormal',{policyVersion:r.policy.version,confirmed:true});return async()=>{await loadLive48Profile();text('live48FormalMessage','参加を取り消しました。');};}});});
+function live48DrawQR(token){
+ const QR=live48QrModule('index'),level=live48QrModule('QRErrorCorrectLevel');
+ const qr=new QR(-1,level.M);qr.addData(token);qr.make();
+ const n=qr.getModuleCount(),scale=8,all=(n+8)*scale,canvas=$('live48QRCanvas');canvas.width=all;canvas.height=all;const c=canvas.getContext('2d');
+ c.fillStyle='#fff';c.fillRect(0,0,all,all);c.fillStyle='#000';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))c.fillRect((x+4)*scale,(y+4)*scale,scale,scale);
+ canvas.hidden=false;text('live48QRToken',token);$('live48TokenDetails').hidden=false;
+}
+$('live48GetQR').addEventListener('click',async()=>{if(!live48()||live48FormalData?.formalAttendance!=='参加')return;$('live48GetQR').disabled=true;try{const r=await live48Call('getOwnQR');if(!/^CR27\.[A-Za-z0-9_-]{43}$/.test(r.qrToken))throw Error('QRチケットを取得できません');live48DrawQR(r.qrToken);}catch(e){live48ClearQR();text('live48FormalMessage',live48Error(e));}finally{$('live48GetQR').disabled=false;}});
+// Administrator-only dashboard
+function live48Name(r){return r.name||r.currentName||r.oldName||'氏名未確認';}
+function live48Norm(s){return String(s||'').normalize('NFKC').replace(/\s/g,'');}
+function live48RosterRows(){return (live48Snapshot?.groups||[]).flatMap(g=>g.members).concat((live48Snapshot?.teachers||[]).map(r=>({...r,category:'teacher',lineStatus:'登録済',classNo:'teacher'})));}
+function live48Target(m){return m.category==='teacher'?{manual:true,category:'teacher',requestId:m.requestId}:{manual:true,category:'alumni',classNo:m.classNo,no:m.no};}
+async function live48LoadAdmin(){
+ if(!live48Admin()||live48AdminBusy)return;live48AdminBusy=true;text('live48AdminMsg','最新データを取得中…');
+ try{const roster=await live48Call('getRoster',{classNo:'all'}),pending=await live48Call('getPending'),teachers=await live48Call('getTeacherRoster'),teacherPending=live48Owner()?await live48Call('getTeacherPending'):{entries:[]};
+ if(!Array.isArray(roster.groups)||roster.total?.total!==227||!Array.isArray(pending.applications)||!Array.isArray(teachers.entries)||!Array.isArray(teacherPending.entries))throw Error('名簿の構造を確認してください');
+ live48Snapshot={groups:roster.groups,total:roster.total,pending:pending.applications,teachers:teachers.entries,teacherPending:teacherPending.entries};
+ live48RenderRoster();live48RenderPending();live48RenderManual();text('live48AdminMsg','最新取得：'+new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST');
+ }catch(e){live48Snapshot=null;live48RenderRoster();live48RenderPending();live48RenderManual();text('live48AdminMsg',live48Error(e));}finally{live48AdminBusy=false;}
+}
+function live48RenderRoster(){
+ const rows=live48RosterRows(),root=$('live48RosterList');root.replaceChildren();
+ if(!live48Snapshot){$('live48Metrics').replaceChildren();text('live48RosterCount','データ未取得');return;}
+ $('live48Metrics').replaceChildren(opsMetric('登録済み',rows.filter(r=>r.lineStatus==='登録済').length+'人','先生を含む'),opsMetric('正式参加',rows.filter(r=>r.formalAttendance==='参加').length+'人','先生を含む'),opsMetric('参加希望',rows.filter(r=>r.attendance==='参加希望').length+'人','アンケート'),opsMetric('入金済み',rows.filter(r=>r.formalAttendance==='参加'&&r.payment==='入金済').length+'人','記録済み'));
+ const c=$('live48Class').value,f=$('live48Filter').value,q=live48Norm($('live48Search').value);
+ const selected=rows.filter(r=>(c==='all'||r.classNo===c)&&(!q||live48Norm([r.name,r.currentName,r.oldName].filter(Boolean).join(' ')).includes(q))&&(f==='all'||f==='registered'&&r.lineStatus==='登録済'||f==='formal'&&r.formalAttendance==='参加'||f==='unpaid'&&r.formalAttendance==='参加'&&['未入金','未確認'].includes(r.payment)));
+ text('live48RosterCount',selected.length+'件');
+ for(const m of selected){
+  const card=opsCard(live48Name(m),[m.category==='teacher'?'先生':m.classNo+'組 ／ '+m.no,'登録：'+m.lineStatus+' ／ 参加希望：'+m.attendance,'正式出欠：'+m.formalAttendance+' ／ 入金：'+m.payment]);
+  if(live48Owner()&&auth.receptionEnabled&&m.lineStatus==='登録済'){const b=opsNode('button','入金記録を変更','secondary-btn');b.type='button';b.addEventListener('click',()=>live48Payment(m));card.append(b);}
+  root.append(card);
+ }
+ if(!selected.length)opsEmpty(root,'該当する参加者はいません。');
+}
+function live48Payment(m){
+ if(!live48Owner())return;
+ const choices=document.createElement('select');for(const v of ['未確認','未入金','入金済','対象外','返金済']){const o=opsNode('option',v);o.value=v;choices.append(o);}choices.value=m.payment;
+ const reason=document.createElement('textarea');reason.maxLength=300;reason.placeholder='確認した支払い・訂正理由を記載';
+ choices.addEventListener('change',live48DialogUpdate);reason.addEventListener('input',live48DialogUpdate);
+ live48OpenDialog('入金記録の変更',[live48TextBlock(live48Name(m)+'\n現在：'+m.payment+'\nここでは記録だけを変更します。送金や返金は行いません。'),opsNode('label','変更後の入金状況'),choices,opsNode('label','理由（必須）'),reason],{label:'記録を確定する',agree:'対象者・実際の入金状況・理由を確認しました',allowed:()=>choices.value!==m.payment&&!!reason.value.trim(),commit:async()=>{await live48Call('correctPayment',{...live48Target(m),expectedPayment:m.payment,nextPayment:choices.value,reason:reason.value.trim(),confirmed:true});return async()=>{await live48LoadAdmin();text('live48AdminMsg','入金記録を変更しました。');};}});
+}
+function live48RenderPending(){
+ for(const id of ['live48PendingList','live48TeacherPendingList'])$(id).replaceChildren();
+ if(!live48Snapshot)return;
+ for(const [rows,id,teacher] of [[live48Snapshot.pending,'live48PendingList',false],[live48Snapshot.teacherPending,'live48TeacherPendingList',true]]){
+  const root=$(id);for(const p of rows){
+   const card=opsCard(live48Name(p),[teacher?'先生：'+(p.detail||''):p.classNo+'組 ／ 卒業時氏名：'+p.oldName,'参加希望：'+p.attendance+' ／ '+p.status]);
+   const approve=opsNode('button','承認する','primary'),reject=opsNode('button','却下する','secondary-btn');approve.type=reject.type='button';
+   approve.addEventListener('click',()=>live48Review(p,teacher,true));reject.addEventListener('click',()=>live48Review(p,teacher,false));card.append(approve,reject);root.append(card);
+  }if(!rows.length)opsEmpty(root,'承認待ちの申請はありません。');
+ }
+}
+function live48Review(r,teacher,approve){
+ if(!live48Admin()||teacher&&!live48Owner())return;
+ const body=[live48TextBlock(live48Name(r)+'\n'+(teacher?'先生 '+(r.detail||''):'申請クラス '+r.classNo+'組 ／ 卒業時氏名 '+r.oldName))];
+ let sel=null,candidates=[];
+ if(approve&&!teacher){
+  candidates=live48RosterRows().filter(m=>m.category!=='teacher'&&m.lineStatus==='未登録');
+  sel=document.createElement('select');const empty=opsNode('option','照合する名簿を選択してください');empty.value='';sel.append(empty);
+  candidates.forEach((m,i)=>{const o=opsNode('option',m.classNo+'組 '+m.oldName+'（'+m.no+'）');o.value=String(i);sel.append(o);});
+  const matches=candidates.map((m,i)=>({m,i})).filter(x=>x.m.classNo===r.classNo&&live48Norm(x.m.oldName)===live48Norm(r.oldName));
+  if(matches.length===1&&r.status==='承認待ち')sel.value=String(matches[0].i);
+  sel.addEventListener('change',live48DialogUpdate);body.push(opsNode('label','照合する名簿（本人を確認後に選択）'),sel);
+ }
+ live48OpenDialog(approve?'本人登録の承認':'本人登録の却下',body,{label:approve?'承認を確定する':'却下を確定する',agree:approve?'本人と照合対象を確認しました':'却下する申請を確認しました',allowed:()=>!sel||sel.value!==''&&!!candidates[Number(sel.value)],commit:async()=>{
+  if(teacher)await live48Call('reviewTeacher',{requestId:r.requestId,choice:approve?'approve':'reject',confirmed:true});
+  else if(!approve)await live48Call('rejectRegistration',{requestId:r.requestId,confirmed:true});
+  else{const m=candidates[Number(sel.value)],manual=r.status!=='承認待ち'||m.classNo!==r.classNo||live48Norm(m.oldName)!==live48Norm(r.oldName);await live48Call('approveRegistration',{requestId:r.requestId,classNo:m.classNo,no:m.no,manual,confirmed:true});}
+  return async()=>{await live48LoadAdmin();text('live48AdminMsg',approve?'承認しました。':'却下しました。');};
+ }});
+}
+for(const id of ['live48Class','live48Search','live48Filter'])$(id).addEventListener(id==='live48Search'?'input':'change',live48RenderRoster);
+$('live48Reload').addEventListener('click',live48LoadAdmin);$('live48ReloadPending').addEventListener('click',live48LoadAdmin);
+function live48RenderManual(){const select=$('live48Manual'),empty=opsNode('option','参加者を選択してください');empty.value='';select.replaceChildren(empty);const rows=live48RosterRows().filter(m=>m.lineStatus==='登録済'&&m.formalAttendance==='参加');for(const [i,m] of rows.entries()){const o=opsNode('option',(m.category==='teacher'?'先生':m.classNo+'組')+' ／ '+live48Name(m));o.value=String(i);select.append(o);}}
+function live48SelectedManual(){return live48RosterRows().filter(m=>m.lineStatus==='登録済'&&m.formalAttendance==='参加')[Number($('live48Manual').value)];}
+async function live48ReceiptSummary(){if(!live48Admin()||!auth.receptionEnabled)return;try{const r=await live48Call('receptionSummary48');$('live48ReceiptMetrics').replaceChildren(opsMetric('受付済み',r.checkedIn+' / '+r.attending+'人','実データ'),opsMetric('当日現金受領額',Number(r.cash).toLocaleString('ja-JP')+'円','受付履歴の集計'));}catch(e){$('live48ReceiptMetrics').replaceChildren();text('live48ReceiptMessage',live48Error(e));}}
+async function live48ReceiptLookup(payload){
+ if(!live48Admin()||!auth.receptionEnabled||live48ScanBusy||$('live48Dialog').open)return;
+ live48ScanBusy=true;$('live48Scan').disabled=true;try{
+  const r=await live48Call('scanReception',payload);
+  const body=[opsNode('div',r.checkedIn?'受付済み・再受付不要':r.canReceiveCash?'現金受領が必要':r.payment==='入金済'||r.payment==='対象外'&&r.fee===0?'受付可能':'要確認・管理者へ','qr41state'),opsNode('h2',r.currentName||r.oldName||'氏名未確認')];
+  const dl=document.createElement('dl');dl.className='kv';for(const [k,v] of [['区分',r.classNo],['正式出欠','参加'],['参加費',Number.isFinite(r.fee)?r.fee.toLocaleString('ja-JP')+'円':'未確定'],['入金状況',r.payment],['受付状況',r.checkedIn?'受付済み':'未受付']])field(dl,k,v);body.push(dl);
+  const can=!r.checkedIn&&(r.payment==='入金済'||r.payment==='対象外'&&r.fee===0||r.canReceiveCash&&Number.isFinite(r.fee)&&r.fee>0);
+  let cashBox=null;if(can&&r.canReceiveCash){const label=opsNode('label','','check-agree');cashBox=document.createElement('input');cashBox.type='checkbox';cashBox.addEventListener('change',live48DialogUpdate);label.append(cashBox,opsNode('span',r.fee.toLocaleString('ja-JP')+'円の現金を受け取りました'));body.push(label);}
+  live48OpenDialog('受付照合',body,can?{label:r.canReceiveCash?'現金受領・受付を確定':'受付を確定する',agree:'本人・参加状況を確認しました',allowed:()=>!cashBox||cashBox.checked,commit:async()=>{await live48Call('confirmReception',{...payload,confirmed:true,expectedPayment:r.payment,cashReceived:!!cashBox,amount:cashBox?r.fee:0});return async()=>{$('live48Input').value='';$('live48Manual').value='';$('live48ReceiptMessage').dataset.ok='true';text('live48ReceiptMessage','✓ '+(r.currentName||r.oldName)+'：受付完了');await live48ReceiptSummary();$('live48Scan').focus({preventScroll:true});};}}:{});
+ }catch(e){live48OpenDialog('受付できません',[live48TextBlock(live48Error(e))]);}finally{live48ScanBusy=false;$('live48Scan').disabled=false;}
+}
+$('live48Scan').addEventListener('click',async()=>{if(!live48Admin()||live48ScanBusy||$('live48Dialog').open)return;live48ScanBusy=true;$('live48Scan').disabled=true;let result;try{if(typeof liff.scanCodeV2!=='function'||(typeof liff.isApiAvailable==='function'&&!liff.isApiAvailable('scanCodeV2')))throw Error();result=await liff.scanCodeV2();}catch{text('live48ReceiptMessage','カメラが利用できません。手動選択またはコード入力をお試しください。');}finally{live48ScanBusy=false;$('live48Scan').disabled=false;}if(typeof result?.value==='string'&&!$('live48ReceiptPanel').closest('[hidden]'))live48ReceiptLookup({manual:false,qrToken:result.value.trim()});});
+$('live48Lookup').addEventListener('click',()=>{const token=$('live48Input').value.trim();if(/^CR27\.[A-Za-z0-9_-]{43}$/.test(token))live48ReceiptLookup({manual:false,qrToken:token});else live48OpenDialog('無効なコード',[live48TextBlock('受付用QRコードを確認してください。')]);});
+$('live48ManualLookup').addEventListener('click',()=>{if($('live48Manual').value==='')return;const m=live48SelectedManual();if(m)live48ReceiptLookup(live48Target(m));});
+$('live48ReceiptRefresh').addEventListener('click',async()=>{await live48LoadAdmin();await live48ReceiptSummary();});
+// Owner-only configuration; one validated compare-and-save request.
+const live48SettingMap={
+ event:{venue:'Venue',venueArea:'Area',venueConfirmed:'VenueOK',openTime:'OpenTime',endTime:'EndTime',eventInfoPublished:'PublishEvent',photoUrl:'AlbumUrl',fee:'Fee',feeConfirmed:'FeeOK',surveyEnabled:'SurveyOn',formalStart:'FormalStart',formalEnd:'FormalEnd',formalEnabled:'FormalOn'},
+ policy:{version:'PolicyVersion',text:'Policy',cancelEnabled:'CancelOn',cancelUntil:'CancelUntil'},
+ reception:{paymentMode:'PayMode',qrEnabled:'QRon',cashEnabled:'CashOn',correctionEnabled:'CorrectionOn'},
+ teacherFee:{fee:'TFee',confirmed:'TFeeOK'}
+};
+let live48SettingsBusy=false,live48NoticeBusy=false,live48RolesBusy=false;
+function live48CanSettings(){return live48Owner()&&auth.settingsEnabled===true;}
+function live48SettingsFill(r){
+ live48Settings=r;
+ for(const [section,fields] of Object.entries(live48SettingMap))for(const [key,id] of Object.entries(fields)){
+  const el=$('live48'+id),value=r.config[section][key];
+  if(el.type==='checkbox')el.checked=value===true;else el.value=value??'';
+ }
+ text('live48KeyStatus',r.qrKeyReady?'QR署名鍵：準備済み':'QR署名鍵：未準備');
+ $('live48SettingsForm').hidden=false;$('live48SettingsAgree').checked=false;$('live48SettingsSave').disabled=true;
+}
+async function live48LoadSettings(){
+ if(!live48CanSettings()||live48SettingsBusy)return;
+ live48SettingsBusy=true;live48Settings=null;$('live48SettingsForm').hidden=true;
+ text('live48SettingsMessage','取得中…');
+ try{live48SettingsFill(await live48Call('getSettingsBundle48'));text('live48SettingsMessage','最新の設定を取得しました。');}
+ catch(e){text('live48SettingsMessage',live48Error(e));}
+ finally{live48SettingsBusy=false;}
+}
+$('live48SettingsRefresh').addEventListener('click',live48LoadSettings);
+$('live48SettingsForm').addEventListener('input',e=>{if(e.target.id!=='live48SettingsAgree')$('live48SettingsAgree').checked=false;$('live48SettingsSave').disabled=live48SettingsBusy||!$('live48SettingsAgree').checked||!live48Settings;});
+$('live48SettingsForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!live48CanSettings()||live48SettingsBusy||!live48Settings||!$('live48SettingsAgree').checked)return;
+ const config={};for(const [section,fields] of Object.entries(live48SettingMap)){
+  config[section]={...live48Settings.config[section]};
+  for(const [key,id] of Object.entries(fields)){const el=$('live48'+id);config[section][key]=el.type==='checkbox'?el.checked:el.type==='number'?el.valueAsNumber:el.value.trim();}
+ }
+ if(!window.confirm('開催・募集・入金設定を実データに保存しますか？\nまだ一般公開スイッチは変更されません。'))return;
+ live48SettingsBusy=true;$('live48SettingsSave').disabled=true;
+ try{const r=await live48Call('saveSettingsBundle48',{config,revision:live48Settings.revision,confirmed:true});live48SettingsFill(r);text('live48SettingsMessage','設定を保存しました。');await live48RefreshEvent();}
+ catch(e){text('live48SettingsMessage',live48Error(e));$('live48SettingsAgree').checked=false;}
+ finally{live48SettingsBusy=false;}
+});
+function live48NoticeFill(n={}){
+ live48NoticeEdit=n.id||'';for(const [id,k] of [['Title','title'],['Body','body'],['Start','start'],['End','end']])$('live48Notice'+id).value=n[k]||'';
+ $('live48NoticePublished').checked=n.published===true;text('live48NoticeSave',live48NoticeEdit?'更新する':'保存する');
+}
+async function live48LoadNotices(){
+ if(!live48CanSettings())return;
+ const root=$('live48NoticeList');root.replaceChildren();try{
+  const r=await live48Call('getSettingsBundle48'),rows=r.config.event.notices;
+  for(const n of rows){
+   const card=opsCard(n.title,[n.published?'公開設定済み':'下書き',n.start||'開始指定なし',n.end||'終了指定なし',n.body]);
+   const edit=opsNode('button','編集','secondary-btn'),del=opsNode('button','削除','secondary-btn');edit.type=del.type='button';
+   edit.addEventListener('click',()=>{live48NoticeFill(n);$('live48NoticeForm').scrollIntoView({block:'start'});});
+   del.addEventListener('click',()=>live48OpenDialog('お知らせを削除',[live48TextBlock(n.title)],{label:'削除する',agree:'削除対象を確認しました',commit:async()=>{await live48Call('deleteNotice',{noticeId:n.id,confirmed:true});return async()=>{live48NoticeFill();await live48LoadNotices();await live48RefreshEvent();};}}));
+   card.append(edit,del);root.append(card);
+  }
+  if(!rows.length)opsEmpty(root,'お知らせはまだありません。');
+ }catch(e){text('live48NoticeMessage',live48Error(e));}
+}
+$('live48NoticeRefresh').addEventListener('click',live48LoadNotices);$('live48NoticeNew').addEventListener('click',()=>live48NoticeFill());
+$('live48NoticeForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!live48CanSettings()||live48NoticeBusy)return;
+ const notice={id:live48NoticeEdit,title:$('live48NoticeTitle').value.trim(),body:$('live48NoticeBody').value.trim(),start:$('live48NoticeStart').value,end:$('live48NoticeEnd').value,published:$('live48NoticePublished').checked};
+ if(notice.end&&!notice.start){text('live48NoticeMessage','終了日時を指定する場合は開始日時も入力してください。');return;}
+ if(!window.confirm('お知らせを保存しますか？ LINEメッセージは送信しません。'))return;
+ live48NoticeBusy=true;$('live48NoticeSave').disabled=true;
+ try{await live48Call('saveNotice',{notice});live48NoticeFill();await live48LoadNotices();await live48RefreshEvent();text('live48NoticeMessage','保存しました。');}
+ catch(e){text('live48NoticeMessage',live48Error(e));}
+ finally{live48NoticeBusy=false;$('live48NoticeSave').disabled=false;}
+});
+async function live48LoadRoles(){
+ if(!live48Owner()||live48RolesBusy)return;
+ live48RolesBusy=true;const root=$('live48RoleList');root.replaceChildren();
+ try{
+  const rr=await live48Call('getRoster',{classNo:'all'}),r=await live48Call('listRoleCandidates'),members=rr.groups.flatMap(g=>g.members);
+  root.append(opsNode('p','幹事 '+r.organizerCount+' / '+r.organizerLimit+'人','small'));
+  for(const c of r.candidates){
+   const m=members.find(x=>x.classNo===c.classNo&&String(x.no)===String(c.no)),name=m?live48Name(m):c.classNo+'組 '+c.no;
+   const card=opsCard(name,[c.classNo+'組 ／ '+c.no,c.role==='admin'?'最高管理者':c.role==='organizer'?'幹事':'一般参加者']);
+   if(c.role!=='admin'){
+    const enabled=c.role!=='organizer',b=opsNode('button',enabled?'幹事に任命':'幹事権限を解除','secondary-btn');b.type='button';b.disabled=enabled&&r.organizerCount>=r.organizerLimit;
+    b.addEventListener('click',()=>live48OpenDialog('幹事権限の確認',[live48TextBlock(name+'\n'+(enabled?'幹事に任命する':'幹事権限を解除する'))],{label:enabled?'任命する':'解除する',agree:'対象者と権限を確認しました',commit:async()=>{await live48Call('setOrganizer',{requestId:c.requestId,enabled});return live48LoadRoles;}}));card.append(b);
+   }root.append(card);
+  }
+  if(!r.candidates.length)opsEmpty(root,'承認済みの卒業生がまだいません。');
+ }catch(e){root.replaceChildren(live48TextBlock(live48Error(e)));}
+ finally{live48RolesBusy=false;}
+}
+$('live48RoleRefresh').addEventListener('click',live48LoadRoles);
+for(const button of document.querySelectorAll('[data-live48]')){
+ button.addEventListener('click',async()=>{
+  if(!live48Admin())return;const id=button.dataset.live48;
+  if((id==='live48SettingsPanel'||id==='live48NoticePanel')&&!live48CanSettings()||id==='live48RolesPanel'&&!live48Owner()||id==='live48ReceiptPanel'&&!auth.receptionEnabled)return;
+  for(const b of document.querySelectorAll('[data-live48]'))$(b.dataset.live48).hidden=b.dataset.live48!==id;
+  $(id).scrollIntoView({block:'start'});
+  if(['live48RosterPanel','live48PendingPanel','live48ReceiptPanel'].includes(id)){await live48LoadAdmin();if(id==='live48ReceiptPanel')await live48ReceiptSummary();}
+  else if(id==='live48SettingsPanel')await live48LoadSettings();
+  else if(id==='live48NoticePanel')await live48LoadNotices();
+  else if(id==='live48RolesPanel')await live48LoadRoles();
+ });
+}
+
+(async()=>{try{
+ await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}
+ auth=await request('auth');
+ const preview=auth?.ok===true&&auth.role==='admin'&&auth.readOnly===true&&auth.adminToolsEnabled===true&&auth.registrationEnabled===false;
+ if(!preview&&!live48()){gate('現在準備中です。公開までお待ちください。');return;}
+ eventData=await request('getEvent');if(!eventData.ok||eventData.date!=='2027-12-30'){gate('開催情報を取得できません。公開設定をご確認ください。',true);return;}
+ renderEvent();
+ if(live48()){live48Init();}else{text('previewBadge',auth.release===48?'STEP48 API確認済み':'管理者プレビュー');$('designPreview').hidden=false;$('adminPanel').hidden=false;$('lot43PublicPreview').hidden=false;$('photo44Public').hidden=false;$('album46Public').hidden=false;$('notice47Public').hidden=false;text('role','最高管理者');$('survey').disabled=false;text('survey','参加希望アンケートを試す　›');$('startRegistration').hidden=false;$('openFormalPreview').hidden=false;}
+ $('gate').hidden=true;$('app').hidden=false;
+ }catch{gate('LINE認証または通信に失敗しました。LINEから開き直してください。',true)}})();
 </script></body></html>
