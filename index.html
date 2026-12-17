@@ -41,6 +41,30 @@ body:has(#qr41Result[open]){overflow:hidden}
 #qr41Result .secondary-btn{min-height:44px}
 #qr41Message:empty{display:none}
 #qr41Message[data-tone=ok]{background:#e6f5ed;color:#226344;padding:11px 12px;border-radius:10px;font-weight:800;line-height:1.5}
+/* STEP43: lottery rehearsal */
+.lot43-show{background:linear-gradient(145deg,#1c3953,#24577a);color:#fff;border-radius:16px;padding:22px 15px;text-align:center;overflow-wrap:anywhere}
+.lot43-show .lot43-eyebrow{font-size:12px;letter-spacing:.16em;font-weight:800;color:#f8d34c;margin:0 0 13px}
+.lot43-show h2{font-size:clamp(24px,7vw,40px);line-height:1.2;margin:10px 0;color:#fff}
+.lot43-show .lot43-prize{font-size:clamp(18px,5vw,27px);font-weight:800;color:#f8d34c;margin:10px 0}
+.lot43-show .lot43-winner{font-size:clamp(22px,7vw,38px);font-weight:900;line-height:1.3;margin:14px 0 6px}
+.lot43-show .lot43-group{font-size:15px;color:#e1eff7;margin:0}
+#lot43Dialog{box-sizing:border-box;width:min(720px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto;padding:12px;border:0;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 18px 60px #172b3e66;overflow:auto}
+#lot43Dialog::backdrop{background:rgba(15,30,48,.78)}
+body:has(#lot43Dialog[open]){overflow:hidden}
+#lot43Dialog .lot43-show{min-height:240px;display:grid;align-content:center}
+#lot43Dialog .secondary-btn{min-height:46px}
+#lot43Dialog [data-state=draw] .lot43-winner{opacity:.8}
+#lot43Dialog [data-state=win] .lot43-winner{animation:lot43pop .4s cubic-bezier(.2,.75,.3,1.4) both}
+@keyframes lot43pop{from{transform:scale(.82);opacity:.2}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#lot43Dialog [data-state=win] .lot43-winner{animation:none}}
+.lot43-prize-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e0e6e9;padding:11px 0;font-size:14px;overflow-wrap:anywhere}
+.lot43-prize-row>strong{min-width:0;flex:1}.lot43-prize-row>span{flex-shrink:0;font-size:12px;color:#526777}.lot43-prize-row>button{flex-shrink:0;padding:8px 10px;border:1px solid #c8d5dd;border-radius:8px;background:#fff;font-size:12px;min-height:44px}
+#lot43EntryState{padding:12px;border-radius:10px;background:#eaf2f7;font-weight:800;font-size:14px;line-height:1.5}
+#lot43EntryState[data-ok=true]{background:#e6f5ed;color:#226344}
+#lot43Message{white-space:pre-wrap;overflow-wrap:anywhere}
+#lottery43 .primary:disabled{opacity:.45}
+#lottery43 .primary{text-align:center;min-height:48px}
+#lot43PrizeForm{margin:0}
 </style></head><body>
 <div id="gate" class="gate"><div><strong>WE ARE THE 26TH GENERATION.</strong><h1>CARILLON<br>REUNION 2027</h1><p id="gateMessage" role="status">LINEアカウントを確認しています…</p><button id="retry" class="primary" hidden>もう一度確認する</button></div></div>
 <div id="app" class="app" hidden><header class="top"><span>CARILLON REUNION 2027</span><span id="previewBadge" class="preview">管理者プレビュー</span></header><div id="connection" class="status" role="status" hidden></div><div id="draft40Banner" class="draft40banner" hidden>管理者専用：設定の表示プレビュー中（未公開・未保存） <button type="button" id="draft40Exit" class="secondary-btn">実データの表示に戻す</button></div>
@@ -51,7 +75,7 @@ body:has(#qr41Result[open]){overflow:hidden}
 <div class="section" style="padding-top:0"><div class="kicker">LATEST NEWS</div><h2>お知らせ</h2><div id="latest"></div><button class="primary" data-go="notices">お知らせ一覧を見る　›</button></div>
 <details class="dev" id="designPreview" hidden><summary>管理者専用：季節・開催フェーズの見た目を確認</summary><p class="small">この端末の表示だけを変更します。サーバー設定・公開状態・開催時刻には影響しません。</p><label for="seasonSelect">季節</label><select id="seasonSelect"><option value="auto">自動（サーバー）</option><option value="winter">冬</option><option value="spring">桜</option><option value="green">新緑</option><option value="summer">夏</option><option value="autumn">紅葉</option><option value="christmas">クリスマス</option></select><label for="phaseSelect">開催フェーズ</label><select id="phaseSelect"><option value="auto">自動（サーバー）</option><option value="survey">参加希望アンケート</option><option value="eventDecided">開催概要決定</option><option value="formal">正式受付</option><option value="weekBefore">開催1週間前</option><option value="dayBefore">開催前日</option><option value="eve">開催前夜</option><option value="eventDay">開催当日・開宴前</option><option value="during">開催中</option><option value="post">開催後</option></select></details>
 </div>
-<div id="event" data-page hidden><header class="subhead"><p>EVENT INFORMATION</p><h1>開催情報</h1></header><div class="section"><div class="panel"><div class="kicker">SAVE THE DATE</div><h2>2027.12.30 THU</h2><dl id="eventFields" class="kv"></dl><p class="small">未確定・未公開の情報は「準備中」と表示します。</p></div><div class="panel" id="photo"><h3>フォトコン</h3><p>詳細は今後のお知らせをご確認ください。</p></div><div class="panel" id="photoShare"><h3>写真共有</h3><p id="photoText">準備中。公開後にご案内します。</p><a id="photoLink" class="link" hidden rel="noopener noreferrer" target="_blank">写真共有ページを開く</a></div><div class="panel" id="lottery"><h3>抽選会</h3><p>詳細は今後のお知らせをご確認ください。</p></div></div></div>
+<div id="event" data-page hidden><header class="subhead"><p>EVENT INFORMATION</p><h1>開催情報</h1></header><div class="section"><div class="panel"><div class="kicker">SAVE THE DATE</div><h2>2027.12.30 THU</h2><dl id="eventFields" class="kv"></dl><p class="small">未確定・未公開の情報は「準備中」と表示します。</p></div><div class="panel" id="photo"><h3>フォトコン</h3><p>詳細は今後のお知らせをご確認ください。</p></div><div class="panel" id="photoShare"><h3>写真共有</h3><p id="photoText">準備中。公開後にご案内します。</p><a id="photoLink" class="link" hidden rel="noopener noreferrer" target="_blank">写真共有ページを開く</a></div><div class="panel" id="lottery"><div class="kicker">LOTTERY</div><h3>大抽選会</h3><p>詳細は今後のお知らせをご確認ください。</p><details id="lot43PublicPreview" hidden><summary>参加者画面を試す（管理者専用）</summary><p class="small">当日に公開する画面の見本です。受付完了で自動エントリーされます。</p><div class="settings40"><label for="lot43Person">練習用の参加者</label><select id="lot43Person"></select><p id="lot43EntryState" role="status"></p><div id="lot43OwnWin" class="lot43-show" hidden><p class="lot43-eyebrow">CONGRATULATIONS!</p><h2>当選おめでとう！</h2><p id="lot43OwnPrize" class="lot43-prize"></p></div><details class="setting-block"><summary>景品一覧を見る</summary><div id="lot43PublicPrizes"></div></details></div></details></div></div></div>
 <div id="notices" data-page hidden><header class="subhead"><p>NEWS & UPDATES</p><h1>お知らせ</h1></header><div class="section" id="allNotices"></div></div>
 <div id="mypage" data-page hidden><header class="subhead"><p>MY PAGE</p><h1>マイページ</h1></header><div class="section"><div class="panel"><span id="role" class="pill">LINE認証済み</span><h3 style="margin-top:12px">本人登録</h3><div id="profile"><p>登録状況を確認中…</p></div><button id="startRegistration" class="primary" hidden>本人登録・参加希望アンケート　›</button><p class="small">上の登録状況は実データです。下の正式申込プレビューとは別です。</p><button class="secondary-btn" id="openFormalPreview" hidden>正式参加申込を試す　›</button></div><div id="registrationPanel" class="panel reg-form" hidden><div class="kicker">REGISTRATION</div><h3>本人登録・参加希望アンケート</h3><div class="reg-preview" id="regPreview">管理者プレビュー：入力・確認・完了画面を試せます。実際の申請は送信されません。</div><div id="regEntry"><p class="reg-step">STEP 1 / 3　区分選択</p><p>あなたはどちらですか？</p><div class="reg-choice"><button type="button" id="chooseAlumni" aria-pressed="false">卒業生<br><small>26期生の方</small></button><button type="button" id="chooseTeacher" aria-pressed="false">先生<br><small>お世話になった先生方</small></button></div><form id="regForm" hidden><p class="reg-step">STEP 2 / 3　本人情報・参加希望</p><fieldset id="alumniFields" disabled><label class="form-label" for="regClass">卒業時のクラス<span class="required">必須</span></label><select id="regClass" required><option value="">選択してください</option><option value="1">1組</option><option value="2">2組</option><option value="3">3組</option><option value="4">4組</option><option value="5">5組</option><option value="6">6組</option></select><label class="form-label" for="oldName">卒業時の氏名<span class="required">必須</span></label><input type="text" id="oldName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="currentName">現在の氏名（変更がある場合）</label><input type="text" id="currentName" maxlength="80" autocomplete="off" placeholder="任意"></fieldset><fieldset id="teacherFields" disabled hidden><label class="form-label" for="teacherName">お名前<span class="required">必須</span></label><input type="text" id="teacherName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="teacherDetail">当時の担当クラス・教科・部活動など</label><input type="text" id="teacherDetail" maxlength="200" autocomplete="off" placeholder="任意"></fieldset><fieldset><legend class="form-label">参加希望<span class="required">必須</span></legend><p class="small">現時点でのご希望をお聞かせください。正式な参加申込ではありません。</p><div class="choices"><label class="attend-yes"><input type="radio" name="attendance" value="参加希望" required>参加希望</label><label class="attend-maybe"><input type="radio" name="attendance" value="検討中">検討中</label><label class="attend-no"><input type="radio" name="attendance" value="不参加希望">不参加希望</label></div></fieldset><label class="form-label" for="regComment">その他ご意見・ご要望（任意）</label><textarea id="regComment" maxlength="1000" placeholder="ご自由にご記入ください"></textarea><p class="small">入力内容は本人確認・同窓会の運営に使用します。本人確認後に登録が完了します。</p><button class="primary" type="submit">入力内容を確認する　›</button></form></div><div id="regReview" hidden><p class="reg-step">STEP 3 / 3　入力内容の確認</p><dl id="regReviewFields" class="kv reg-review"></dl><p class="small">入力内容に誤りがないかご確認ください。</p><button type="button" class="primary" id="regSubmit">テスト申請する（送信なし）</button><button type="button" class="secondary-btn" id="regEdit">入力内容を修正する</button></div><div id="regDone" hidden><h3 id="regDoneTitle">テスト申請完了！</h3><p id="regDoneText">実際の名簿や申請データには何も保存していません。</p><button type="button" id="regAgain" class="secondary-btn">もう一度試す</button></div><p id="regMessage" class="reg-message" role="status" hidden></p><button type="button" id="regClose" class="secondary-btn">マイページに戻る</button></div><div id="formalPanel" class="panel reg-form" hidden><div class="kicker">ATTENDANCE / MY TICKET</div><h3>正式参加申込</h3><div class="reg-preview">管理者プレビュー：以下はすべて架空の登録・料金・規約です。申込・キャンセル・入金処理は送信されません。</div><label class="form-label" for="formalDemoCategory">参加区分（テスト用）</label><select id="formalDemoCategory"><option value="alumni">卒業生（10,000円）</option><option value="teacherFree">先生（無料招待）</option><option value="teacherPaid">先生（5,000円）</option></select><label class="form-label" for="formalDemoState">受付状況（テスト用）</label><select id="formalDemoState"><option value="open">正式申込受付中</option><option value="closed">正式申込受付停止中</option><option value="pending">本人登録承認待ち</option><option value="unconfirmed">参加費未確定</option><option value="cancelOnly">申込終了・取消期限内（参加済み）</option><option value="late">キャンセル期限終了（参加済み）</option><option value="paid">入金済み・取消期限内（参加済み）</option></select><div class="ticket-preview"><span class="pill" id="formalDemoBadge">未回答</span><h3 id="formalDemoTitle" class="current-status" role="status">出欠未回答</h3><p class="status-time" id="formalStatusTime">テスト状態：未更新</p><dl id="formalDemoFields" class="kv"></dl><p id="formalDemoHint" class="small"></p></div><div id="formalDemoForm" hidden><h3>出欠の回答</h3><div class="choices"><label class="attend-yes"><input type="radio" name="formalChoice" value="参加">参加する</label><label class="attend-no"><input type="radio" name="formalChoice" value="不参加">参加しない</label></div><div class="policy-demo"><b>参加条件・キャンセル規約（サンプル）</b><p>実際の支払い方法・キャンセル期限・キャンセル料・返金条件は未確定です。この画面では、期限内の取消と期限後の問い合わせの流れのみを試せます。実際の規約が確定するまで正式受付は開始しません。</p></div><label class="check-agree"><input type="checkbox" id="formalAgree">上記のサンプル条件を確認しました</label><button class="primary" type="button" id="formalReviewBtn">回答内容を確認　›</button></div><div id="formalConfirmPanel" hidden><h3 id="formalConfirmTitle">申込内容の確認</h3><dl class="kv" id="formalConfirmFields"></dl><div id="cancelWarning" class="cancel-warning" hidden><strong>まだキャンセルされていません。</strong><p>確定すると、正式出欠が不参加になり、参加チケットは無効になります。入金済みの場合の返金・キャンセル料は実際の規約に従います。</p><label class="check-agree"><input type="checkbox" id="cancelAgree">参加を取り消すことを確認しました。</label></div><button class="primary" id="formalConfirmBtn" type="button">テスト確定（送信なし）</button><button class="secondary-btn" id="formalBackBtn" type="button">戻る</button></div><div id="ticketPreview" class="ticket-demo" hidden><div class="kicker">CARILLON REUNION 2027</div><h3>参加チケット</h3><p>2027.12.30 THU</p><div class="qr41ticket"><span class="qr41tag">TEST TICKET / 練習専用</span><img id="qr41Personal" alt="受付練習用QRコード" width="210" height="210"><strong id="qr41PersonalCode"></strong><p class="small">架空の受付データに対応する練習用コードです。本番では使用できません。</p></div></div><details id="cancelArea" class="cancel-area" hidden><summary>参加内容の変更・キャンセルについて</summary><p class="small" id="cancelAreaHint"></p><button id="formalCancelBtn" class="cancel-link" type="button" hidden>キャンセル手続きへ進む　›</button></details><p id="formalDemoMessage" class="reg-message" role="status" hidden></p><button type="button" id="formalResetBtn" class="secondary-btn">テスト状態をリセット</button><button type="button" id="formalCloseBtn" class="secondary-btn">マイページに戻る</button></div><div id="adminPanel" class="panel" hidden><h3>管理者メニュー</h3><p>最高管理者として認証済み。現在は読み取り専用プレビューです。</p><button class="primary" id="teacherCounts">先生の登録状況を確認　›</button><p id="teacherResult" role="status"></p><button class="primary" id="openOps" type="button">運営ダッシュボード　›</button>
 <div id="opsPanel" class="ops" hidden>
@@ -80,10 +104,20 @@ body:has(#qr41Result[open]){overflow:hidden}
 <dialog id="qr41Result" aria-labelledby="qr41Name" aria-describedby="qr41State"><div id="qr41State" class="qr41state"></div><h2 id="qr41Name" tabindex="-1"></h2><dl class="kv" id="qr41Fields"></dl><div id="qr41ConfirmArea" hidden><label class="check-agree" id="qr41CashLabel" hidden><input id="qr41Cash" type="checkbox"><span id="qr41CashText"></span></label><label class="check-agree"><input id="qr41Confirm" type="checkbox"><span>本人・参加状況を確認しました</span></label><button id="qr41Commit" type="button" class="primary" disabled>受付を確定（練習）</button></div><button id="qr41Next" class="secondary-btn" type="button">閉じる（受付しない）</button></dialog>
 <details class="setting-block"><summary>読み取りテスト用QRを表示</summary><label for="qr41Sample">サンプルチケット</label><select id="qr41Sample"></select><div class="qr41ticket"><span class="qr41tag">練習専用</span><img id="qr41SampleImg" alt="読み取り練習用QRコード" width="210" height="210"><strong id="qr41SampleCode"></strong></div><p class="small">別端末の画面に表示して読み取るか、コードを手入力してください。</p></details>
 <div class="setting-block"><h3>受付履歴（練習）</h3><div id="qr41History"></div></div><button class="secondary-btn" id="qr41Reset" type="button">受付練習をリセット</button><button class="secondary-btn" id="qr41Close" type="button">受付画面を閉じる</button></section>
+<button id="openLottery43" class="secondary-btn" type="button">大抽選会（操作練習）　›</button>
+<section class="settings40" id="lottery43" hidden>
+<div class="kicker">LOTTERY / 2027.12.30</div><h3>大抽選会</h3><div class="preview-banner">練習モード：受付済みの架空参加者だけが自動エントリー。景品・当選履歴はこの画面内だけで管理し、実データには書き込みません。</div>
+<div id="lot43Metrics" class="ops-metrics"></div>
+<div class="setting-block"><h3>景品を登録</h3><form id="lot43PrizeForm"><label for="lot43PrizeName">景品名</label><input id="lot43PrizeName" maxlength="60" placeholder="例：特賞" required><label for="lot43PrizeQty">個数</label><input id="lot43PrizeQty" type="number" min="1" max="100" value="1" required><button class="secondary-btn" type="submit">景品を追加する</button></form><p class="small">初期の景品はサンプルです。</p><div id="lot43PrizeList"></div></div>
+<div class="setting-block"><h3>抽選する</h3><label for="lot43Prize">景品を選択</label><select id="lot43Prize"></select><p id="lot43Pool" class="small"></p><button id="lot43Draw" class="primary" type="button" disabled>抽選スタート！</button><p id="lot43Message" class="small" role="status" aria-live="polite"></p></div>
+<div class="setting-block"><h3>当選履歴（練習）</h3><div id="lot43History"></div><button id="lot43Void" class="secondary-btn danger-preview" type="button" disabled>直前の当選を取り消す（再抽選用）</button><p class="small">取消した当選は履歴に残ります。その景品の再抽選では取消済みの人を除外します。</p></div>
+<button id="lot43ParticipantPreview" class="secondary-btn" type="button">参加者側の表示を確認する　›</button><button id="lot43Reset" class="secondary-btn" type="button">抽選練習だけをリセット</button><button id="lot43Close" class="secondary-btn" type="button">抽選会画面を閉じる</button>
+<dialog id="lot43Dialog" aria-labelledby="lot43Title"><div class="lot43-show" id="lot43Stage" data-state="draw"><p class="lot43-eyebrow">CARILLON REUNION 2027</p><h2 id="lot43Title">抽選中…</h2><p id="lot43StagePrize" class="lot43-prize"></p><p id="lot43StageName" class="lot43-winner"></p><p id="lot43StageGroup" class="lot43-group"></p></div><button id="lot43Done" class="secondary-btn" type="button" disabled>閉じる・次の抽選へ</button></dialog>
+</section>
 <button id="opsClose" class="secondary-btn" type="button">運営ダッシュボードを閉じる</button></div></div></div></div>
 </main><nav class="nav" aria-label="メインメニュー"><button data-go="home" aria-current="page"><span data-icon="home"></span>ホーム</button><button data-go="event"><span data-icon="calendar"></span>開催情報</button><button data-go="notices"><span data-icon="bell"></span>お知らせ</button><button data-go="mypage"><span data-icon="person"></span>マイページ</button></nav></div>
 <script>
-// CARILLON STEP42
+// CARILLON STEP43
 'use strict';
 const LIFF_ID='2013197860-QL84Kxc8';const API='https://script.google.com/macros/s/AKfycbxBhy3GzNlNXMW6sjMt9zaDhFy-Htcm0zfFT1bmPJo1nety9JA91MO0TCwiZAPX9WJD/exec';
 const $=id=>document.getElementById(id);let eventData=null,auth=null,timer=null,profileLoaded=false;const iconPaths={home:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-9 12a3 3 0 0 0 6 0"/>',person:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2m1-15a3 3 0 0 1 0 6m1 3c3 0 4 3 4 6"/>',camera:'<rect x="2" y="6" width="20" height="15" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 6l2-3h6l2 3"/>',gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8C1 8 6 0 12 8c6-8 11 0 0 0"/>'};document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPaths[el.dataset.icon]+'</svg>'});
@@ -242,8 +276,93 @@ $('qr41Lookup').addEventListener('click',()=>{if(qr41Active())qr41Show(qr41Find(
 $('qr41Manual').addEventListener('click',()=>{if(qr41Active())qr41Show(qr41Rows.find(r=>r.id===$('qr41Pick').value));});
 $('qr41Scan').addEventListener('click',async()=>{if(!qr41Active()||qr41Scanning)return;qr41Clear();const epoch=qr41Epoch;qr41Scanning=true;$('qr41Scan').disabled=true;try{if(typeof liff.scanCodeV2!=='function'||(typeof liff.isApiAvailable==='function'&&!liff.isApiAvailable('scanCodeV2')))throw Error('unavailable');const result=await liff.scanCodeV2();if(!qr41Active()||epoch!==qr41Epoch)return;if(typeof result?.value!=='string')throw Error('cancel');qr41Show(qr41Find(result.value));}catch{if(qr41Active()&&epoch===qr41Epoch)text('qr41Message','読み取りを完了できませんでした。手動選択またはコード入力を利用してください。');}finally{qr41Scanning=false;$('qr41Scan').disabled=false;}});
 $('qr41Confirm').addEventListener('change',qr41Update);$('qr41Cash').addEventListener('change',qr41Update);$('qr41Mode').addEventListener('change',()=>{if(qr41Active()){qr41Clear();text('qr41Message','練習条件を変更しました。もう一度照合してください。');}});
-$('qr41Commit').addEventListener('click',()=>{if(!qr41Active())return;const r=qr41Rows.find(x=>x.id===qr41Selected),mode=$('qr41Mode').value;if(!qr41CanCommit(r,mode,$('qr41Confirm').checked,$('qr41Cash').checked))return;const cash=qr41Plan(r,mode).cash?r.fee:0;r.checked=true;if(cash)r.payment='入金済';qr41Log.push({id:r.id,name:r.name,cash,time:new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})});qr41Stats();qr41ReturnToScan();$('qr41Message').dataset.tone='ok';text('qr41Message','✓ '+r.name+'：受付完了（練習）');});
-$('qr41Next').addEventListener('click',qr41ReturnToScan);$('qr41Result').addEventListener('cancel',e=>{e.preventDefault();qr41ReturnToScan();});$('qr41Sample').addEventListener('change',qr41Sample);$('qr41Reset').addEventListener('click',()=>{if(qr41Active()&&window.confirm('この画面の練習用受付履歴を消去しますか？'))qr41Reset();});$('qr41Close').addEventListener('click',()=>{qr41Clear();$('reception41').hidden=true;});$('opsClose').addEventListener('click',()=>{qr41Clear();$('reception41').hidden=true;});
+$('qr41Commit').addEventListener('click',()=>{if(!qr41Active())return;const r=qr41Rows.find(x=>x.id===qr41Selected),mode=$('qr41Mode').value;if(!qr41CanCommit(r,mode,$('qr41Confirm').checked,$('qr41Cash').checked))return;const cash=qr41Plan(r,mode).cash?r.fee:0;r.checked=true;if(cash)r.payment='入金済';qr41Log.push({id:r.id,name:r.name,cash,time:new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})});qr41Stats();lot43Render();qr41ReturnToScan();$('qr41Message').dataset.tone='ok';text('qr41Message','✓ '+r.name+'：受付完了（練習）');});
+$('qr41Next').addEventListener('click',qr41ReturnToScan);$('qr41Result').addEventListener('cancel',e=>{e.preventDefault();qr41ReturnToScan();});$('qr41Sample').addEventListener('change',qr41Sample);$('qr41Reset').addEventListener('click',()=>{if(qr41Active()&&window.confirm('練習用の受付履歴と抽選履歴を消去しますか？')){qr41Reset();lot43ResetHistory();}});$('qr41Close').addEventListener('click',()=>{qr41Clear();$('reception41').hidden=true;});$('opsClose').addEventListener('click',()=>{qr41Clear();$('reception41').hidden=true;});
 
-(async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}auth=await request('auth');if(!auth.ok||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true||auth.registrationEnabled!==false){gate('現在準備中です。公開までお待ちください。');return;}eventData=await request('getEvent');if(!eventData.ok||eventData.date!=='2027-12-30'){gate('開催情報を取得できません。管理者プレビュー設定をご確認ください。',true);return;}renderEvent();$('designPreview').hidden=false;$('adminPanel').hidden=false;text('role','最高管理者');$('survey').disabled=false;text('survey','参加希望アンケートを試す　›');$('startRegistration').hidden=false;$('openFormalPreview').hidden=false;$('gate').hidden=true;$('app').hidden=false;}catch{gate('LINE認証または通信に失敗しました。LINEから開き直してください。',true)}})();
+
+// STEP43: lottery rehearsal uses only the synthetic QR reception roster. No network writes.
+const lot43Seed=()=>[{id:1,name:'サンプル特賞',qty:1},{id:2,name:'サンプル景品 A',qty:2},{id:3,name:'サンプル景品 B',qty:1}];
+let lot43Prizes=lot43Seed(),lot43NextId=4,lot43History=[],lot43Busy=false,lot43Anim=null;
+function lot43Active(){return opsAllowed()&&!$('lottery43').closest('[hidden]');}
+function lot43Winners(){return lot43History.filter(x=>!x.voided);}
+function lot43Remaining(prize){return prize?Math.max(0,prize.qty-lot43Winners().filter(x=>x.prizeId===prize.id).length):0;}
+function lot43Attendees(){return qr41Rows.filter(r=>r.formal==='参加'&&r.checked===true);}
+function lot43Candidates(prize){const winners=new Set(lot43Winners().map(x=>x.personId));const excludes=new Set(lot43History.filter(x=>x.voided&&x.prizeId===prize?.id).map(x=>x.personId));return lot43Attendees().filter(r=>!winners.has(r.id)&&!excludes.has(r.id));}
+function lot43Current(){return lot43Prizes.find(x=>String(x.id)===$('lot43Prize').value);}
+function lot43Index(n){if(!Number.isInteger(n)||n<1)throw Error('empty lottery');const limit=Math.floor(4294967296/n)*n,b=new Uint32Array(1);do{crypto.getRandomValues(b);}while(b[0]>=limit);return b[0]%n;}
+function lot43Line(prize,editable=false){const el=opsNode('div','');el.className='lot43-prize-row';el.append(opsNode('strong',prize.name),opsNode('span','残り '+lot43Remaining(prize)+' / '+prize.qty+'個'));if(editable&&!lot43History.some(x=>x.prizeId===prize.id)){const del=opsNode('button','削除');del.type='button';del.disabled=lot43Busy;del.addEventListener('click',()=>{if(!lot43Active()||lot43Busy||lot43History.some(x=>x.prizeId===prize.id)||!window.confirm('「'+prize.name+'」を景品一覧から削除しますか？'))return;lot43Prizes=lot43Prizes.filter(p=>p.id!==prize.id);lot43Render();});el.append(del);}return el;}
+function lot43Public(){
+ const row=qr41Rows.find(r=>r.id===$('lot43Person').value),win=lot43Winners().find(x=>x.personId===row?.id);
+ const entered=!!row&&row.checked===true&&row.formal==='参加';
+ $('lot43EntryState').dataset.ok=String(entered);
+ text('lot43EntryState',entered?'抽選参加済み（受付完了で自動エントリー）':'受付完了後に抽選へ自動参加できます。');
+ $('lot43OwnWin').hidden=!entered||!win;text('lot43OwnPrize',entered&&win?win.prizeName:'');
+ $('lot43PublicPrizes').replaceChildren(...lot43Prizes.map(p=>lot43Line(p)));
+}
+function lot43Render(){
+ const attendees=lot43Attendees(),winners=lot43Winners(),select=$('lot43Prize'),before=select.value;
+ $('lot43Metrics').replaceChildren(opsMetric('抽選参加者',attendees.length+'人','受付完了で自動参加'),opsMetric('当選者',winners.length+'人','重複当選なし'));
+ $('lot43PrizeList').replaceChildren(...lot43Prizes.map(p=>lot43Line(p,true)));
+ select.replaceChildren();
+ const placeholder=opsNode('option','景品を選択してください');placeholder.value='';select.append(placeholder);
+ for(const p of lot43Prizes){const o=opsNode('option',p.name+'（残り '+lot43Remaining(p)+'個）');o.value=String(p.id);o.disabled=lot43Remaining(p)===0;select.append(o);}
+ const old=lot43Prizes.find(x=>String(x.id)===before);
+ if(old&&lot43Remaining(old)>0)select.value=before;
+ else select.value=String(lot43Prizes.find(p=>lot43Remaining(p)>0)?.id||'');
+ const current=lot43Current(),pool=lot43Candidates(current);
+ text('lot43Pool',current?'この景品の抽選対象：'+pool.length+'人':'抽選可能な景品がありません。');
+ $('lot43Draw').disabled=lot43Busy||!current||lot43Remaining(current)<1||pool.length===0;
+ $('lot43Void').disabled=lot43Busy||winners.length===0;
+ const hist=$('lot43History');hist.replaceChildren();
+ if(!lot43History.length)opsEmpty(hist,'まだ当選者はいません。');
+ for(const x of [...lot43History].reverse())hist.append(opsCard(x.prizeName,[x.name+' ／ '+x.group,x.time+' JST',x.voided?'取消済み：'+x.voidTime+' JST':'当選確定']));
+ lot43Public();
+}
+function lot43ResetHistory(){lot43History=[];text('lot43Message','抽選履歴をリセットしました（練習）。');lot43Render();}
+function lot43Draw(){
+ if(!lot43Active()||lot43Busy)return;
+ const prize=lot43Current(),pool=lot43Candidates(prize);
+ if(!prize||!lot43Remaining(prize)||!pool.length)return;
+ let winner;try{winner=pool[lot43Index(pool.length)];}catch{text('lot43Message','抽選に失敗しました。もう一度お試しください。');return;}
+ lot43Busy=true;lot43Render();
+ $('lot43Stage').dataset.state='draw';text('lot43Title','抽選中…');text('lot43StagePrize',prize.name);text('lot43StageName','');text('lot43StageGroup','');
+ $('lot43Done').disabled=true;$('lot43Dialog').showModal();text('lot43Message','');
+ const finish=()=>{
+  clearInterval(lot43Anim);lot43Anim=null;
+  // The candidate was selected uniformly once; rolling names are purely visual.
+  lot43History.push({prizeId:prize.id,prizeName:prize.name,personId:winner.id,name:winner.name,group:winner.group,voided:false,time:new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})});
+  $('lot43Stage').dataset.state='win';text('lot43Title','当選おめでとう！');text('lot43StageName',winner.name);text('lot43StageGroup',winner.group);
+  lot43Busy=false;$('lot43Done').disabled=false;lot43Render();text('lot43Message','当選確定：'+winner.name+' ／ '+prize.name);
+ };
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+ let i=0;lot43Anim=setInterval(()=>{text('lot43StageName',pool[i++%pool.length].name);},100);setTimeout(finish,2100);
+}
+for(const r of qr41Rows){const opt=opsNode('option',r.name);opt.value=r.id;$('lot43Person').append(opt);}
+$('lot43PublicPreview').hidden=!opsAllowed(); // also enabled after admin authentication
+$('lot43Person').addEventListener('change',lot43Public);
+$('openLottery43').addEventListener('click',()=>{if(!opsAllowed())return;$('lottery43').hidden=false;lot43Render();$('lottery43').scrollIntoView({block:'start'});});
+$('lot43Close').addEventListener('click',()=>{if(!lot43Busy)$('lottery43').hidden=true;});
+$('opsClose').addEventListener('click',()=>{if(!lot43Busy)$('lottery43').hidden=true;});
+$('lot43PrizeForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!lot43Active()||lot43Busy)return;
+ const name=$('lot43PrizeName').value.trim(),qty=Number($('lot43PrizeQty').value);
+ if(!name||name.length>60||!Number.isInteger(qty)||qty<1||qty>100){text('lot43Message','景品名と個数（1〜100個）を入力してください。');return;}
+ if(lot43Prizes.length>=50){text('lot43Message','景品は練習画面では50種類まで追加できます。');return;}
+ if(lot43Prizes.some(p=>p.name===name)){text('lot43Message','同じ景品名が登録済みです。');return;}
+ const id=lot43NextId++;lot43Prizes.push({id,name,qty});$('lot43PrizeName').value='';$('lot43PrizeQty').value='1';lot43Render();$('lot43Prize').value=String(id);lot43Render();text('lot43Message','景品を追加しました（練習）。');
+});
+$('lot43Prize').addEventListener('change',lot43Render);
+$('lot43Draw').addEventListener('click',lot43Draw);
+$('lot43Done').addEventListener('click',()=>{if(!lot43Busy)$('lot43Dialog').close();});
+$('lot43Dialog').addEventListener('cancel',e=>{e.preventDefault();if(!lot43Busy)$('lot43Dialog').close();});
+$('lot43Void').addEventListener('click',()=>{
+ if(!lot43Active()||lot43Busy)return;
+ const x=lot43Winners().at(-1);if(!x||!window.confirm(x.name+' の「'+x.prizeName+'」当選を取り消しますか？ 履歴に記録し、同じ景品の再抽選ではこの人を除外します。'))return;
+ x.voided=true;x.voidTime=new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'});lot43Render();$('lot43Prize').value=String(x.prizeId);lot43Render();text('lot43Message','当選を取り消しました。対象がいれば、同じ景品でもう一度抽選できます。');
+});
+$('lot43Reset').addEventListener('click',()=>{if(lot43Active()&&!lot43Busy&&window.confirm('景品と当選履歴を初期状態に戻しますか？ 受付履歴は残ります。')){lot43Prizes=lot43Seed();lot43NextId=4;lot43ResetHistory();}});
+$('lot43ParticipantPreview').addEventListener('click',()=>{if(!lot43Active())return;if($('lottery').hidden){text('lot43Message','設定見本で抽選会が非表示です。表示を有効にしてから確認してください。');return;}$('lot43PublicPreview').open=true;lot43Public();showPage('event','lottery');});
+lot43Render();
+
+(async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}auth=await request('auth');if(!auth.ok||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true||auth.registrationEnabled!==false){gate('現在準備中です。公開までお待ちください。');return;}eventData=await request('getEvent');if(!eventData.ok||eventData.date!=='2027-12-30'){gate('開催情報を取得できません。管理者プレビュー設定をご確認ください。',true);return;}renderEvent();$('designPreview').hidden=false;$('adminPanel').hidden=false;$('lot43PublicPreview').hidden=false;text('role','最高管理者');$('survey').disabled=false;text('survey','参加希望アンケートを試す　›');$('startRegistration').hidden=false;$('openFormalPreview').hidden=false;$('gate').hidden=true;$('app').hidden=false;}catch{gate('LINE認証または通信に失敗しました。LINEから開き直してください。',true)}})();
 </script></body></html>
