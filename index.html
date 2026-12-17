@@ -91,6 +91,24 @@ body:has(#lot43Dialog[open]){overflow:hidden}
 #photo44Public img.photo44-draft{display:block;width:100%;max-height:220px;object-fit:contain;background:#edf2f4;border-radius:8px;margin:10px 0}
 #photo44Public img.photo44-draft[hidden]{display:none}
 #photo44Public .check-agree{margin:12px 0;min-height:44px}
+/* STEP45–47: exception review, album & notice rehearsals */
+.ops-quick43 #openPhoto44,.ops-quick43 #openAlbum46,.ops-quick43 #openNotice47{grid-column:1/-1}
+#photo45ReportDialog{box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto;border:1px solid #d7e1e7;padding:18px;border-radius:16px;overflow:auto;color:var(--ink);background:white}
+#photo45ReportDialog::backdrop{background:#172b3e99}
+#photo45ReportDialog h3{margin-top:0}
+body:has(#photo45ReportDialog[open]){overflow:hidden}
+.photo45-report-btn{display:block;width:max-content;max-width:100%;min-height:44px!important;background:transparent;border:0;color:#607687;font-size:12px;padding:8px 2px;margin:3px 0 0 auto;text-align:right!important;text-decoration:underline}
+.photo45-report-card{border:1px solid #e0caa6;background:#fffaf1;padding:12px;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
+.photo45-report-card img{display:block;width:100%;max-height:190px;object-fit:contain;background:#eef2f4;border-radius:8px}
+.photo45-report-card h4{margin:8px 0}
+.photo45-report-card p{font-size:13px;line-height:1.6}
+.photo45-report-card button{min-height:46px;text-align:center;margin-top:8px}
+#album46Card{background:#e7f2f8;border-radius:12px;padding:15px;margin:12px 0}
+#album46Card h3{margin:0 0 8px}
+#album46Status,#notice47Message{white-space:pre-wrap;overflow-wrap:anywhere}
+#notice47Public .ops-record{white-space:pre-wrap}
+#notice47Admin .primary,#album46Admin .primary{text-align:center;min-height:48px}
+#notice47Summary{padding:12px;background:#eaf6fc;color:#205777;border-radius:10px;font-weight:800;line-height:1.6;white-space:pre-line}
 </style></head><body>
 <div id="gate" class="gate"><div><strong>WE ARE THE 26TH GENERATION.</strong><h1>CARILLON<br>REUNION 2027</h1><p id="gateMessage" role="status">LINEアカウントを確認しています…</p><button id="retry" class="primary" hidden>もう一度確認する</button></div></div>
 <div id="app" class="app" hidden><header class="top"><span>CARILLON REUNION 2027</span><span id="previewBadge" class="preview">管理者プレビュー</span></header><div id="connection" class="status" role="status" hidden></div><div id="draft40Banner" class="draft40banner" hidden>管理者専用：設定の表示プレビュー中（未公開・未保存） <button type="button" id="draft40Exit" class="secondary-btn">実データの表示に戻す</button></div>
@@ -105,13 +123,15 @@ body:has(#lot43Dialog[open]){overflow:hidden}
 <div id="photo44PostArea" class="setting-block" hidden><h3>写真を投稿する</h3><form id="photo44PostForm"><label for="photo44File">写真を選択（練習）</label><input id="photo44File" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif"><button id="photo44Sample" class="secondary-btn" type="button">サンプル写真で試す</button><img id="photo44Draft" class="photo44-draft" alt="投稿する写真のプレビュー" hidden><label for="photo44Title">写真のタイトル</label><input id="photo44Title" maxlength="60" placeholder="例：久しぶりの再会" required><label class="check-agree"><input id="photo44Consent" type="checkbox" required><span>投稿・掲載してよい写真であることを確認しました（練習）</span></label><button id="photo44Submit" class="primary" type="submit" disabled>この写真を投稿する</button></form></div>
 <p id="photo44PublicMessage" class="small" role="status" aria-live="polite"></p>
 <div id="photo44GalleryArea"><h3 id="photo44GalleryTitle">投稿写真</h3><div id="photo44Gallery" class="photo44-list"></div></div>
-<div id="photo44Results" class="photo44-result" hidden><h3>結果発表</h3><div id="photo44PublicRanking" class="photo44-list"></div></div></div></details></div><div class="panel" id="photoShare"><h3>写真共有</h3><p id="photoText">準備中。公開後にご案内します。</p><a id="photoLink" class="link" hidden rel="noopener noreferrer" target="_blank">写真共有ページを開く</a></div><div class="panel" id="lottery"><div class="kicker">LOTTERY</div><h3>大抽選会</h3><p>詳細は今後のお知らせをご確認ください。</p><details id="lot43PublicPreview" hidden><summary>参加者画面を試す（管理者専用）</summary><p class="small">当日に公開する画面の見本です。受付完了で自動エントリーされます。</p><div class="settings40"><label for="lot43Person">練習用の参加者</label><select id="lot43Person"></select><p id="lot43EntryState" role="status"></p><div id="lot43OwnWin" class="lot43-show" hidden><p class="lot43-eyebrow">CONGRATULATIONS!</p><h2>当選おめでとう！</h2><p id="lot43OwnPrize" class="lot43-prize"></p></div><details class="setting-block"><summary>景品一覧を見る</summary><div id="lot43PublicPrizes"></div></details></div></details></div></div></div>
-<div id="notices" data-page hidden><header class="subhead"><p>NEWS & UPDATES</p><h1>お知らせ</h1></header><div class="section" id="allNotices"></div></div>
+<div id="photo44Results" class="photo44-result" hidden><h3>結果発表</h3><div id="photo44PublicRanking" class="photo44-list"></div></div>
+<dialog id="photo45ReportDialog" aria-labelledby="photo45ReportTitle"><h3 id="photo45ReportTitle">写真を通報する</h3><p id="photo45Target"></p><form id="photo45ReportForm"><label for="photo45Reason">理由</label><select id="photo45Reason" required><option value="">選択してください</option><option>本人の掲載許可がない</option><option>不適切な内容</option><option>同窓会と関係がない</option><option>その他</option></select><label for="photo45Detail">詳細（任意）</label><textarea id="photo45Detail" maxlength="200" placeholder="幹事だけが確認します"></textarea><button class="primary" type="submit">幹事に通報（練習）</button><button id="photo45Cancel" class="secondary-btn" type="button">戻る</button></form></dialog>
+</div></details></div><div class="panel" id="photoShare"><h3>写真共有</h3><p id="photoText">準備中。公開後にご案内します。</p><a id="photoLink" class="link" hidden rel="noopener noreferrer" target="_blank">写真共有ページを開く</a><details id="album46Public" hidden><summary>写真アルバムの参加者画面（練習）</summary><div id="album46Card"><h3>思い出の写真</h3><p id="album46PublicStatus"></p><a id="album46Link" class="link" hidden target="_blank" rel="noopener noreferrer">アルバムを開く（設定見本）</a></div><p class="small">開催後に公開する画面の見本です。本番データには反映されません。</p></details></div><div class="panel" id="lottery"><div class="kicker">LOTTERY</div><h3>大抽選会</h3><p>詳細は今後のお知らせをご確認ください。</p><details id="lot43PublicPreview" hidden><summary>参加者画面を試す（管理者専用）</summary><p class="small">当日に公開する画面の見本です。受付完了で自動エントリーされます。</p><div class="settings40"><label for="lot43Person">練習用の参加者</label><select id="lot43Person"></select><p id="lot43EntryState" role="status"></p><div id="lot43OwnWin" class="lot43-show" hidden><p class="lot43-eyebrow">CONGRATULATIONS!</p><h2>当選おめでとう！</h2><p id="lot43OwnPrize" class="lot43-prize"></p></div><details class="setting-block"><summary>景品一覧を見る</summary><div id="lot43PublicPrizes"></div></details></div></details></div></div></div>
+<div id="notices" data-page hidden><header class="subhead"><p>NEWS & UPDATES</p><h1>お知らせ</h1></header><div class="section" id="notice47Public" hidden><div class="panel"><h3>お知らせ・通知の確認（練習）</h3><p class="small">架空の参加者だけに表示するお知らせの見本です。</p><div class="settings40"><label for="notice47Person">練習用の参加者</label><select id="notice47Person"></select></div><div id="notice47Inbox"></div></div></div><div class="section" id="allNotices"></div></div>
 <div id="mypage" data-page hidden><header class="subhead"><p>MY PAGE</p><h1>マイページ</h1></header><div class="section"><div class="panel"><span id="role" class="pill">LINE認証済み</span><h3 style="margin-top:12px">本人登録</h3><div id="profile"><p>登録状況を確認中…</p></div><button id="startRegistration" class="primary" hidden>本人登録・参加希望アンケート　›</button><p class="small">上の登録状況は実データです。下の正式申込プレビューとは別です。</p><button class="secondary-btn" id="openFormalPreview" hidden>正式参加申込を試す　›</button></div><div id="registrationPanel" class="panel reg-form" hidden><div class="kicker">REGISTRATION</div><h3>本人登録・参加希望アンケート</h3><div class="reg-preview" id="regPreview">管理者プレビュー：入力・確認・完了画面を試せます。実際の申請は送信されません。</div><div id="regEntry"><p class="reg-step">STEP 1 / 3　区分選択</p><p>あなたはどちらですか？</p><div class="reg-choice"><button type="button" id="chooseAlumni" aria-pressed="false">卒業生<br><small>26期生の方</small></button><button type="button" id="chooseTeacher" aria-pressed="false">先生<br><small>お世話になった先生方</small></button></div><form id="regForm" hidden><p class="reg-step">STEP 2 / 3　本人情報・参加希望</p><fieldset id="alumniFields" disabled><label class="form-label" for="regClass">卒業時のクラス<span class="required">必須</span></label><select id="regClass" required><option value="">選択してください</option><option value="1">1組</option><option value="2">2組</option><option value="3">3組</option><option value="4">4組</option><option value="5">5組</option><option value="6">6組</option></select><label class="form-label" for="oldName">卒業時の氏名<span class="required">必須</span></label><input type="text" id="oldName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="currentName">現在の氏名（変更がある場合）</label><input type="text" id="currentName" maxlength="80" autocomplete="off" placeholder="任意"></fieldset><fieldset id="teacherFields" disabled hidden><label class="form-label" for="teacherName">お名前<span class="required">必須</span></label><input type="text" id="teacherName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="teacherDetail">当時の担当クラス・教科・部活動など</label><input type="text" id="teacherDetail" maxlength="200" autocomplete="off" placeholder="任意"></fieldset><fieldset><legend class="form-label">参加希望<span class="required">必須</span></legend><p class="small">現時点でのご希望をお聞かせください。正式な参加申込ではありません。</p><div class="choices"><label class="attend-yes"><input type="radio" name="attendance" value="参加希望" required>参加希望</label><label class="attend-maybe"><input type="radio" name="attendance" value="検討中">検討中</label><label class="attend-no"><input type="radio" name="attendance" value="不参加希望">不参加希望</label></div></fieldset><label class="form-label" for="regComment">その他ご意見・ご要望（任意）</label><textarea id="regComment" maxlength="1000" placeholder="ご自由にご記入ください"></textarea><p class="small">入力内容は本人確認・同窓会の運営に使用します。本人確認後に登録が完了します。</p><button class="primary" type="submit">入力内容を確認する　›</button></form></div><div id="regReview" hidden><p class="reg-step">STEP 3 / 3　入力内容の確認</p><dl id="regReviewFields" class="kv reg-review"></dl><p class="small">入力内容に誤りがないかご確認ください。</p><button type="button" class="primary" id="regSubmit">テスト申請する（送信なし）</button><button type="button" class="secondary-btn" id="regEdit">入力内容を修正する</button></div><div id="regDone" hidden><h3 id="regDoneTitle">テスト申請完了！</h3><p id="regDoneText">実際の名簿や申請データには何も保存していません。</p><button type="button" id="regAgain" class="secondary-btn">もう一度試す</button></div><p id="regMessage" class="reg-message" role="status" hidden></p><button type="button" id="regClose" class="secondary-btn">マイページに戻る</button></div><div id="formalPanel" class="panel reg-form" hidden><div class="kicker">ATTENDANCE / MY TICKET</div><h3>正式参加申込</h3><div class="reg-preview">管理者プレビュー：以下はすべて架空の登録・料金・規約です。申込・キャンセル・入金処理は送信されません。</div><label class="form-label" for="formalDemoCategory">参加区分（テスト用）</label><select id="formalDemoCategory"><option value="alumni">卒業生（10,000円）</option><option value="teacherFree">先生（無料招待）</option><option value="teacherPaid">先生（5,000円）</option></select><label class="form-label" for="formalDemoState">受付状況（テスト用）</label><select id="formalDemoState"><option value="open">正式申込受付中</option><option value="closed">正式申込受付停止中</option><option value="pending">本人登録承認待ち</option><option value="unconfirmed">参加費未確定</option><option value="cancelOnly">申込終了・取消期限内（参加済み）</option><option value="late">キャンセル期限終了（参加済み）</option><option value="paid">入金済み・取消期限内（参加済み）</option></select><div class="ticket-preview"><span class="pill" id="formalDemoBadge">未回答</span><h3 id="formalDemoTitle" class="current-status" role="status">出欠未回答</h3><p class="status-time" id="formalStatusTime">テスト状態：未更新</p><dl id="formalDemoFields" class="kv"></dl><p id="formalDemoHint" class="small"></p></div><div id="formalDemoForm" hidden><h3>出欠の回答</h3><div class="choices"><label class="attend-yes"><input type="radio" name="formalChoice" value="参加">参加する</label><label class="attend-no"><input type="radio" name="formalChoice" value="不参加">参加しない</label></div><div class="policy-demo"><b>参加条件・キャンセル規約（サンプル）</b><p>実際の支払い方法・キャンセル期限・キャンセル料・返金条件は未確定です。この画面では、期限内の取消と期限後の問い合わせの流れのみを試せます。実際の規約が確定するまで正式受付は開始しません。</p></div><label class="check-agree"><input type="checkbox" id="formalAgree">上記のサンプル条件を確認しました</label><button class="primary" type="button" id="formalReviewBtn">回答内容を確認　›</button></div><div id="formalConfirmPanel" hidden><h3 id="formalConfirmTitle">申込内容の確認</h3><dl class="kv" id="formalConfirmFields"></dl><div id="cancelWarning" class="cancel-warning" hidden><strong>まだキャンセルされていません。</strong><p>確定すると、正式出欠が不参加になり、参加チケットは無効になります。入金済みの場合の返金・キャンセル料は実際の規約に従います。</p><label class="check-agree"><input type="checkbox" id="cancelAgree">参加を取り消すことを確認しました。</label></div><button class="primary" id="formalConfirmBtn" type="button">テスト確定（送信なし）</button><button class="secondary-btn" id="formalBackBtn" type="button">戻る</button></div><div id="ticketPreview" class="ticket-demo" hidden><div class="kicker">CARILLON REUNION 2027</div><h3>参加チケット</h3><p>2027.12.30 THU</p><div class="qr41ticket"><span class="qr41tag">TEST TICKET / 練習専用</span><img id="qr41Personal" alt="受付練習用QRコード" width="210" height="210"><strong id="qr41PersonalCode"></strong><p class="small">架空の受付データに対応する練習用コードです。本番では使用できません。</p></div></div><details id="cancelArea" class="cancel-area" hidden><summary>参加内容の変更・キャンセルについて</summary><p class="small" id="cancelAreaHint"></p><button id="formalCancelBtn" class="cancel-link" type="button" hidden>キャンセル手続きへ進む　›</button></details><p id="formalDemoMessage" class="reg-message" role="status" hidden></p><button type="button" id="formalResetBtn" class="secondary-btn">テスト状態をリセット</button><button type="button" id="formalCloseBtn" class="secondary-btn">マイページに戻る</button></div><div id="adminPanel" class="panel" hidden><h3>管理者メニュー</h3><p>最高管理者として認証済み。現在は読み取り専用プレビューです。</p><button class="primary" id="teacherCounts">先生の登録状況を確認　›</button><p id="teacherResult" role="status"></p><button class="primary" id="openOps" type="button">運営ダッシュボード　›</button>
 <div id="opsPanel" class="ops" hidden>
-<div class="kicker">OPERATION / 26TH GENERATION</div><h3>運営ダッシュボード <span class="ops-version43">STEP44</span></h3><p class="small">管理者専用・実データの読み取りプレビュー。画面内の練習操作は本番データに反映されません。</p>
+<div class="kicker">OPERATION / 26TH GENERATION</div><h3>運営ダッシュボード <span class="ops-version43">STEP47</span></h3><p class="small">管理者専用・実データの読み取りプレビュー。画面内の練習操作は本番データに反映されません。</p>
 <div class="ops-tabs" role="group" aria-label="運営メニュー"><button data-ops="overview" aria-pressed="true">集計</button><button data-ops="roster" aria-pressed="false">名簿</button><button data-ops="pending" aria-pressed="false">承認待ち</button><button data-ops="practice" aria-pressed="false">操作練習</button></div>
-<div class="ops-quick43"><button id="openReception41" class="secondary-btn" type="button">当日受付・QR　›</button><button id="openLottery43" class="primary" type="button">大抽選会　›</button><button id="openPhoto44" class="secondary-btn" type="button">フォトコンテスト（操作練習）　›</button></div><button id="opsRefresh" class="secondary-btn" type="button">最新データを取得 ↻</button><p id="opsStatus" role="status" class="small">未取得</p>
+<div class="ops-quick43"><button id="openReception41" class="secondary-btn" type="button">当日受付・QR　›</button><button id="openLottery43" class="primary" type="button">大抽選会　›</button><button id="openPhoto44" class="secondary-btn" type="button">フォトコンテスト（操作練習）　›</button><button id="openAlbum46" class="secondary-btn" type="button">写真アルバム（公開練習）　›</button><button id="openNotice47" class="secondary-btn" type="button">お知らせ・通知（操作練習）　›</button></div><button id="opsRefresh" class="secondary-btn" type="button">最新データを取得 ↻</button><p id="opsStatus" role="status" class="small">未取得</p>
 <section data-ops-page="overview"><div id="opsMetrics" class="ops-metrics"></div><p class="small">卒業生の参加率の母数は227人。会場人数は先生を加算。正式参加と参加希望は別集計です。</p><h3>クラス別進捗</h3><div id="opsClasses"></div></section>
 <section data-ops-page="roster" hidden><div class="ops-filters"><label>表示区分<select id="opsClass"><option value="all">卒業生 全クラス</option><option value="1">1組</option><option value="2">2組</option><option value="3">3組</option><option value="4">4組</option><option value="5">5組</option><option value="6">6組</option><option value="teacher">先生</option></select></label><label>氏名検索<input id="opsSearch" type="search" placeholder="氏名を入力" autocomplete="off"></label><label>絞り込み<select id="opsFilter"><option value="all">すべて</option><option value="registered">LINE登録済み</option><option value="interested">参加希望</option><option value="formal">正式参加</option><option value="unpaid">正式参加・未入金</option></select></label></div><p class="small" id="opsRosterCount"></p><div id="opsRoster"></div></section>
 <section data-ops-page="pending" hidden><h3>卒業生の申請</h3><div id="opsPending"></div><h3>先生の申請</h3><div id="opsTeacherPending"></div><p class="small">ここは実際の承認待ち一覧です。承認・却下はまだ接続していません。</p></section>
@@ -146,13 +166,19 @@ body:has(#lot43Dialog[open]){overflow:hidden}
 </section>
 <section id="photo44Admin" class="settings40" hidden><div class="kicker">PHOTO CONTEST</div><h3>フォトコンテスト</h3><div class="preview-banner">練習モード：架空の参加者を使います。1人1枚・1人1票・自分の作品には投票不可（仮ルール）。本番への送信・写真保存は行いません。</div>
 <div id="photo44Metrics" class="ops-metrics"></div><div class="setting-block"><h3>開催状況</h3><label for="photo44Phase">現在の段階（練習）</label><select id="photo44Phase"><option value="post">投稿受付中</option><option value="vote">投票受付中</option><option value="closed">投票終了・集計中</option><option value="result">結果公開</option></select><button id="photo44Apply" class="primary" type="button">この段階に切り替える</button><p id="photo44PhaseStatus" class="small" role="status"></p><button id="photo44View" class="secondary-btn" type="button">参加者画面を開く　›</button></div>
-<div class="setting-block"><h3>投稿管理</h3><p class="small">非表示にした作品は投票対象外となり、投票済みの票は取り消されます。</p><div id="photo44AdminGallery" class="photo44-list"></div></div>
+<div class="setting-block"><h3>通報・要確認 <span id="photo45ReportCount" class="pill">0件</span></h3><p class="small">投稿は自動掲載。通報があった作品だけを優先確認します。通報だけで自動非表示にはしません。</p><div id="photo45Queue"></div><details><summary>対応済み履歴</summary><div id="photo45History"></div></details></div>
+<details class="setting-block"><summary>すべての投稿を確認する</summary><p class="small">非表示にした作品は投票対象外となり、投票済みの票は取り消されます。</p><div id="photo44AdminGallery" class="photo44-list"></div></details>
 <div class="setting-block"><h3>集計・ランキング（幹事用）</h3><div id="photo44AdminRanking"></div><p class="small">票数が同じ場合は同順位。参加者側には結果公開後だけ表示します。</p></div>
 <p class="small" id="photo44Message" role="status"></p><button id="photo44Reset" class="secondary-btn" type="button">フォトコン練習をリセット</button><button id="photo44Close" class="secondary-btn" type="button">フォトコン画面を閉じる</button></section>
+<section id="album46Admin" class="settings40" hidden><div class="kicker">PHOTO ALBUM</div><h3>写真アルバム公開設定</h3><div class="preview-banner">開催後の外部アルバム共有を練習します。フォトコンとは独立しています。URLはこの画面内だけで管理します。</div><div class="setting-block"><label for="album46Url">写真アルバムの共有URL</label><input id="album46Url" type="url" placeholder="https://..." maxlength="2000"><label class="check-agree"><input id="album46Ended" type="checkbox"><span>開催終了後を想定する（練習）</span></label><label class="check-agree"><input id="album46Checked" type="checkbox"><span>共有範囲・掲載許可を確認した（練習）</span></label><button id="album46Publish" class="primary" type="button" disabled>アルバムを公開する（練習）</button><button id="album46Unpublish" class="secondary-btn" type="button" disabled>公開を取り消す（練習）</button><p id="album46Status" class="small" role="status"></p><button id="album46View" class="secondary-btn" type="button">参加者画面を開く　›</button></div><button id="album46Close" class="secondary-btn" type="button">アルバム設定を閉じる</button></section>
+<section id="notice47Admin" class="settings40" hidden><div class="kicker">NOTICE / LINE</div><h3>お知らせ・通知管理</h3><div class="preview-banner">重要連絡のみLINE通知を使う方針。未回答リマインドはアプリ内だけ。すべて架空データによるプレビューで、実際の配信は0件です。</div>
+<div class="setting-block"><h3>配信内容</h3><label for="notice47Type">お知らせの種類</label><select id="notice47Type"><option value="normal">通常のお知らせ</option><option value="important">重要連絡</option><option value="reminder">参加希望アンケート未回答リマインド</option></select><label for="notice47Audience">対象</label><select id="notice47Audience"><option value="all">承認済み登録者</option><option value="formal">正式参加者</option><option value="unanswered">参加希望アンケート未回答者</option></select><label for="notice47Title">タイトル</label><input id="notice47Title" maxlength="80" placeholder="例：開催会場が決まりました"><label for="notice47Body">内容</label><textarea id="notice47Body" maxlength="600" placeholder="お知らせの本文"></textarea><label class="check-agree"><input id="notice47Line" type="checkbox" disabled><span>重要連絡としてLINE通知も行う（練習）</span></label><p class="small">通常の案内・未回答リマインドはアプリ内掲載のみ。ここで表示する人数は架空データであり、実際のLINE課金数ではありません。</p>
+<p id="notice47Summary" role="status"></p><details><summary>配信対象（練習）を確認</summary><div id="notice47Targets"></div></details><label class="check-agree"><input id="notice47Confirm" type="checkbox"><span>内容と対象者を確認しました（練習）</span></label><button id="notice47Send" class="primary" type="button" disabled>配信を確定（練習）</button><p id="notice47Message" class="small" role="status"></p></div>
+<div class="setting-block"><h3>配信履歴（練習）</h3><div id="notice47History"></div><p class="small">同じタイトル・本文は、同じ人・同じ配信経路に二重配信しません。</p></div><button id="notice47View" class="secondary-btn" type="button">参加者のお知らせ画面を確認　›</button><button id="notice47Reset" class="secondary-btn" type="button">通知練習をリセット</button><button id="notice47Close" class="secondary-btn" type="button">通知管理を閉じる</button></section>
 <button id="opsClose" class="secondary-btn" type="button">運営ダッシュボードを閉じる</button></div></div></div></div>
 </main><nav class="nav" aria-label="メインメニュー"><button data-go="home" aria-current="page"><span data-icon="home"></span>ホーム</button><button data-go="event"><span data-icon="calendar"></span>開催情報</button><button data-go="notices"><span data-icon="bell"></span>お知らせ</button><button data-go="mypage"><span data-icon="person"></span>マイページ</button></nav></div>
 <script>
-// CARILLON STEP44
+// CARILLON STEP47
 'use strict';
 const LIFF_ID='2013197860-QL84Kxc8';const API='https://script.google.com/macros/s/AKfycbxBhy3GzNlNXMW6sjMt9zaDhFy-Htcm0zfFT1bmPJo1nety9JA91MO0TCwiZAPX9WJD/exec';
 const $=id=>document.getElementById(id);let eventData=null,auth=null,timer=null,profileLoaded=false;const iconPaths={home:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-9 12a3 3 0 0 0 6 0"/>',person:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2m1-15a3 3 0 0 1 0 6m1 3c3 0 4 3 4 6"/>',camera:'<rect x="2" y="6" width="20" height="15" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 6l2-3h6l2 3"/>',gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8C1 8 6 0 12 8c6-8 11 0 0 0"/>'};document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPaths[el.dataset.icon]+'</svg>'});
@@ -403,7 +429,7 @@ lot43Render();
 // STEP44: photo contest rehearsal. Images and votes never leave this page.
 const photo44PhaseNames={post:'投稿受付中',vote:'投票受付中',closed:'投票終了・集計中',result:'結果公開'};
 const photo44People=qr41Seed().filter(x=>x.formal==='参加');
-let photo44Phase='post',photo44Posts=[],photo44Votes=new Map(),photo44Next=1,photo44DraftSrc='',photo44Loading=false,photo44Epoch=0;
+let photo44Phase='post',photo44Posts=[],photo44Votes=new Map(),photo44Next=1,photo44DraftSrc='',photo44Loading=false,photo44Epoch=0;let photo45Reports=[],photo45Target=null;
 function photo44AdminActive(){return opsAllowed()&&!$('photo44Admin').closest('[hidden]');}
 function photo44PublicActive(){return opsAllowed()&&!$('photo44Public').closest('[hidden]')&&$('photo44Public').open;}
 function photo44Person(){return photo44People.find(x=>x.id===$('photo44Person').value);}
@@ -417,7 +443,7 @@ function photo44CanVote(owner,post){return photo44Phase==='vote'&&photo44People.
 function photo44SubmitState(){const who=photo44Person();$('photo44Submit').disabled=photo44Loading||!photo44CanPost(who?.id)||!photo44DraftSrc||!$('photo44Title').value.trim()||!$('photo44Consent').checked;}
 function photo44ClearDraft(){photo44Epoch++;photo44DraftSrc='';photo44Loading=false;$('photo44File').value='';$('photo44Title').value='';$('photo44Consent').checked=false;$('photo44Draft').hidden=true;$('photo44Draft').removeAttribute('src');photo44SubmitState();}
 function photo44SetDraft(src){photo44DraftSrc=src;$('photo44Draft').src=src;$('photo44Draft').hidden=false;photo44SubmitState();}
-function photo44Seed(){photo44Next=2;photo44Posts=[{id:1,owner:'A',title:'思い出の一枚（サンプル）',src:photo44SampleSrc(),hidden:false}];photo44Votes=new Map();}
+function photo44Seed(){photo45Reports=[];photo45Target=null;photo44Next=2;photo44Posts=[{id:1,owner:'A',title:'思い出の一枚（サンプル）',src:photo44SampleSrc(),hidden:false}];photo44Votes=new Map();}
 function photo44Card(post,kind){
  const card=opsNode('article','');card.className='photo44-card';
  const who=photo44Person(),chosen=photo44Votes.get(who?.id)===post.id;
@@ -427,7 +453,7 @@ function photo44Card(post,kind){
  const b=opsNode('div','');b.className='photo44-body';
  if(kind==='result'){const rank=opsNode('span',post.rank+'位');rank.className='photo44-rank';b.append(rank);}
  b.append(opsNode('h4',post.title));
- if(kind==='admin'){const owner=photo44People.find(p=>p.id===post.owner);b.append(opsNode('p',(owner?.name||'不明')+' ／ '+(post.hidden?'非表示':'表示中')+' ／ '+photo44Count(post.id)+'票'));const btn=opsNode('button',post.hidden?'表示に戻す':'この作品を非表示にする');btn.className='secondary-btn';btn.type='button';btn.addEventListener('click',()=>{if(!photo44AdminActive())return;if(!post.hidden&&!window.confirm('この作品を非表示にしますか？ この作品への票は取り消されます。'))return;post.hidden=!post.hidden;if(post.hidden){for(const [id,target] of photo44Votes)if(target===post.id)photo44Votes.delete(id);}photo44Render();});b.append(btn);}
+ if(kind==='admin'){const owner=photo44People.find(p=>p.id===post.owner);b.append(opsNode('p',(owner?.name||'不明')+' ／ '+(post.hidden?'非表示':'表示中')+' ／ '+photo44Count(post.id)+'票'));const btn=opsNode('button',post.hidden?'表示に戻す':'この作品を非表示にする');btn.className='secondary-btn';btn.type='button';btn.addEventListener('click',()=>{if(!photo44AdminActive())return;if(!post.hidden&&!window.confirm('この作品を非表示にしますか？ この作品への票は取り消されます。'))return;if(post.hidden)post.hidden=false;else photo45Hide(post);photo44Render();});b.append(btn);}
  if(kind==='vote'){
   const isOwn=who?.id===post.owner;
   const btn=opsNode('button',isOwn?'自分の作品':chosen?'投票済み':photo44Votes.has(who?.id)?'この作品に投票先を変更':'この作品に投票');
@@ -435,6 +461,7 @@ function photo44Card(post,kind){
   btn.addEventListener('click',()=>{const person=photo44Person();if(!photo44PublicActive()||!photo44CanVote(person?.id,post))return;photo44Votes.set(person.id,post.id);photo44Render();text('photo44PublicMessage','投票しました！投票受付中は変更できます。');});b.append(btn);
  }
  if(kind==='result')b.append(opsNode('p',post.votes+'票'));
+ if(kind!=='admin'&&who&&who.id!==post.owner){const sent=photo45Reports.some(r=>r.postId===post.id&&r.reporter===who.id);const report=opsNode('button',sent?'通報済み':'写真を通報');report.className='photo45-report-btn';report.type='button';report.disabled=sent;report.addEventListener('click',()=>photo45Open(post));b.append(report);}
  card.append(b);return card;
 }
 function photo44PublicRender(){
@@ -454,7 +481,7 @@ function photo44Render(){
  const ag=$('photo44AdminGallery');ag.replaceChildren(...photo44Posts.map(p=>photo44Card(p,'admin')));if(!photo44Posts.length)opsEmpty(ag,'まだ作品はありません。');
  const ar=$('photo44AdminRanking'),rows=photo44Ranking();ar.replaceChildren();if(!rows.length)opsEmpty(ar,'有効な投票はありません。');
  for(const p of rows)ar.append(opsCard(p.rank+'位　'+p.title,[p.votes+'票']));
- photo44PublicRender();
+ photo44PublicRender();photo45Render();
 }
 async function photo44ReadFile(file){
  if(!file||file.size>15*1024*1024||!file.size||(!/^image\/(jpeg|png|webp|heic|heif|avif)$/i.test(file.type)&&!(file.type===''&&/\.(jpe?g|png|webp|heic|heif|avif)$/i.test(file.name))))throw Error('format');
@@ -467,6 +494,32 @@ async function photo44ReadFile(file){
   const out=canvas.toDataURL('image/jpeg',.82);if(!out.startsWith('data:image/jpeg')||out.length>2500000)throw Error('size');return out;
  }finally{URL.revokeObjectURL(url);}
 }
+
+function photo45CanReport(person,post){return !!person&&!!post&&!post.hidden&&post.owner!==person.id&&!photo45Reports.some(x=>x.postId===post.id&&x.reporter===person.id);}
+function photo45Open(post){const who=photo44Person();if(!photo44PublicActive()||!photo45CanReport(who,post))return;photo45Target={postId:post.id,personId:who.id};text('photo45Target',post.title);$('photo45Reason').value='';$('photo45Detail').value='';$('photo45ReportDialog').showModal();}
+function photo45Close(){photo45Target=null;if($('photo45ReportDialog').open)$('photo45ReportDialog').close();}
+function photo45Resolve(id,status){for(const x of photo45Reports.filter(r=>r.postId===id&&r.status==='pending')){x.status=status;x.doneAt=new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'});}}
+function photo45Hide(post){post.hidden=true;for(const [who,target] of photo44Votes)if(target===post.id)photo44Votes.delete(who);photo45Resolve(post.id,'非表示に対応');}
+function photo45Render(){
+ const pending=photo45Reports.filter(r=>r.status==='pending'),ids=[...new Set(pending.map(r=>r.postId))];text('photo45ReportCount',ids.length+'件');
+ const queue=$('photo45Queue');queue.replaceChildren();
+ if(!ids.length)opsEmpty(queue,'現在、確認が必要な通報はありません。');
+ for(const id of ids){
+  const post=photo44Posts.find(p=>p.id===id);if(!post)continue;
+  const rows=pending.filter(r=>r.postId===id),card=opsNode('article','');card.className='photo45-report-card';
+  const img=document.createElement('img');img.src=post.src;img.alt=post.title;img.loading='lazy';card.append(img,opsNode('h4',post.title+' ／ '+rows.length+'件の通報'));
+  for(const r of rows){const name=photo44People.find(p=>p.id===r.reporter)?.name||'参加者';card.append(opsNode('p',name+'：'+r.reason+(r.detail?' ／ '+r.detail:'')));}
+  const keep=opsNode('button','問題なし・掲載を継続');keep.type='button';keep.className='secondary-btn';keep.addEventListener('click',()=>{if(photo44AdminActive()){photo45Resolve(id,'掲載継続');photo44Render();}});
+  const hide=opsNode('button','作品を非表示にする');hide.type='button';hide.className='primary';hide.addEventListener('click',()=>{if(photo44AdminActive()&&window.confirm('この作品を非表示にしますか？ この作品への投票は取り消されます。')){photo45Hide(post);photo44Render();}});
+  card.append(keep,hide);queue.append(card);
+ }
+ const hist=$('photo45History'),done=photo45Reports.filter(r=>r.status!=='pending');hist.replaceChildren();
+ if(!done.length)opsEmpty(hist,'対応済みの通報はありません。');
+ for(const r of [...done].reverse())hist.append(opsCard(photo44Posts.find(p=>p.id===r.postId)?.title||'作品',[r.status+' ／ '+r.reason,r.doneAt+' JST']));
+}
+$('photo45Cancel').addEventListener('click',photo45Close);$('photo45ReportDialog').addEventListener('cancel',e=>{e.preventDefault();photo45Close();});
+$('photo45ReportForm').addEventListener('submit',e=>{e.preventDefault();const who=photo44Person(),post=photo44Posts.find(p=>p.id===photo45Target?.postId),reason=$('photo45Reason').value,detail=$('photo45Detail').value.trim();if(!photo44PublicActive()||photo45Target?.personId!==who?.id||!photo45CanReport(who,post)||!['本人の掲載許可がない','不適切な内容','同窓会と関係がない','その他'].includes(reason)||detail.length>200)return;photo45Reports.push({postId:post.id,reporter:who.id,reason,detail,status:'pending'});photo45Close();photo44Render();text('photo44PublicMessage','幹事へ通報しました（練習）。');});
+
 for(const r of photo44People){const o=opsNode('option',r.name);o.value=r.id;$('photo44Person').append(o);}
 $('photo44Person').value='B';
 photo44Seed();photo44Render();
@@ -482,5 +535,74 @@ $('photo44File').addEventListener('change',async()=>{if(!photo44PublicActive()||
 $('photo44PostForm').addEventListener('submit',e=>{e.preventDefault();const who=photo44Person(),title=$('photo44Title').value.trim();if(!photo44PublicActive()||!photo44CanPost(who?.id)||photo44Loading||!photo44DraftSrc||!title||title.length>60||!$('photo44Consent').checked)return;photo44Posts.push({id:photo44Next++,owner:who.id,title,src:photo44DraftSrc,hidden:false});photo44ClearDraft();photo44Render();text('photo44PublicMessage','投稿が完了しました（練習）。');});
 $('photo44Reset').addEventListener('click',()=>{if(!photo44AdminActive()||!window.confirm('練習用の写真と投票を初期状態へ戻しますか？'))return;photo44Phase='post';photo44ClearDraft();photo44Seed();photo44Render();text('photo44Message','フォトコン練習をリセットしました。');});
 
-(async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}auth=await request('auth');if(!auth.ok||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true||auth.registrationEnabled!==false){gate('現在準備中です。公開までお待ちください。');return;}eventData=await request('getEvent');if(!eventData.ok||eventData.date!=='2027-12-30'){gate('開催情報を取得できません。管理者プレビュー設定をご確認ください。',true);return;}renderEvent();$('designPreview').hidden=false;$('adminPanel').hidden=false;$('lot43PublicPreview').hidden=false;$('photo44Public').hidden=false;text('role','最高管理者');$('survey').disabled=false;text('survey','参加希望アンケートを試す　›');$('startRegistration').hidden=false;$('openFormalPreview').hidden=false;$('gate').hidden=true;$('app').hidden=false;}catch{gate('LINE認証または通信に失敗しました。LINEから開き直してください。',true)}})();
+
+// STEP46: external album publication preview. No external service is selected or contacted.
+let album46Published='';
+function album46AdminActive(){return opsAllowed()&&!$('album46Admin').closest('[hidden]');}
+function album46ValidUrl(raw){try{const u=new URL(raw.trim());return u.protocol==='https:'&&!!u.hostname&&!u.username&&!u.password?u.href:'';}catch{return '';}}
+function album46Ready(){return !!album46ValidUrl($('album46Url').value)&&$('album46Ended').checked&&$('album46Checked').checked;}
+function album46Render(){
+ const ready=album46Ready(),shown=!!album46Published&&$('album46Ended').checked&&$('album46Checked').checked;
+ $('album46Publish').disabled=!ready;$('album46Unpublish').disabled=!album46Published;
+ text('album46Status',shown?'公開中（練習）：設定済みのURLを表示しています。'+(album46ValidUrl($('album46Url').value)!==album46Published?' 入力中の変更は未反映です。':''):!$('album46Ended').checked?'開催終了後に公開できます。':!album46ValidUrl($('album46Url').value)?'有効なHTTPSの共有URLを入力してください。':!$('album46Checked').checked?'共有範囲・掲載許可を確認してください。':'公開の準備ができました。');
+ text('album46PublicStatus',shown?'写真アルバムを公開しました！':'開催後、準備ができ次第公開します。');
+ const a=$('album46Link');a.hidden=!shown;if(shown)a.href=album46Published;else a.removeAttribute('href');
+}
+$('openAlbum46').addEventListener('click',()=>{if(!opsAllowed())return;$('album46Admin').hidden=false;album46Render();$('album46Admin').scrollIntoView({block:'start'});});
+$('album46Close').addEventListener('click',()=>{$('album46Admin').hidden=true;});$('opsClose').addEventListener('click',()=>{$('album46Admin').hidden=true;});
+for(const id of ['album46Url','album46Ended','album46Checked'])$(id).addEventListener(id==='album46Url'?'input':'change',()=>{if(id!=='album46Url'&&(! $('album46Ended').checked||!$('album46Checked').checked))album46Published='';album46Render();});
+$('album46Publish').addEventListener('click',()=>{if(!album46AdminActive()||!album46Ready()||!window.confirm('写真アルバムを公開する練習をしますか？ 本番には反映されません。'))return;album46Published=album46ValidUrl($('album46Url').value);album46Render();});
+$('album46Unpublish').addEventListener('click',()=>{if(!album46AdminActive()||!window.confirm('アルバムの公開を取り消しますか？（練習）'))return;album46Published='';album46Render();});
+$('album46View').addEventListener('click',()=>{if(!album46AdminActive())return;if($('photoShare').hidden){text('album46Status','写真共有が設定プレビューで非表示です。表示を有効にしてください。');return;}$('album46Public').open=true;album46Render();showPage('event','photoShare');});
+album46Render();
+// STEP47: notification rehearsal. Counts refer solely to synthetic recipients.
+const notice47People=[
+ {id:'A',name:'サンプル卒業生 A',approved:true,answered:true,formal:true},
+ {id:'B',name:'サンプル卒業生 B',approved:true,answered:true,formal:true},
+ {id:'C',name:'サンプル先生 C',approved:true,answered:true,formal:true},
+ {id:'D',name:'サンプル卒業生 D',approved:true,answered:false,formal:false},
+ {id:'E',name:'サンプル卒業生 E',approved:true,answered:false,formal:false},
+ {id:'F',name:'サンプル卒業生 F',approved:true,answered:true,formal:false},
+ {id:'G',name:'サンプル申請者 G',approved:false,answered:false,formal:false}
+];
+let notice47Sent=new Set(),notice47Log=[];
+function notice47AdminActive(){return opsAllowed()&&!$('notice47Admin').closest('[hidden]');}
+function notice47Key(title,body,id,channel){return JSON.stringify([title,body,id,channel]);}
+function notice47Draft(){
+ const type=$('notice47Type').value,audience=type==='reminder'?'unanswered':$('notice47Audience').value,title=$('notice47Title').value.trim(),body=$('notice47Body').value.trim(),line=type==='important'&&audience!=='unanswered'&&$('notice47Line').checked;
+ const targets=notice47People.filter(p=>p.approved&&(audience==='all'||(audience==='formal'&&p.formal)||(audience==='unanswered'&&!p.answered)));
+ const app=targets.filter(p=>!notice47Sent.has(notice47Key(title,body,p.id,'app'))),lineTargets=line?targets.filter(p=>!notice47Sent.has(notice47Key(title,body,p.id,'line'))):[];
+ return {type,audience,title,body,line,targets,app,lineTargets};
+}
+function notice47Ready(d){return ['normal','important','reminder'].includes(d.type)&&['all','formal','unanswered'].includes(d.audience)&&d.title.length>0&&d.title.length<=80&&d.body.length>0&&d.body.length<=600&&(d.app.length>0||d.lineTargets.length>0)&&$('notice47Confirm').checked;}
+function notice47Inbox(){
+ const id=$('notice47Person').value,root=$('notice47Inbox');root.replaceChildren();
+ const rows=notice47Log.filter(x=>x.app.some(p=>p.id===id)||x.lineTargets.some(p=>p.id===id)).reverse();if(!rows.length)opsEmpty(root,'この参加者に届いた練習用のお知らせはありません。');
+ for(const x of rows)root.append(opsCard(x.title,[x.body,x.time+' JST']));
+}
+function notice47Render(resetConfirm=false){
+ const type=$('notice47Type').value;
+ $('notice47Line').disabled=type!=='important'||$('notice47Audience').value==='unanswered';if($('notice47Line').disabled)$('notice47Line').checked=false;
+ $('notice47Audience').disabled=type==='reminder';if(type==='reminder')$('notice47Audience').value='unanswered';
+ if(resetConfirm)$('notice47Confirm').checked=false;
+ const d=notice47Draft();
+ text('notice47Summary','対象者：'+d.targets.length+'人（架空）\nアプリ内の新規掲載：'+d.app.length+'人\nLINEの新規通知予定：'+d.lineTargets.length+'人\n実際の送信：0件');
+ const target=$('notice47Targets');target.replaceChildren();for(const p of d.targets){const channels=[];if(d.app.includes(p))channels.push('アプリ内');if(d.lineTargets.includes(p))channels.push('LINE');target.append(opsCard(p.name,[channels.join(' ＋ ')||'同じ内容の配信済み']));}if(!d.targets.length)opsEmpty(target,'対象者はいません。');
+ $('notice47Send').disabled=!notice47Ready(d);
+ const hist=$('notice47History');hist.replaceChildren();if(!notice47Log.length)opsEmpty(hist,'練習用の配信履歴はありません。');
+ for(const x of [...notice47Log].reverse())hist.append(opsCard(x.title,[x.time+' JST','アプリ内 '+x.app.length+'人 ／ LINE '+x.lineTargets.length+'人（練習）']));
+ notice47Inbox();
+}
+for(const p of notice47People){const o=opsNode('option',p.name);o.value=p.id;$('notice47Person').append(o);}
+$('notice47Person').value='A';
+$('openNotice47').addEventListener('click',()=>{if(!opsAllowed())return;$('notice47Admin').hidden=false;notice47Render();$('notice47Admin').scrollIntoView({block:'start'});});
+$('notice47Close').addEventListener('click',()=>{$('notice47Admin').hidden=true;});$('opsClose').addEventListener('click',()=>{$('notice47Admin').hidden=true;});
+for(const id of ['notice47Type','notice47Audience','notice47Title','notice47Body','notice47Line'])$(id).addEventListener(['notice47Title','notice47Body'].includes(id)?'input':'change',()=>{notice47Render(true);text('notice47Message','');});
+$('notice47Confirm').addEventListener('change',()=>notice47Render());
+$('notice47Send').addEventListener('click',()=>{if(!notice47AdminActive())return;const d=notice47Draft();if(!notice47Ready(d)||!window.confirm('アプリ内 '+d.app.length+'人、LINE '+d.lineTargets.length+'人への配信を練習しますか？ 実際には送信されません。'))return;for(const p of d.app)notice47Sent.add(notice47Key(d.title,d.body,p.id,'app'));for(const p of d.lineTargets)notice47Sent.add(notice47Key(d.title,d.body,p.id,'line'));notice47Log.push({...d,time:new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})});notice47Render(true);text('notice47Message','配信練習が完了しました。実際の送信：0件。');});
+$('notice47View').addEventListener('click',()=>{if(!notice47AdminActive())return;notice47Inbox();showPage('notices','notice47Public');});$('notice47Person').addEventListener('change',notice47Inbox);
+$('notice47Reset').addEventListener('click',()=>{if(!notice47AdminActive()||!window.confirm('通知の練習履歴を消去しますか？'))return;notice47Sent=new Set();notice47Log=[];$('notice47Title').value='';$('notice47Body').value='';$('notice47Type').value='normal';$('notice47Audience').value='all';$('notice47Line').checked=false;notice47Render(true);text('notice47Message','練習履歴をリセットしました。');});
+notice47Render(true);
+
+(async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}auth=await request('auth');if(!auth.ok||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true||auth.registrationEnabled!==false){gate('現在準備中です。公開までお待ちください。');return;}eventData=await request('getEvent');if(!eventData.ok||eventData.date!=='2027-12-30'){gate('開催情報を取得できません。管理者プレビュー設定をご確認ください。',true);return;}renderEvent();$('designPreview').hidden=false;$('adminPanel').hidden=false;$('lot43PublicPreview').hidden=false;$('photo44Public').hidden=false;$('album46Public').hidden=false;$('notice47Public').hidden=false;text('role','最高管理者');$('survey').disabled=false;text('survey','参加希望アンケートを試す　›');$('startRegistration').hidden=false;$('openFormalPreview').hidden=false;$('gate').hidden=true;$('app').hidden=false;}catch{gate('LINE認証または通信に失敗しました。LINEから開き直してください。',true)}})();
 </script></body></html>
