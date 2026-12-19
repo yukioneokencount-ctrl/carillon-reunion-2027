@@ -123,6 +123,15 @@ body:has(.live48-dialog[open]){overflow:hidden}
 #live48RoleList select,#live48Candidates{width:100%}
 #live48ReceiptMessage[data-ok=true]{color:#226344;background:#e6f5ed;padding:10px;border-radius:9px}
 .live48-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* STEP55 mobile popup and unobtrusive status */
+.live55-reg{padding:20px}.live55-reg .reg-form{margin:0;border:0;padding:0;background:transparent}
+#live55Toast{position:fixed;z-index:990;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(90vw,440px);background:#20394b;color:white;padding:12px 16px;border-radius:13px;box-shadow:0 5px 18px #0002;font-size:14px;line-height:1.55;margin:0;box-sizing:border-box;white-space:pre-wrap;pointer-events:none}
+#live55Toast[data-warn=true]{background:#8a4b13}
+.live55-practice{border:2px solid #d5942a!important;background:#fffaf0}
+.live55-practice .live55-warning{background:#ffe8ac;color:#684713;padding:10px;border-radius:9px;font-weight:700}
+.live55-practice canvas{width:min(240px,100%);height:auto;image-rendering:pixelated;background:white;display:block;margin:12px auto}
+.live55-practice .live48-actions{margin:10px 0}
+.live55-practice .kv{margin:8px 0}
 </style></head><body>
 <div id="gate" class="gate"><div><strong>WE ARE THE 26TH GENERATION.</strong><h1>CARILLON<br>REUNION 2027</h1><p id="gateMessage" role="status">LINEアカウントを確認しています…</p><button id="retry" class="primary" hidden>もう一度確認する</button></div></div>
 <div id="app" class="app" hidden><header class="top"><span>CARILLON REUNION 2027</span><span id="previewBadge" class="preview">管理者プレビュー</span></header><div id="connection" class="status" role="status" hidden></div><div id="draft40Banner" class="draft40banner" hidden>管理者専用：設定の表示プレビュー中（未公開・未保存） <button type="button" id="draft40Exit" class="secondary-btn">実データの表示に戻す</button></div>
@@ -141,12 +150,25 @@ body:has(.live48-dialog[open]){overflow:hidden}
 <dialog id="photo45ReportDialog" aria-labelledby="photo45ReportTitle"><h3 id="photo45ReportTitle">写真を通報する</h3><p id="photo45Target"></p><form id="photo45ReportForm"><label for="photo45Reason">理由</label><select id="photo45Reason" required><option value="">選択してください</option><option>本人の掲載許可がない</option><option>不適切な内容</option><option>同窓会と関係がない</option><option>その他</option></select><label for="photo45Detail">詳細（任意）</label><textarea id="photo45Detail" maxlength="200" placeholder="幹事だけが確認します"></textarea><button class="primary" type="submit">幹事に通報（練習）</button><button id="photo45Cancel" class="secondary-btn" type="button">戻る</button></form></dialog>
 </div></details></div><div class="panel" id="photoShare"><h3>写真共有</h3><p id="photoText">準備中。公開後にご案内します。</p><a id="photoLink" class="link" hidden rel="noopener noreferrer" target="_blank">写真共有ページを開く</a><details id="album46Public" hidden><summary>写真アルバムの参加者画面（練習）</summary><div id="album46Card"><h3>思い出の写真</h3><p id="album46PublicStatus"></p><a id="album46Link" class="link" hidden target="_blank" rel="noopener noreferrer">アルバムを開く（設定見本）</a></div><p class="small">開催後に公開する画面の見本です。本番データには反映されません。</p></details></div><div class="panel" id="lottery"><div class="kicker">LOTTERY</div><h3>大抽選会</h3><p>詳細は今後のお知らせをご確認ください。</p><details id="lot43PublicPreview" hidden><summary>参加者画面を試す（管理者専用）</summary><p class="small">当日に公開する画面の見本です。受付完了で自動エントリーされます。</p><div class="settings40"><label for="lot43Person">練習用の参加者</label><select id="lot43Person"></select><p id="lot43EntryState" role="status"></p><div id="lot43OwnWin" class="lot43-show" hidden><p class="lot43-eyebrow">CONGRATULATIONS!</p><h2>当選おめでとう！</h2><p id="lot43OwnPrize" class="lot43-prize"></p></div><details class="setting-block"><summary>景品一覧を見る</summary><div id="lot43PublicPrizes"></div></details></div></details></div></div></div>
 <div id="notices" data-page hidden><header class="subhead"><p>NEWS & UPDATES</p><h1>お知らせ</h1></header><div class="section" id="notice47Public" hidden><div class="panel"><h3>お知らせ・通知の確認（練習）</h3><p class="small">架空の参加者だけに表示するお知らせの見本です。</p><div class="settings40"><label for="notice47Person">練習用の参加者</label><select id="notice47Person"></select></div><div id="notice47Inbox"></div></div></div><div class="section" id="allNotices"></div></div>
-<div id="mypage" data-page hidden><header class="subhead"><p>MY PAGE</p><h1>マイページ</h1></header><div class="section"><div class="panel"><span id="role" class="pill">LINE認証済み</span><h3 style="margin-top:12px">本人登録</h3><div id="profile"><p>登録状況を確認中…</p></div><button id="startRegistration" class="primary" hidden>本人登録・参加希望アンケート　›</button><p id="previewProfileNote" class="small">上の登録状況は実データです。下の正式申込プレビューとは別です。</p><button class="secondary-btn" id="openFormalPreview" hidden>正式参加申込を試す　›</button></div><div id="registrationPanel" class="panel reg-form" hidden><div class="kicker">REGISTRATION</div><h3>本人登録・参加希望アンケート</h3><div class="reg-preview" id="regPreview">管理者プレビュー：入力・確認・完了画面を試せます。実際の申請は送信されません。</div><div id="regEntry"><p class="reg-step">STEP 1 / 3　区分選択</p><p>あなたはどちらですか？</p><div class="reg-choice"><button type="button" id="chooseAlumni" aria-pressed="false">卒業生<br><small>26期生の方</small></button><button type="button" id="chooseTeacher" aria-pressed="false">先生<br><small>お世話になった先生方</small></button></div><form id="regForm" hidden><p class="reg-step">STEP 2 / 3　本人情報・参加希望</p><fieldset id="alumniFields" disabled><label class="form-label" for="regClass">卒業時のクラス<span class="required">必須</span></label><select id="regClass" required><option value="">選択してください</option><option value="1">1組</option><option value="2">2組</option><option value="3">3組</option><option value="4">4組</option><option value="5">5組</option><option value="6">6組</option></select><label class="form-label" for="oldName">卒業時の氏名<span class="required">必須</span></label><input type="text" id="oldName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="currentName">現在の氏名（変更がある場合）</label><input type="text" id="currentName" maxlength="80" autocomplete="off" placeholder="任意"></fieldset><fieldset id="teacherFields" disabled hidden><label class="form-label" for="teacherName">お名前<span class="required">必須</span></label><input type="text" id="teacherName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="teacherDetail">当時の担当クラス・教科・部活動など</label><input type="text" id="teacherDetail" maxlength="200" autocomplete="off" placeholder="任意"></fieldset><fieldset><legend class="form-label">参加希望<span class="required">必須</span></legend><p class="small">現時点でのご希望をお聞かせください。正式な参加申込ではありません。</p><div class="choices"><label class="attend-yes"><input type="radio" name="attendance" value="参加希望" required>参加希望</label><label class="attend-maybe"><input type="radio" name="attendance" value="検討中">検討中</label><label class="attend-no"><input type="radio" name="attendance" value="不参加希望">不参加希望</label></div></fieldset><label class="form-label" for="regComment">その他ご意見・ご要望（任意）</label><textarea id="regComment" maxlength="1000" placeholder="ご自由にご記入ください"></textarea><p class="small">入力内容は本人確認・同窓会の運営に使用します。本人確認後に登録が完了します。</p><button class="primary" type="submit">入力内容を確認する　›</button></form></div><div id="regReview" hidden><p class="reg-step">STEP 3 / 3　入力内容の確認</p><dl id="regReviewFields" class="kv reg-review"></dl><p class="small">入力内容に誤りがないかご確認ください。</p><button type="button" class="primary" id="regSubmit">テスト申請する（送信なし）</button><button type="button" class="secondary-btn" id="regEdit">入力内容を修正する</button></div><div id="regDone" hidden><h3 id="regDoneTitle">テスト申請完了！</h3><p id="regDoneText">実際の名簿や申請データには何も保存していません。</p><button type="button" id="regAgain" class="secondary-btn">もう一度試す</button></div><p id="regMessage" class="reg-message" role="status" hidden></p><button type="button" id="regClose" class="secondary-btn">マイページに戻る</button></div><div id="formalPanel" class="panel reg-form" hidden><div class="kicker">ATTENDANCE / MY TICKET</div><h3>正式参加申込</h3><div class="reg-preview">管理者プレビュー：以下はすべて架空の登録・料金・規約です。申込・キャンセル・入金処理は送信されません。</div><label class="form-label" for="formalDemoCategory">参加区分（テスト用）</label><select id="formalDemoCategory"><option value="alumni">卒業生（10,000円）</option><option value="teacherFree">先生（無料招待）</option><option value="teacherPaid">先生（5,000円）</option></select><label class="form-label" for="formalDemoState">受付状況（テスト用）</label><select id="formalDemoState"><option value="open">正式申込受付中</option><option value="closed">正式申込受付停止中</option><option value="pending">本人登録承認待ち</option><option value="unconfirmed">参加費未確定</option><option value="cancelOnly">申込終了・取消期限内（参加済み）</option><option value="late">キャンセル期限終了（参加済み）</option><option value="paid">入金済み・取消期限内（参加済み）</option></select><div class="ticket-preview"><span class="pill" id="formalDemoBadge">未回答</span><h3 id="formalDemoTitle" class="current-status" role="status">出欠未回答</h3><p class="status-time" id="formalStatusTime">テスト状態：未更新</p><dl id="formalDemoFields" class="kv"></dl><p id="formalDemoHint" class="small"></p></div><div id="formalDemoForm" hidden><h3>出欠の回答</h3><div class="choices"><label class="attend-yes"><input type="radio" name="formalChoice" value="参加">参加する</label><label class="attend-no"><input type="radio" name="formalChoice" value="不参加">参加しない</label></div><div class="policy-demo"><b>参加条件・キャンセル規約（サンプル）</b><p>実際の支払い方法・キャンセル期限・キャンセル料・返金条件は未確定です。この画面では、期限内の取消と期限後の問い合わせの流れのみを試せます。実際の規約が確定するまで正式受付は開始しません。</p></div><label class="check-agree"><input type="checkbox" id="formalAgree">上記のサンプル条件を確認しました</label><button class="primary" type="button" id="formalReviewBtn">回答内容を確認　›</button></div><div id="formalConfirmPanel" hidden><h3 id="formalConfirmTitle">申込内容の確認</h3><dl class="kv" id="formalConfirmFields"></dl><div id="cancelWarning" class="cancel-warning" hidden><strong>まだキャンセルされていません。</strong><p>確定すると、正式出欠が不参加になり、参加チケットは無効になります。入金済みの場合の返金・キャンセル料は実際の規約に従います。</p><label class="check-agree"><input type="checkbox" id="cancelAgree">参加を取り消すことを確認しました。</label></div><button class="primary" id="formalConfirmBtn" type="button">テスト確定（送信なし）</button><button class="secondary-btn" id="formalBackBtn" type="button">戻る</button></div><div id="ticketPreview" class="ticket-demo" hidden><div class="kicker">CARILLON REUNION 2027</div><h3>参加チケット</h3><p>2027.12.30 THU</p><div class="qr41ticket"><span class="qr41tag">TEST TICKET / 練習専用</span><img id="qr41Personal" alt="受付練習用QRコード" width="210" height="210"><strong id="qr41PersonalCode"></strong><p class="small">架空の受付データに対応する練習用コードです。本番では使用できません。</p></div></div><details id="cancelArea" class="cancel-area" hidden><summary>参加内容の変更・キャンセルについて</summary><p class="small" id="cancelAreaHint"></p><button id="formalCancelBtn" class="cancel-link" type="button" hidden>キャンセル手続きへ進む　›</button></details><p id="formalDemoMessage" class="reg-message" role="status" hidden></p><button type="button" id="formalResetBtn" class="secondary-btn">テスト状態をリセット</button><button type="button" id="formalCloseBtn" class="secondary-btn">マイページに戻る</button></div><section id="live48Survey" class="panel settings40" hidden><h3>参加希望アンケート</h3><p class="small">この回答は正式参加申込ではありません。受付期間中は変更できます。</p><label for="live48Attendance">参加希望を変更する</label><select id="live48Attendance"><option value="参加希望">参加する予定</option><option value="検討中">検討中</option><option value="不参加希望">参加しない予定</option></select><button id="live48SurveySave" class="primary" type="button">回答を保存する</button><p id="live48SurveyMsg" role="status" class="small"></p></section>
+<div id="mypage" data-page hidden><header class="subhead"><p>MY PAGE</p><h1>マイページ</h1></header><div class="section"><div class="panel"><span id="role" class="pill">LINE認証済み</span><h3 style="margin-top:12px">本人登録</h3><div id="profile"><p>登録状況を確認中…</p></div><button id="startRegistration" class="primary" hidden>本人登録・参加希望アンケート　›</button><p id="previewProfileNote" class="small">上の登録状況は実データです。下の正式申込プレビューとは別です。</p><button class="secondary-btn" id="openFormalPreview" hidden>正式参加申込を試す　›</button></div><div id="formalPanel" class="panel reg-form" hidden><div class="kicker">ATTENDANCE / MY TICKET</div><h3>正式参加申込</h3><div class="reg-preview">管理者プレビュー：以下はすべて架空の登録・料金・規約です。申込・キャンセル・入金処理は送信されません。</div><label class="form-label" for="formalDemoCategory">参加区分（テスト用）</label><select id="formalDemoCategory"><option value="alumni">卒業生（10,000円）</option><option value="teacherFree">先生（無料招待）</option><option value="teacherPaid">先生（5,000円）</option></select><label class="form-label" for="formalDemoState">受付状況（テスト用）</label><select id="formalDemoState"><option value="open">正式申込受付中</option><option value="closed">正式申込受付停止中</option><option value="pending">本人登録承認待ち</option><option value="unconfirmed">参加費未確定</option><option value="cancelOnly">申込終了・取消期限内（参加済み）</option><option value="late">キャンセル期限終了（参加済み）</option><option value="paid">入金済み・取消期限内（参加済み）</option></select><div class="ticket-preview"><span class="pill" id="formalDemoBadge">未回答</span><h3 id="formalDemoTitle" class="current-status" role="status">出欠未回答</h3><p class="status-time" id="formalStatusTime">テスト状態：未更新</p><dl id="formalDemoFields" class="kv"></dl><p id="formalDemoHint" class="small"></p></div><div id="formalDemoForm" hidden><h3>出欠の回答</h3><div class="choices"><label class="attend-yes"><input type="radio" name="formalChoice" value="参加">参加する</label><label class="attend-no"><input type="radio" name="formalChoice" value="不参加">参加しない</label></div><div class="policy-demo"><b>参加条件・キャンセル規約（サンプル）</b><p>実際の支払い方法・キャンセル期限・キャンセル料・返金条件は未確定です。この画面では、期限内の取消と期限後の問い合わせの流れのみを試せます。実際の規約が確定するまで正式受付は開始しません。</p></div><label class="check-agree"><input type="checkbox" id="formalAgree">上記のサンプル条件を確認しました</label><button class="primary" type="button" id="formalReviewBtn">回答内容を確認　›</button></div><div id="formalConfirmPanel" hidden><h3 id="formalConfirmTitle">申込内容の確認</h3><dl class="kv" id="formalConfirmFields"></dl><div id="cancelWarning" class="cancel-warning" hidden><strong>まだキャンセルされていません。</strong><p>確定すると、正式出欠が不参加になり、参加チケットは無効になります。入金済みの場合の返金・キャンセル料は実際の規約に従います。</p><label class="check-agree"><input type="checkbox" id="cancelAgree">参加を取り消すことを確認しました。</label></div><button class="primary" id="formalConfirmBtn" type="button">テスト確定（送信なし）</button><button class="secondary-btn" id="formalBackBtn" type="button">戻る</button></div><div id="ticketPreview" class="ticket-demo" hidden><div class="kicker">CARILLON REUNION 2027</div><h3>参加チケット</h3><p>2027.12.30 THU</p><div class="qr41ticket"><span class="qr41tag">TEST TICKET / 練習専用</span><img id="qr41Personal" alt="受付練習用QRコード" width="210" height="210"><strong id="qr41PersonalCode"></strong><p class="small">架空の受付データに対応する練習用コードです。本番では使用できません。</p></div></div><details id="cancelArea" class="cancel-area" hidden><summary>参加内容の変更・キャンセルについて</summary><p class="small" id="cancelAreaHint"></p><button id="formalCancelBtn" class="cancel-link" type="button" hidden>キャンセル手続きへ進む　›</button></details><p id="formalDemoMessage" class="reg-message" role="status" hidden></p><button type="button" id="formalResetBtn" class="secondary-btn">テスト状態をリセット</button><button type="button" id="formalCloseBtn" class="secondary-btn">マイページに戻る</button></div><section id="live48Survey" class="panel settings40" hidden><h3>参加希望アンケート</h3><p class="small">この回答は正式参加申込ではありません。受付期間中は変更できます。</p><dl id="live55SurveyCurrent" class="kv"></dl><button id="live48SurveySave" class="primary" type="button">参加希望を変更する　›</button><p id="live48SurveyMsg" role="status" class="small"></p></section>
 <section id="live48Formal" class="panel settings40" hidden><h3>正式参加申込・チケット</h3><div id="live48FormalStatus"></div><p id="live48FormalMessage" class="live48-note" role="status"></p><div id="live48FormalApply" hidden><h3>参加条件</h3><p id="live48PolicyText" class="live48-notice"></p><label class="check-agree"><input id="live48FormalAgree" type="checkbox"><span>上記の条件・参加費を確認しました</span></label><button id="live48AttendYes" class="primary" type="button" disabled>参加する　›</button><button id="live48AttendNo" class="secondary-btn" type="button" disabled>参加しない</button></div>
 <div id="live48Ticket" class="qr41ticket" hidden><div class="kicker">CARILLON REUNION 2027</div><h3>参加チケット</h3><p>2027.12.30 THU</p><canvas id="live48QRCanvas" width="260" height="260" hidden aria-label="本人の受付用QRコード"></canvas><button id="live48GetQR" type="button" class="primary">受付用QRコードを表示</button><details id="live48TokenDetails" hidden><summary>読み取り用コード</summary><p id="live48QRToken"></p></details><p class="small">本人の受付に使用します。他の人には共有しないでください。</p></div>
 <details id="live48CancelArea" class="cancel-area" hidden><summary>参加内容の変更・キャンセルについて</summary><p id="live48CancelHint" class="small"></p><button id="live48Cancel" type="button" class="cancel-link" hidden>キャンセルの確認へ進む　›</button></details><button id="live48RefreshFormal" class="secondary-btn" type="button">参加状況を更新</button></section>
-<section id="live48Admin" class="panel settings40" hidden><h3>運営ダッシュボード <span class="ops-version43">STEP50</span></h3><p id="live48AdminNote" class="small"></p><div class="live48-actions"><button class="secondary-btn" type="button" data-live48="live48RosterPanel">名簿・入金</button><button class="secondary-btn" type="button" data-live48="live48PendingPanel">本人登録の承認</button><button class="primary" type="button" data-live48="live48ReceiptPanel" id="live48OpenReceipt">当日受付・QR</button><button class="secondary-btn" type="button" data-live48="live48SettingsPanel" id="live48OpenSettings">開催・募集設定</button><button class="secondary-btn" type="button" data-live48="live48NoticePanel" id="live48OpenNotices">お知らせ管理</button><button class="secondary-btn" type="button" data-live48="live48RolesPanel" id="live48OpenRoles">幹事権限</button></div>
-<p id="live48AdminMsg" class="live48-note" role="status"></p>
+<section id="live48Admin" class="panel settings40" hidden><h3>運営ダッシュボード <span class="ops-version43">STEP55</span></h3><p id="live48AdminNote" class="small"></p><div class="live48-actions"><button class="secondary-btn" type="button" data-live48="live48RosterPanel">名簿・入金</button><button class="secondary-btn" type="button" data-live48="live48PendingPanel">本人登録の承認</button><button class="primary" type="button" data-live48="live48ReceiptPanel" id="live48OpenReceipt">当日受付・QR</button><button class="secondary-btn" type="button" data-live48="live48SettingsPanel" id="live48OpenSettings">開催・募集設定</button><button class="secondary-btn" type="button" data-live48="live48NoticePanel" id="live48OpenNotices">お知らせ管理</button><button class="secondary-btn" type="button" data-live48="live48RolesPanel" id="live48OpenRoles">幹事権限</button></div>
+<button id="live55PracticeOpen" class="secondary-btn" type="button" data-live48="live55PracticePanel" hidden>正式申込・QR受付の練習　›</button><p id="live48AdminMsg" class="live48-note" role="status"></p>
+<section id="live55PracticePanel" class="live48-panel live55-practice panel" hidden>
+<h3>正式申込・QR受付の練習</h3><p class="live55-warning">練習専用・本番データには反映されません</p>
+<p class="small">架空の参加者・金額・規約を使います。正式申込日と開催当日を再現するため、本番の日付は変更しません。</p>
+<label for="live55PracticeCategory">練習する区分</label><select id="live55PracticeCategory"><option value="alumni">卒業生（架空：6,000円）</option><option value="teacherFree">先生（架空：無料）</option><option value="teacherPaid">先生（架空：3,000円）</option></select>
+<button id="live55PracticeStart" class="primary" type="button">新しい練習を開始する</button><p id="live55PracticeMessage" class="live48-note" role="status"></p>
+<div id="live55PracticeActive" hidden><dl id="live55PracticeStatus" class="kv"></dl><p id="live55PracticePolicy" class="small live48-notice"></p>
+<div class="live48-actions"><button id="live55PracticeYes" class="primary" type="button">参加する　›</button><button id="live55PracticeNo" class="secondary-btn" type="button">参加しない</button></div>
+<button id="live55PracticeCancel" class="secondary-btn" type="button" hidden>キャンセル確認へ進む</button>
+<button id="live55PracticePaid" class="secondary-btn" type="button" hidden>事前入金を記録する（練習）</button>
+<div id="live55PracticeTicket" class="qr41ticket" hidden><h3>練習用QRチケット</h3><p class="small">本番では使用できません</p><button id="live55PracticeQR" class="primary" type="button">練習QRを表示する</button><canvas id="live55PracticeCanvas" hidden aria-label="練習専用QR"></canvas><details id="live55PracticeTokenBox" hidden><summary>練習用コード</summary><p id="live55PracticeToken" style="overflow-wrap:anywhere"></p></details></div>
+<div id="live55PracticeReception" hidden><h3>当日受付の練習</h3><div class="live48-actions"><button id="live55PracticeScan" type="button" class="primary">カメラで練習QRを読む</button><button id="live55PracticeManual" type="button" class="secondary-btn">架空の参加者を照合</button></div>
+<label for="live55PracticeInput">練習QRコード手動入力</label><input id="live55PracticeInput" placeholder="DEMO55.から始まるコード" autocomplete="off"><button id="live55PracticeLookup" class="secondary-btn" type="button">入力コードを照合</button></div>
+<button id="live55PracticeEnd" type="button" class="secondary-btn">練習を終了する</button></div></section>
 <section id="live48RosterPanel" class="live48-panel" hidden><h3>名簿・参加状況・入金</h3><div id="live48Metrics" class="ops-metrics"></div><button id="live48Reload" class="secondary-btn" type="button">最新データを取得 ↻</button><label for="live48Class">クラス・区分</label><select id="live48Class"><option value="all">全体</option><option value="1">1組</option><option value="2">2組</option><option value="3">3組</option><option value="4">4組</option><option value="5">5組</option><option value="6">6組</option><option value="teacher">先生</option></select><label for="live48Search">氏名検索</label><input id="live48Search" type="search" autocomplete="off"><label for="live48Filter">絞り込み</label><select id="live48Filter"><option value="all">全員</option><option value="registered">承認済み</option><option value="formal">正式参加</option><option value="unpaid">正式参加・未入金／未確認</option></select><p id="live48RosterCount" class="small"></p><div id="live48RosterList"></div><div id="live50Pager" class="live48-actions" hidden><button id="live50Prev" type="button" class="secondary-btn">前の50人</button><button id="live50Next" type="button" class="secondary-btn">次の50人</button></div></section>
 <section id="live48PendingPanel" class="live48-panel" hidden><h3>本人登録の承認</h3><button id="live48ReloadPending" class="secondary-btn" type="button">最新データを取得 ↻</button><h3>卒業生</h3><div id="live48PendingList"></div><div id="live48TeacherPendingSection"><h3>先生（最高管理者のみ承認）</h3><div id="live48TeacherPendingList"></div></div></section>
 <section id="live48ReceiptPanel" class="live48-panel" hidden><h3>当日受付</h3><p class="small">受付確定はサーバー側で開催当日・正式参加・入金状況を確認します。</p><div class="ops-metrics" id="live48ReceiptMetrics"></div><button id="live48Scan" class="primary" type="button">カメラでQRを読み取る</button><p id="live48ReceiptMessage" class="live48-note" role="status"></p><label for="live48Input">QRコードの文字列</label><input id="live48Input" maxlength="80" autocomplete="off"><button id="live48Lookup" class="secondary-btn" type="button">コードを照合する</button><label for="live48Manual">手動で参加者を選択する</label><select id="live48Manual"></select><button id="live48ManualLookup" class="secondary-btn" type="button">選択した参加者を照合する</button><button id="live48ReceiptRefresh" class="secondary-btn" type="button">受付状況を更新</button></section>
@@ -158,7 +180,7 @@ body:has(.live48-dialog[open]){overflow:hidden}
 <section id="live48NoticePanel" class="live48-panel" hidden><h3>お知らせ管理</h3><p class="small">アプリ内のお知らせのみ。LINE通知は送られません。</p><button id="live48NoticeRefresh" class="secondary-btn" type="button">現在のお知らせを取得</button><form id="live48NoticeForm"><label for="live48NoticeTitle">タイトル</label><input id="live48NoticeTitle" maxlength="100" required><label for="live48NoticeBody">内容</label><textarea id="live48NoticeBody" maxlength="1000" required></textarea><label for="live48NoticeStart">公開開始（空欄ならすぐ）</label><input id="live48NoticeStart" type="datetime-local"><label for="live48NoticeEnd">公開終了（開始日時も必要・任意）</label><input id="live48NoticeEnd" type="datetime-local"><label class="check-agree"><input id="live48NoticePublished" type="checkbox"><span>公開する</span></label><button id="live48NoticeSave" class="primary" type="submit">保存する</button><button id="live48NoticeNew" class="secondary-btn" type="button">新規作成</button></form><p id="live48NoticeMessage" class="small" role="status"></p><div id="live48NoticeList"></div></section>
 <section id="live48RolesPanel" class="live48-panel" hidden><h3>幹事権限管理</h3><p class="small">承認済み卒業生の中から最大12人。最高管理者だけが変更できます。</p><button id="live48RoleRefresh" type="button" class="secondary-btn">候補者を取得</button><div id="live48RoleList"></div></section>
 </section>
-<dialog id="live48Dialog" class="live48-dialog settings40" aria-labelledby="live48DialogTitle"><h3 id="live48DialogTitle"></h3><div id="live48DialogBody"></div><p id="live48DialogMessage" class="live48-note" role="status"></p><label id="live48DialogAgreeLabel" class="check-agree"><input id="live48DialogAgree" type="checkbox"><span id="live48DialogAgreeText">内容を確認しました</span></label><button id="live48DialogCommit" class="primary" type="button" disabled>確定する</button><button id="live48DialogClose" class="secondary-btn" type="button">閉じる</button></dialog>
+
 <div id="adminPanel" class="panel" hidden><h3>管理者メニュー</h3><p>最高管理者として認証済み。現在は読み取り専用プレビューです。</p><button class="primary" id="teacherCounts">先生の登録状況を確認　›</button><p id="teacherResult" role="status"></p><button class="primary" id="openOps" type="button">運営ダッシュボード　›</button>
 <div id="opsPanel" class="ops" hidden>
 <div class="kicker">OPERATION / 26TH GENERATION</div><h3>運営ダッシュボード <span class="ops-version43">STEP47</span></h3><p class="small">管理者専用・実データの読み取りプレビュー。画面内の練習操作は本番データに反映されません。</p>
@@ -209,6 +231,9 @@ body:has(.live48-dialog[open]){overflow:hidden}
 <div class="setting-block"><h3>配信履歴（練習）</h3><div id="notice47History"></div><p class="small">同じタイトル・本文は、同じ人・同じ配信経路に二重配信しません。</p></div><button id="notice47View" class="secondary-btn" type="button">参加者のお知らせ画面を確認　›</button><button id="notice47Reset" class="secondary-btn" type="button">通知練習をリセット</button><button id="notice47Close" class="secondary-btn" type="button">通知管理を閉じる</button></section>
 <button id="opsClose" class="secondary-btn" type="button">運営ダッシュボードを閉じる</button></div></div></div></div>
 </main><nav class="nav" aria-label="メインメニュー"><button data-go="home" aria-current="page"><span data-icon="home"></span>ホーム</button><button data-go="event"><span data-icon="calendar"></span>開催情報</button><button data-go="notices"><span data-icon="bell"></span>お知らせ</button><button data-go="mypage"><span data-icon="person"></span>マイページ</button></nav></div>
+<dialog id="live55RegistrationDialog" class="live48-dialog live55-reg" aria-labelledby="live55RegistrationTitle"><div id="registrationPanel" class="reg-form"><div class="kicker">REGISTRATION</div><h3 id="live55RegistrationTitle">本人登録・参加希望アンケート</h3><div class="reg-preview" id="regPreview">管理者プレビュー：入力・確認・完了画面を試せます。実際の申請は送信されません。</div><div id="regEntry"><p class="reg-step">STEP 1 / 3　区分選択</p><p>あなたはどちらですか？</p><div class="reg-choice"><button type="button" id="chooseAlumni" aria-pressed="false">卒業生<br><small>26期生の方</small></button><button type="button" id="chooseTeacher" aria-pressed="false">先生<br><small>お世話になった先生方</small></button></div><form id="regForm" hidden><p class="reg-step">STEP 2 / 3　本人情報・参加希望</p><fieldset id="alumniFields" disabled><label class="form-label" for="regClass">卒業時のクラス<span class="required">必須</span></label><select id="regClass" required><option value="">選択してください</option><option value="1">1組</option><option value="2">2組</option><option value="3">3組</option><option value="4">4組</option><option value="5">5組</option><option value="6">6組</option></select><label class="form-label" for="oldName">卒業時の氏名<span class="required">必須</span></label><input type="text" id="oldName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="currentName">現在の氏名（変更がある場合）</label><input type="text" id="currentName" maxlength="80" autocomplete="off" placeholder="任意"></fieldset><fieldset id="teacherFields" disabled hidden><label class="form-label" for="teacherName">お名前<span class="required">必須</span></label><input type="text" id="teacherName" maxlength="80" required autocomplete="off" placeholder="例：山田 太郎"><label class="form-label" for="teacherDetail">当時の担当クラス・教科・部活動など</label><input type="text" id="teacherDetail" maxlength="200" autocomplete="off" placeholder="任意"></fieldset><fieldset><legend class="form-label">参加希望<span class="required">必須</span></legend><p class="small">現時点でのご希望をお聞かせください。正式な参加申込ではありません。</p><div class="choices"><label class="attend-yes"><input type="radio" name="attendance" value="参加希望" required>参加希望</label><label class="attend-maybe"><input type="radio" name="attendance" value="検討中">検討中</label><label class="attend-no"><input type="radio" name="attendance" value="不参加希望">不参加希望</label></div></fieldset><label class="form-label" for="regComment">その他ご意見・ご要望（任意）</label><textarea id="regComment" maxlength="1000" placeholder="ご自由にご記入ください"></textarea><p class="small">入力内容は本人確認・同窓会の運営に使用します。本人確認後に登録が完了します。</p><button class="primary" type="submit">入力内容を確認する　›</button></form></div><div id="regReview" hidden><p class="reg-step">STEP 3 / 3　入力内容の確認</p><dl id="regReviewFields" class="kv reg-review"></dl><p class="small">入力内容に誤りがないかご確認ください。</p><button type="button" class="primary" id="regSubmit">テスト申請する（送信なし）</button><button type="button" class="secondary-btn" id="regEdit">入力内容を修正する</button></div><div id="regDone" hidden><h3 id="regDoneTitle">テスト申請完了！</h3><p id="regDoneText">実際の名簿や申請データには何も保存していません。</p><button type="button" id="regAgain" class="secondary-btn">もう一度試す</button></div><p id="regMessage" class="reg-message" role="status" hidden></p><button type="button" id="regClose" class="secondary-btn">閉じる</button></div></dialog>
+<dialog id="live48Dialog" class="live48-dialog settings40" aria-labelledby="live48DialogTitle"><h3 id="live48DialogTitle"></h3><div id="live48DialogBody"></div><p id="live48DialogMessage" class="live48-note" role="status"></p><label id="live48DialogAgreeLabel" class="check-agree"><input id="live48DialogAgree" type="checkbox"><span id="live48DialogAgreeText">内容を確認しました</span></label><button id="live48DialogCommit" class="primary" type="button" disabled>確定する</button><button id="live48DialogClose" class="secondary-btn" type="button">閉じる</button></dialog>
+<p id="live55Toast" role="status" aria-live="polite" hidden></p>
 <script>
 // CARILLON STEP48
 'use strict';
@@ -237,14 +262,59 @@ $('teacherCounts').addEventListener('click',async()=>{$('teacherCounts').disable
 let regCategory='',regDraft=null;
 function regMessage(v){text('regMessage',v);$('regMessage').hidden=!v;}
 function clearReg(){ $('regForm').reset();regDraft=null;regCategory='';$('regForm').hidden=true;$('alumniFields').disabled=true;$('teacherFields').disabled=true;$('alumniFields').hidden=false;$('teacherFields').hidden=true;['chooseAlumni','chooseTeacher'].forEach(id=>$(id).setAttribute('aria-pressed','false'));$('regEntry').hidden=false;$('regReview').hidden=true;$('regDone').hidden=true;$('regReviewFields').replaceChildren();regMessage(''); }
-async function openReg(){if(live48()){showPage('mypage');await loadLive48Profile();if(!live48Profile?.ok)return;if(live48Profile.registered){const target=!$('live48Formal').hidden&&eventData.state?.formalOpen?'live48Formal':!$('live48Survey').hidden?'live48Survey':'profile';$(target).scrollIntoView({block:'start'});return;}if(!auth.registrationEnabled)return;clearReg();$('registrationPanel').hidden=false;$('registrationPanel').scrollIntoView({block:'start'});return;}if(!auth||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true)return;showPage('mypage');clearReg();$('registrationPanel').hidden=false;$('registrationPanel').scrollIntoView({block:'start'});}
+let live55OpeningRegistration=false,live55RegUncertain=false;
+function live55OpenRegistration(){
+ if($('live55RegistrationDialog').open||$('live48Dialog').open)return;
+ clearReg();live55RegUncertain=false;$('registrationPanel').hidden=false;$('regClose').disabled=false;$('regSubmit').disabled=false;
+ $('live55RegistrationDialog').showModal();$('live55RegistrationDialog').scrollTop=0;
+}
+function live55CloseRegistration(force=false){
+ if(live48Busy&&!force)return;
+ if($('live55RegistrationDialog').open)$('live55RegistrationDialog').close();
+ clearReg();live55RegUncertain=false;
+}
+async function openReg(){
+ if(live55OpeningRegistration||$('live55RegistrationDialog').open||$('live48Dialog').open)return;
+ if(live48()){
+  live55OpeningRegistration=true;
+  try{
+   await loadLive48Profile();
+   if(!live48Profile?.ok){live55Toast('登録状況を取得できません。再度お試しください。',true);return;}
+   if(live48Profile.registered){
+    if(eventData.state?.formalOpen&&!( $('live48Formal').hidden)){showPage('mypage');$('live48Formal').scrollIntoView({block:'start'});return;}
+    if(auth.registrationEnabled){live55SurveyModal();return;}
+    showPage('mypage');return;
+   }
+   if(auth.registrationEnabled)live55OpenRegistration();
+  }finally{live55OpeningRegistration=false;}
+  return;
+ }
+ if(auth?.role==='admin'&&auth.readOnly===true&&auth.adminToolsEnabled===true)live55OpenRegistration();
+}
 function chooseReg(category){if(!['alumni','teacher'].includes(category))return;regCategory=category;$('regForm').hidden=false;const alumni=category==='alumni';$('alumniFields').disabled=!alumni;$('alumniFields').hidden=!alumni;$('teacherFields').disabled=alumni;$('teacherFields').hidden=alumni;$('chooseAlumni').setAttribute('aria-pressed',String(alumni));$('chooseTeacher').setAttribute('aria-pressed',String(!alumni));regMessage('');}
 $('chooseAlumni').addEventListener('click',()=>chooseReg('alumni'));$('chooseTeacher').addEventListener('click',()=>chooseReg('teacher'));
 $('survey').addEventListener('click',openReg);$('startRegistration').addEventListener('click',openReg);
-$('regForm').addEventListener('submit',e=>{e.preventDefault();if(!regCategory)return;const attendance=$('regForm').querySelector('input[name=attendance]:checked')?.value;const comment=$('regComment').value.trim();if(!['参加希望','検討中','不参加希望'].includes(attendance)){regMessage('参加希望を選択してください。');return;}let registration;if(regCategory==='alumni'){const classNo=$('regClass').value,oldName=$('oldName').value.trim(),currentName=$('currentName').value.trim();if(!/^[1-6]$/.test(classNo)||!oldName){regMessage('クラスと卒業時の氏名を入力してください。');return;}registration={classNo,oldName,currentName,attendance,comment};}else{const name=$('teacherName').value.trim(),detail=$('teacherDetail').value.trim();if(!name){regMessage('お名前を入力してください。');return;}registration={name,detail,attendance,comment};}regDraft={action:regCategory==='alumni'?'submitRegistration':'submitTeacher',registration};const dl=$('regReviewFields');dl.replaceChildren();field(dl,'区分',regCategory==='alumni'?'卒業生':'先生');if(regCategory==='alumni'){field(dl,'クラス',registration.classNo+'組');field(dl,'卒業時氏名',registration.oldName);field(dl,'現在の氏名',registration.currentName||'変更なし');}else{field(dl,'氏名',registration.name);field(dl,'当時の担当等',registration.detail||'未入力');}field(dl,'参加希望',attendance);field(dl,'ご意見・ご要望',comment||'未入力');$('regEntry').hidden=true;$('regReview').hidden=false;regMessage('');$('registrationPanel').scrollIntoView({block:'start'});});
+$('regForm').addEventListener('submit',e=>{e.preventDefault();if(!regCategory)return;const attendance=$('regForm').querySelector('input[name=attendance]:checked')?.value;const comment=$('regComment').value.trim();if(!['参加希望','検討中','不参加希望'].includes(attendance)){regMessage('参加希望を選択してください。');return;}let registration;if(regCategory==='alumni'){const classNo=$('regClass').value,oldName=$('oldName').value.trim(),currentName=$('currentName').value.trim();if(!/^[1-6]$/.test(classNo)||!oldName){regMessage('クラスと卒業時の氏名を入力してください。');return;}registration={classNo,oldName,currentName,attendance,comment};}else{const name=$('teacherName').value.trim(),detail=$('teacherDetail').value.trim();if(!name){regMessage('お名前を入力してください。');return;}registration={name,detail,attendance,comment};}regDraft={action:regCategory==='alumni'?'submitRegistration':'submitTeacher',registration};const dl=$('regReviewFields');dl.replaceChildren();field(dl,'区分',regCategory==='alumni'?'卒業生':'先生');if(regCategory==='alumni'){field(dl,'クラス',registration.classNo+'組');field(dl,'卒業時氏名',registration.oldName);field(dl,'現在の氏名',registration.currentName||'変更なし');}else{field(dl,'氏名',registration.name);field(dl,'当時の担当等',registration.detail||'未入力');}field(dl,'参加希望',attendance);field(dl,'ご意見・ご要望',comment||'未入力');$('regEntry').hidden=true;$('regReview').hidden=false;regMessage('');$('live55RegistrationDialog').scrollTop=0;});
 $('regEdit').addEventListener('click',()=>{$('regReview').hidden=true;$('regEntry').hidden=false;regDraft=null;regMessage('');});
-$('regSubmit').addEventListener('click',async()=>{if(live48()){if(!regDraft||!auth.registrationEnabled||live48Busy)return;const data=regDraft;live48Busy=true;$('regSubmit').disabled=true;$('regEdit').disabled=true;try{const result=await live48Call(data.action,{registration:data.registration});clearReg();$('regEntry').hidden=true;$('regDone').hidden=false;await loadLive48Profile();$('registrationPanel').scrollIntoView({block:'start'});}catch(e){regMessage(live48Error(e));}finally{live48Busy=false;$('regSubmit').disabled=false;$('regEdit').disabled=false;}return;}if(!regDraft||!auth||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true)return;clearReg();$('regEntry').hidden=true;$('regDone').hidden=false;$('registrationPanel').scrollIntoView({block:'start'});});
-$('regAgain').addEventListener('click',()=>{if(live48()){$('registrationPanel').hidden=true;loadLive48Profile();}else clearReg();});$('regClose').addEventListener('click',()=>{clearReg();$('registrationPanel').hidden=true;window.scrollTo(0,0);});
+$('regSubmit').addEventListener('click',async()=>{
+ if(live48()){
+  if(!regDraft||!auth.registrationEnabled||live48Busy||live55RegUncertain)return;
+  const data=regDraft;live48Busy=true;for(const id of ['regSubmit','regEdit','regClose'])$(id).disabled=true;
+  try{
+   await live48Call(data.action,{registration:data.registration});
+   live55CloseRegistration(true);live55Toast('申請を受け付けました。');
+   await live55RefreshAfterWrite('申請を受け付けました。',{profile:true,admin:true});
+  }catch(e){live55RegUncertain=true;regMessage(live48Error(e)+'\n再送信の前に閉じて登録状況を確認してください。');}
+  finally{live48Busy=false;$('regSubmit').disabled=live55RegUncertain;$('regEdit').disabled=live55RegUncertain;$('regClose').disabled=false;}
+  return;
+ }
+ if(!regDraft||!auth||auth.role!=='admin'||auth.readOnly!==true||auth.adminToolsEnabled!==true)return;
+ clearReg();$('regEntry').hidden=true;$('regDone').hidden=false;$('live55RegistrationDialog').scrollTop=0;
+});
+$('regAgain').addEventListener('click',()=>{if(live48())live55CloseRegistration();else clearReg();});
+$('regClose').addEventListener('click',()=>live55CloseRegistration());
+$('live55RegistrationDialog').addEventListener('cancel',e=>{e.preventDefault();live55CloseRegistration();});
+
 
 
 // STEP38B: local-only preview; no network writes or storage.
@@ -1937,11 +2007,11 @@ async function live48Call(action,extra={}){
  return r;
 }
 function live48Init(){
- const owner=live48Owner();text('previewBadge',auth.ownerOnly?'オーナー限定・STEP50':'正式版');$('previewBadge').hidden=!owner;
+ const owner=live48Owner();text('previewBadge',auth.ownerOnly?'オーナー限定・STEP55':'正式版');$('previewBadge').hidden=!owner;
  text('role',owner?'最高管理者':auth.role==='organizer'?'幹事':'LINE認証済み');
  $('previewProfileNote').hidden=true;$('openFormalPreview').hidden=true;$('adminPanel').hidden=true;$('designPreview').hidden=true;
  for(const id of ['photoContestTile','lotteryTile','photo','lottery','lot43PublicPreview','photo44Public','album46Public','notice47Public'])$(id).hidden=true;
- $('live48Admin').hidden=!live48Admin();$('live48OpenSettings').hidden=!owner||!auth.settingsEnabled;$('live48OpenNotices').hidden=!owner||!auth.settingsEnabled;$('live48OpenRoles').hidden=!owner;$('live48OpenReceipt').hidden=!auth.receptionEnabled;$('live48TeacherPendingSection').hidden=!owner;
+ $('live48Admin').hidden=!live48Admin();$('live48OpenSettings').hidden=!owner||!auth.settingsEnabled;$('live48OpenNotices').hidden=!owner||!auth.settingsEnabled;$('live48OpenRoles').hidden=!owner;$('live48OpenReceipt').hidden=!auth.receptionEnabled;$('live48TeacherPendingSection').hidden=!owner;$('live55PracticeOpen').hidden=!owner||auth.rehearsalEnabled!==true;if($('live55PracticeOpen').hidden){$('live55PracticePanel').hidden=true;live55PracticeState=null;live55PracticeClearQR();}
  text('live48AdminNote',auth.ownerOnly?'オーナー限定：実データ接続中。一般公開は停止中です。':'実データの運営画面です。確定操作は本番に反映されます。');
  text('regPreview','本人情報・参加希望を登録します。承認後に登録状況を確認できます。');
  text('regSubmit','申請する');text('regDoneTitle','申請完了！');text('regDoneText','申請を受け付けました。マイページから承認状況を確認できます。');text('regAgain','登録状況へ');
@@ -1954,11 +2024,12 @@ function live48RenderHome(){
  if(eventData.state?.surveyOpen!==true&&eventData.state?.formalOpen!==true){text('greetingDetail','開催情報やお知らせをご確認ください。');}
  $('photoShare').hidden=!eventData.photoUrl;
 }
-async function live48RefreshEvent(){const a=await request('auth');if(a?.release!==48||a.patch!==50||!a.ok||a.readOnly!==false||!a.event?.ok){gate('認証または開催情報を再確認してください。',true);throw Error('公開状態を確認してください');}auth=a;eventData=a.event;renderEvent();live48Init();}
+async function live48RefreshEvent(){const a=await request('auth');if(a?.release!==48||a.patch!==55||!a.ok||a.readOnly!==false||!a.event?.ok){gate('認証または開催情報を再確認してください。',true);throw Error('公開状態を確認してください');}auth=a;eventData=a.event;renderEvent();live48Init();}
 function live48Fields(root,rows){const dl=document.createElement('dl');dl.className='kv';for(const [k,v] of rows)field(dl,k,String(v??'—'));root.replaceChildren(dl);}
 function live48ProfileInfo(r){return r?.registration||r?.profile||r;}
-async function loadLive48Profile(){
- if(!live48())return;if(live48ProfileTask)return live48ProfileTask;
+async function loadLive48Profile(force=false){
+ if(!live48())return false;
+ if(live48ProfileTask){if(force!==true)return live48ProfileTask;await live48ProfileTask;if(live48ProfileTask)return live48ProfileTask;}
  profileLoaded=true;
  live48ProfileTask=(async()=>{try{
    live48Profile=await live48Call('getRegistration');const r=live48Profile,p=live48ProfileInfo(r);
@@ -1966,13 +2037,30 @@ async function loadLive48Profile(){
    else{live48Fields($('profile'),[['区分',p.category==='teacher'?'先生':'卒業生'],['登録状況',p.status||'確認中'],...(p.classNo?[['クラス',p.classNo+'組']]:[]),['お名前',p.currentName||p.name||p.oldName||''],['参加希望',p.attendance||'未回答']]);}
    $('startRegistration').hidden=r.registered===true||auth.registrationEnabled!==true;
    $('live48Survey').hidden=!r.registered||auth.registrationEnabled!==true;
-   if(r.registered&&['参加希望','検討中','不参加希望'].includes(p.attendance))$('live48Attendance').value=p.attendance;
+   if(r.registered)live48Fields($('live55SurveyCurrent'),[['現在の回答',p.attendance||'未回答']]);
    $('live48Formal').hidden=!r.registered||p.status!=='承認済み'||auth.formalEnabled!==true;
-   if(!$('live48Formal').hidden)await loadLive48Formal();
- }catch(e){live48Profile=null;$('profile').replaceChildren(panel('登録状況を確認できませんでした。開き直してください。'));$('startRegistration').hidden=true;$('live48Survey').hidden=true;$('live48Formal').hidden=true;}
+   if(!$('live48Formal').hidden&&await loadLive48Formal()===false)return false;
+   return true;
+ }catch(e){live48Profile=null;$('profile').replaceChildren(panel('登録状況を確認できませんでした。開き直してください。'));$('startRegistration').hidden=true;$('live48Survey').hidden=true;$('live48Formal').hidden=true;return false;}
  finally{live48ProfileTask=null;}})();return live48ProfileTask;
 }
-$('live48SurveySave').addEventListener('click',async()=>{if(!live48()||!live48Profile?.registered||!auth.registrationEnabled||live48Busy)return;const a=$('live48Attendance').value;if(!window.confirm('参加希望を「'+a+'」に変更しますか？'))return;live48Busy=true;$('live48SurveySave').disabled=true;try{await live48Call('updateSurvey48',{attendance:a,confirmed:true});text('live48SurveyMsg','回答を保存しました。');await loadLive48Profile();}catch(e){text('live48SurveyMsg',live48Error(e));}finally{live48Busy=false;$('live48SurveySave').disabled=false;}});
+function live55SurveyModal(){
+ if(!live48()||!live48Profile?.registered||!auth.registrationEnabled||live48Busy||$('live48Dialog').open)return;
+ const current=live48ProfileInfo(live48Profile).attendance||'未回答';
+ const root=opsNode('div',undefined,'choices'),inputs=[];
+ for(const [value,label,cls] of [['参加希望','参加する予定','attend-yes'],['検討中','検討中','attend-maybe'],['不参加希望','参加しない予定','attend-no']]){
+  const row=opsNode('label',undefined,cls),input=document.createElement('input');input.type='radio';input.name='live55SurveyChoice';input.value=value;input.checked=current===value;
+  input.addEventListener('change',live48DialogUpdate);inputs.push(input);row.append(input,document.createTextNode(label));root.append(row);
+ }
+ const selected=()=>inputs.find(x=>x.checked)?.value;
+ live48OpenDialog('参加希望アンケート',[live48TextBlock('現在の回答：'+current+'\n正式な参加申込ではありません。'),root],{
+  label:'回答を保存する',agree:'選択した回答を確認しました',allowed:()=>!!selected()&&selected()!==current,commit:async()=>{
+   await live48Call('updateSurvey48',{attendance:selected(),confirmed:true});
+   return async()=>{text('live48SurveyMsg','回答を保存しました。');await live55RefreshAfterWrite('回答を保存しました。',{profile:true,admin:true});};
+  }
+ });
+}
+$('live48SurveySave').addEventListener('click',live55SurveyModal);
 function live48ClearQR(){const c=$('live48QRCanvas'),ctx=c.getContext('2d');ctx?.clearRect(0,0,c.width,c.height);c.hidden=true;$('live48TokenDetails').hidden=true;text('live48QRToken','');}
 function live48FormalButtons(){const b=!live48FormalData?.canApply||!$('live48FormalAgree').checked||live48Busy;$('live48AttendYes').disabled=b;$('live48AttendNo').disabled=b;}
 async function loadLive48Formal(){
@@ -1986,8 +2074,8 @@ async function loadLive48Formal(){
   $('live48Ticket').hidden=r.formalAttendance!=='参加'||!auth.receptionEnabled;
   $('live48CancelArea').hidden=r.formalAttendance!=='参加';$('live48Cancel').hidden=!r.canCancel;
   text('live48CancelHint',(r.policy?.cancelUntil?'自己キャンセル期限：'+r.policy.cancelUntil.replace('T',' ')+'（日本時間）\n':'')+(r.canCancel?'期限内・対象の入金状況の場合のみ手続きできます。':'変更については幹事へご連絡ください。'));
- }catch(e){$('live48FormalStatus').replaceChildren();text('live48FormalMessage',live48Error(e));}
- live48FormalButtons();
+ }catch(e){$('live48FormalStatus').replaceChildren();text('live48FormalMessage',live48Error(e));live48FormalButtons();return false;}
+ live48FormalButtons();return true;
 }
 $('live48FormalAgree').addEventListener('change',live48FormalButtons);$('live48RefreshFormal').addEventListener('click',loadLive48Formal);
 function live48TextBlock(msg){return opsNode('p',msg,'live48-notice');}
@@ -2002,39 +2090,42 @@ function live48OpenDialog(title,body,opts={}){
 function live48CloseDialog(){if(live48DialogBusy)return;live48DialogAction=null;live48DialogAllowed=null;if($('live48Dialog').open)$('live48Dialog').close();}
 $('live48DialogAgree').addEventListener('change',live48DialogUpdate);$('live48DialogClose').addEventListener('click',live48CloseDialog);
 $('live48Dialog').addEventListener('cancel',e=>{e.preventDefault();live48CloseDialog();});
-$('live48DialogCommit').addEventListener('click',async()=>{if(!live48()||live48DialogBusy||live48DialogFailed||!live48DialogAction||$('live48DialogCommit').disabled)return;live48DialogBusy=true;live48DialogUpdate();try{const next=await live48DialogAction();live48DialogBusy=false;live48CloseDialog();if(typeof next==='function')await next();}catch(e){live48DialogFailed=true;text('live48DialogMessage',live48Error(e)+'\n再操作の前に状況を確認してください。');}finally{live48DialogBusy=false;live48DialogUpdate();}});
+$('live48DialogCommit').addEventListener('click',async()=>{if(!live48()||live48DialogBusy||live48DialogFailed||!live48DialogAction||$('live48DialogCommit').disabled)return;live48DialogBusy=true;live48DialogUpdate();let next;try{next=await live48DialogAction();}catch(e){live48DialogFailed=true;text('live48DialogMessage',live48Error(e)+'\n再操作の前に状況を確認してください。');live48DialogBusy=false;live48DialogUpdate();return;}live48DialogBusy=false;live48CloseDialog();try{if(typeof next==='function')await next();}catch(e){live55Toast('保存済みですが最新情報の取得に失敗しました。画面を再確認してください。',true);}finally{live48DialogUpdate();}});
 function live48FormalIntent(choice){
  const r=live48FormalData;if(!live48()||!r?.canApply||!$('live48FormalAgree').checked||live48Busy)return;
  const version=r.policy.version;
- live48OpenDialog('正式参加申込の確認',[live48TextBlock('回答：'+choice+'\n正式な回答として保存します。')],{label:'回答を確定する',agree:'回答と参加条件を確認しました',commit:async()=>{await live48Call('submitFormal',{choice,policyVersion:version,confirmed:true});return async()=>{await loadLive48Profile();text('live48FormalMessage','正式回答を保存しました。');};}});
+ live48OpenDialog('正式参加申込の確認',[live48TextBlock('回答：'+choice+'\n正式な回答として保存します。')],{label:'回答を確定する',agree:'回答と参加条件を確認しました',commit:async()=>{await live48Call('submitFormal',{choice,policyVersion:version,confirmed:true});return async()=>{await live55RefreshAfterWrite('正式回答を保存しました。',{profile:true,admin:true});};}});
 }
 $('live48AttendYes').addEventListener('click',()=>live48FormalIntent('参加'));$('live48AttendNo').addEventListener('click',()=>live48FormalIntent('不参加'));
-$('live48Cancel').addEventListener('click',()=>{const r=live48FormalData;if(!live48()||!r?.canCancel)return;live48OpenDialog('参加キャンセルの最終確認',[live48TextBlock('まだキャンセルされていません。\n確定すると正式出欠が不参加になり、QRチケットは使用できなくなります。\n規約：\n'+(r.policy?.text||''))],{label:'参加を取り消す',agree:'参加を取り消すことを確認しました',commit:async()=>{await live48Call('cancelFormal',{policyVersion:r.policy.version,confirmed:true});return async()=>{await loadLive48Profile();text('live48FormalMessage','参加を取り消しました。');};}});});
-function live48DrawQR(token){
+$('live48Cancel').addEventListener('click',()=>{const r=live48FormalData;if(!live48()||!r?.canCancel)return;live48OpenDialog('参加キャンセルの最終確認',[live48TextBlock('まだキャンセルされていません。\n確定すると正式出欠が不参加になり、QRチケットは使用できなくなります。\n規約：\n'+(r.policy?.text||''))],{label:'参加を取り消す',agree:'参加を取り消すことを確認しました',commit:async()=>{await live48Call('cancelFormal',{policyVersion:r.policy.version,confirmed:true});return async()=>{await live55RefreshAfterWrite('参加を取り消しました。',{profile:true,admin:true});};}});});
+function live55DrawQRCanvas(token,canvas){
  const QR=live48QrModule('index'),level=live48QrModule('QRErrorCorrectLevel');
  const qr=new QR(-1,level.M);qr.addData(token);qr.make();
- const n=qr.getModuleCount(),scale=8,all=(n+8)*scale,canvas=$('live48QRCanvas');canvas.width=all;canvas.height=all;const c=canvas.getContext('2d');
+ const n=qr.getModuleCount(),scale=8,all=(n+8)*scale;canvas.width=all;canvas.height=all;const c=canvas.getContext('2d');
  c.fillStyle='#fff';c.fillRect(0,0,all,all);c.fillStyle='#000';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))c.fillRect((x+4)*scale,(y+4)*scale,scale,scale);
- canvas.hidden=false;text('live48QRToken',token);$('live48TokenDetails').hidden=false;
+ canvas.hidden=false;
 }
+function live48DrawQR(token){live55DrawQRCanvas(token,$('live48QRCanvas'));text('live48QRToken',token);$('live48TokenDetails').hidden=false;}
 $('live48GetQR').addEventListener('click',async()=>{if(!live48()||live48FormalData?.formalAttendance!=='参加')return;$('live48GetQR').disabled=true;try{const r=await live48Call('getOwnQR');if(!/^CR27\.[A-Za-z0-9_-]{43}$/.test(r.qrToken))throw Error('QRチケットを取得できません');live48DrawQR(r.qrToken);}catch(e){live48ClearQR();text('live48FormalMessage',live48Error(e));}finally{$('live48GetQR').disabled=false;}});
 // Administrator-only dashboard
 function live48Name(r){return r.name||r.currentName||r.oldName||'氏名未確認';}
 function live48Norm(s){return String(s||'').normalize('NFKC').replace(/\s/g,'');}
 function live48RosterRows(){return (live48Snapshot?.groups||[]).flatMap(g=>g.members).concat((live48Snapshot?.teachers||[]).map(r=>({...r,category:'teacher',lineStatus:'登録済',classNo:'teacher'})));}
 function live48Target(m){return m.category==='teacher'?{manual:true,category:'teacher',requestId:m.requestId}:{manual:true,category:'alumni',classNo:m.classNo,no:m.no};}
-let live50Page=0;
-async function live48LoadAdmin(){
- if(!live48Admin()||live48AdminBusy)return;live48AdminBusy=true;text('live48AdminMsg','名簿と申請をまとめて取得中…');
+let live50Page=0,live55AdminTask=null;
+async function live48LoadAdmin(force=false){
+ if(!live48Admin())return false;
+ if(live55AdminTask){if(force!==true)return live55AdminTask;await live55AdminTask;if(live55AdminTask)return live55AdminTask;}
+ live48AdminBusy=true;text('live48AdminMsg','名簿と申請をまとめて取得中…');
  for(const id of ['live48Reload','live48ReloadPending','live48ReceiptRefresh'])$(id).disabled=true;
- live48Snapshot=null;live50Page=0;live48RenderRoster();live48RenderPending();live48RenderManual();
- try{
+ live48Snapshot=null;live48RenderRoster();live48RenderPending();live48RenderManual();
+ live55AdminTask=(async()=>{try{
  const r=await live48Call('getDashboard50');
  if(r.patch!==50||!Array.isArray(r.groups)||r.total?.total!==227||!Array.isArray(r.pending)||!Array.isArray(r.teachers)||!Array.isArray(r.teacherPending))throw Error('名簿の構造を確認してください');
- live48Snapshot=r;
- live48RenderRoster();live48RenderPending();live48RenderManual();text('live48AdminMsg','取得完了：卒業生227人・先生'+r.teachers.length+'人 ／ '+new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}));
- }catch(e){live48Snapshot=null;live48RenderRoster();live48RenderPending();live48RenderManual();text('live48AdminMsg',live48Error(e));}
- finally{live48AdminBusy=false;for(const id of ['live48Reload','live48ReloadPending','live48ReceiptRefresh'])$(id).disabled=false;}
+ live48Snapshot=r;live48RenderRoster();live48RenderPending();live48RenderManual();text('live48AdminMsg','取得完了：卒業生227人・先生'+r.teachers.length+'人 ／ '+new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}));return true;
+ }catch(e){live48Snapshot=null;live48RenderRoster();live48RenderPending();live48RenderManual();text('live48AdminMsg',live48Error(e));return false;}
+ finally{live48AdminBusy=false;live55AdminTask=null;for(const id of ['live48Reload','live48ReloadPending','live48ReceiptRefresh'])$(id).disabled=false;}})();
+ return live55AdminTask;
 }
 function live48RenderRoster(){
  const rows=live48RosterRows(),root=$('live48RosterList');root.replaceChildren();
@@ -2058,7 +2149,7 @@ function live48Payment(m){
  const choices=document.createElement('select');for(const v of ['未確認','未入金','入金済','対象外','返金済']){const o=opsNode('option',v);o.value=v;choices.append(o);}choices.value=m.payment;
  const reason=document.createElement('textarea');reason.maxLength=300;reason.placeholder='確認した支払い・訂正理由を記載';
  choices.addEventListener('change',live48DialogUpdate);reason.addEventListener('input',live48DialogUpdate);
- live48OpenDialog('入金記録の変更',[live48TextBlock(live48Name(m)+'\n現在：'+m.payment+'\nここでは記録だけを変更します。送金や返金は行いません。'),opsNode('label','変更後の入金状況'),choices,opsNode('label','理由（必須）'),reason],{label:'記録を確定する',agree:'対象者・実際の入金状況・理由を確認しました',allowed:()=>choices.value!==m.payment&&!!reason.value.trim(),commit:async()=>{await live48Call('correctPayment',{...live48Target(m),expectedPayment:m.payment,nextPayment:choices.value,reason:reason.value.trim(),confirmed:true});return async()=>{await live48LoadAdmin();text('live48AdminMsg','入金記録を変更しました。');};}});
+ live48OpenDialog('入金記録の変更',[live48TextBlock(live48Name(m)+'\n現在：'+m.payment+'\nここでは記録だけを変更します。送金や返金は行いません。'),opsNode('label','変更後の入金状況'),choices,opsNode('label','理由（必須）'),reason],{label:'記録を確定する',agree:'対象者・実際の入金状況・理由を確認しました',allowed:()=>choices.value!==m.payment&&!!reason.value.trim(),commit:async()=>{await live48Call('correctPayment',{...live48Target(m),expectedPayment:m.payment,nextPayment:choices.value,reason:reason.value.trim(),confirmed:true});return async()=>{await live55RefreshAfterWrite('入金記録を変更しました。',{profile:true,admin:true,receipt:true});};}});
 }
 function live48RenderPending(){
  for(const id of ['live48PendingList','live48TeacherPendingList'])$(id).replaceChildren();
@@ -2087,7 +2178,7 @@ function live48Review(r,teacher,approve){
   if(teacher)await live48Call('reviewTeacher',{requestId:r.requestId,choice:approve?'approve':'reject',confirmed:true});
   else if(!approve)await live48Call('rejectRegistration',{requestId:r.requestId,confirmed:true});
   else{const m=candidates[Number(sel.value)],manual=r.status!=='承認待ち'||m.classNo!==r.classNo||live48Norm(m.oldName)!==live48Norm(r.oldName);await live48Call('approveRegistration',{requestId:r.requestId,classNo:m.classNo,no:m.no,manual,confirmed:true});}
-  return async()=>{await live48LoadAdmin();text('live48AdminMsg',approve?'承認しました。':'却下しました。');};
+  return async()=>{await live55RefreshAfterWrite(approve?'承認しました。':'却下しました。',{profile:true,admin:true});};
  }});
 }
 for(const id of ['live48Class','live48Search','live48Filter'])$(id).addEventListener(id==='live48Search'?'input':'change',()=>{live50Page=0;live48RenderRoster();});
@@ -2096,7 +2187,7 @@ $('live50Next').addEventListener('click',()=>{if(!$('live50Next').disabled){live
 $('live48Reload').addEventListener('click',live48LoadAdmin);$('live48ReloadPending').addEventListener('click',live48LoadAdmin);
 function live48RenderManual(){const select=$('live48Manual'),empty=opsNode('option','参加者を選択してください');empty.value='';select.replaceChildren(empty);const rows=live48RosterRows().filter(m=>m.lineStatus==='登録済'&&m.formalAttendance==='参加');for(const [i,m] of rows.entries()){const o=opsNode('option',(m.category==='teacher'?'先生':m.classNo+'組')+' ／ '+live48Name(m));o.value=String(i);select.append(o);}}
 function live48SelectedManual(){return live48RosterRows().filter(m=>m.lineStatus==='登録済'&&m.formalAttendance==='参加')[Number($('live48Manual').value)];}
-async function live48ReceiptSummary(){if(!live48Admin()||!auth.receptionEnabled)return;try{const r=await live48Call('getReceptionSummary50');$('live48ReceiptMetrics').replaceChildren(opsMetric('受付済み',r.checkedIn+' / '+r.attending+'人','実データ'),opsMetric('当日現金受領額',Number(r.cash).toLocaleString('ja-JP')+'円','受付履歴の集計'));}catch(e){$('live48ReceiptMetrics').replaceChildren();text('live48ReceiptMessage',live48Error(e));}}
+async function live48ReceiptSummary(){if(!live48Admin()||!auth.receptionEnabled)return;try{const r=await live48Call('getReceptionSummary50');$('live48ReceiptMetrics').replaceChildren(opsMetric('受付済み',r.checkedIn+' / '+r.attending+'人','実データ'),opsMetric('当日現金受領額',Number(r.cash).toLocaleString('ja-JP')+'円','受付履歴の集計'));return true;}catch(e){$('live48ReceiptMetrics').replaceChildren();text('live48ReceiptMessage',live48Error(e));return false;}}
 async function live48ReceiptLookup(payload){
  if(!live48Admin()||!auth.receptionEnabled||live48ScanBusy||$('live48Dialog').open)return;
  live48ScanBusy=true;$('live48Scan').disabled=true;try{
@@ -2105,7 +2196,7 @@ async function live48ReceiptLookup(payload){
   const dl=document.createElement('dl');dl.className='kv';for(const [k,v] of [['区分',r.classNo],['正式出欠','参加'],['参加費',Number.isFinite(r.fee)?r.fee.toLocaleString('ja-JP')+'円':'未確定'],['入金状況',r.payment],['受付状況',r.checkedIn?'受付済み':'未受付']])field(dl,k,v);body.push(dl);
   const can=!r.checkedIn&&(r.payment==='入金済'||r.payment==='対象外'&&r.fee===0||r.canReceiveCash&&Number.isFinite(r.fee)&&r.fee>0);
   let cashBox=null;if(can&&r.canReceiveCash){const label=opsNode('label','','check-agree');cashBox=document.createElement('input');cashBox.type='checkbox';cashBox.addEventListener('change',live48DialogUpdate);label.append(cashBox,opsNode('span',r.fee.toLocaleString('ja-JP')+'円の現金を受け取りました'));body.push(label);}
-  live48OpenDialog('受付照合',body,can?{label:r.canReceiveCash?'現金受領・受付を確定':'受付を確定する',agree:'本人・参加状況を確認しました',allowed:()=>!cashBox||cashBox.checked,commit:async()=>{await live48Call('confirmReception',{...payload,confirmed:true,expectedPayment:r.payment,cashReceived:!!cashBox,amount:cashBox?r.fee:0});return async()=>{$('live48Input').value='';$('live48Manual').value='';$('live48ReceiptMessage').dataset.ok='true';text('live48ReceiptMessage','✓ '+(r.currentName||r.oldName)+'：受付完了');await live48ReceiptSummary();$('live48Scan').focus({preventScroll:true});};}}:{});
+  live48OpenDialog('受付照合',body,can?{label:r.canReceiveCash?'現金受領・受付を確定':'受付を確定する',agree:'本人・参加状況を確認しました',allowed:()=>!cashBox||cashBox.checked,commit:async()=>{await live48Call('confirmReception',{...payload,confirmed:true,expectedPayment:r.payment,cashReceived:!!cashBox,amount:cashBox?r.fee:0});return async()=>{$('live48Input').value='';$('live48Manual').value='';$('live48ReceiptMessage').dataset.ok='true';text('live48ReceiptMessage','✓ '+(r.currentName||r.oldName)+'：受付完了');await live55RefreshAfterWrite('受付が完了しました。',{profile:true,admin:true,receipt:true});$('live48Scan').focus({preventScroll:true});};}}:{});
  }catch(e){live48OpenDialog('受付できません',[live48TextBlock(live48Error(e))]);}finally{live48ScanBusy=false;$('live48Scan').disabled=false;}
 }
 $('live48Scan').addEventListener('click',async()=>{if(!live48Admin()||live48ScanBusy||$('live48Dialog').open)return;live48ScanBusy=true;$('live48Scan').disabled=true;let result;try{if(typeof liff.scanCodeV2!=='function'||(typeof liff.isApiAvailable==='function'&&!liff.isApiAvailable('scanCodeV2')))throw Error();result=await liff.scanCodeV2();}catch{text('live48ReceiptMessage','カメラが利用できません。手動選択またはコード入力をお試しください。');}finally{live48ScanBusy=false;$('live48Scan').disabled=false;}if(typeof result?.value==='string'&&!$('live48ReceiptPanel').closest('[hidden]'))live48ReceiptLookup({manual:false,qrToken:result.value.trim()});});
@@ -2148,7 +2239,7 @@ $('live48SettingsForm').addEventListener('submit',async e=>{
  }
  if(!window.confirm('開催・募集・入金設定を実データに保存しますか？\nまだ一般公開スイッチは変更されません。'))return;
  live48SettingsBusy=true;$('live48SettingsSave').disabled=true;
- try{const r=await live48Call('saveSettingsBundle48',{config,revision:live48Settings.revision,confirmed:true});live48SettingsFill(r);text('live48SettingsMessage','設定を保存しました。');await live48RefreshEvent();}
+ try{const r=await live48Call('saveSettingsBundle48',{config,revision:live48Settings.revision,confirmed:true});live48SettingsFill(r);text('live48SettingsMessage','設定を保存しました。');try{await live48RefreshEvent();await live55RefreshAfterWrite('設定を保存しました。',{profile:true,admin:true});}catch(e){live55Toast('設定は保存済みですが、最新情報を取得できませんでした。',true);}}
  catch(e){text('live48SettingsMessage',live48Error(e));$('live48SettingsAgree').checked=false;}
  finally{live48SettingsBusy=false;}
 });
@@ -2164,7 +2255,7 @@ async function live48LoadNotices(){
    const card=opsCard(n.title,[n.published?'公開設定済み':'下書き',n.start||'開始指定なし',n.end||'終了指定なし',n.body]);
    const edit=opsNode('button','編集','secondary-btn'),del=opsNode('button','削除','secondary-btn');edit.type=del.type='button';
    edit.addEventListener('click',()=>{live48NoticeFill(n);$('live48NoticeForm').scrollIntoView({block:'start'});});
-   del.addEventListener('click',()=>live48OpenDialog('お知らせを削除',[live48TextBlock(n.title)],{label:'削除する',agree:'削除対象を確認しました',commit:async()=>{await live48Call('deleteNotice',{noticeId:n.id,confirmed:true});return async()=>{live48NoticeFill();await live48LoadNotices();await live48RefreshEvent();};}}));
+   del.addEventListener('click',()=>live48OpenDialog('お知らせを削除',[live48TextBlock(n.title)],{label:'削除する',agree:'削除対象を確認しました',commit:async()=>{await live48Call('deleteNotice',{noticeId:n.id,confirmed:true});return async()=>{live48NoticeFill();await live48LoadNotices();await live48RefreshEvent();live55Toast('お知らせを削除しました。');};}}));
    card.append(edit,del);root.append(card);
   }
   if(!rows.length)opsEmpty(root,'お知らせはまだありません。');
@@ -2177,7 +2268,7 @@ $('live48NoticeForm').addEventListener('submit',async e=>{
  if(notice.end&&!notice.start){text('live48NoticeMessage','終了日時を指定する場合は開始日時も入力してください。');return;}
  if(!window.confirm('お知らせを保存しますか？ LINEメッセージは送信しません。'))return;
  live48NoticeBusy=true;$('live48NoticeSave').disabled=true;
- try{await live48Call('saveNotice',{notice});live48NoticeFill();await live48LoadNotices();await live48RefreshEvent();text('live48NoticeMessage','保存しました。');}
+ try{await live48Call('saveNotice',{notice});live48NoticeFill();text('live48NoticeMessage','保存しました。');try{await live48LoadNotices();await live48RefreshEvent();live55Toast('お知らせを保存しました。');}catch(e){live55Toast('お知らせは保存済みですが、最新情報を取得できませんでした。',true);}}
  catch(e){text('live48NoticeMessage',live48Error(e));}
  finally{live48NoticeBusy=false;$('live48NoticeSave').disabled=false;}
 });
@@ -2192,7 +2283,7 @@ async function live48LoadRoles(){
    const card=opsCard(name,[c.classNo+'組 ／ '+c.no,c.role==='admin'?'最高管理者':c.role==='organizer'?'幹事':'一般参加者']);
    if(c.role!=='admin'){
     const enabled=c.role!=='organizer',b=opsNode('button',enabled?'幹事に任命':'幹事権限を解除','secondary-btn');b.type='button';b.disabled=enabled&&r.organizerCount>=r.organizerLimit;
-    b.addEventListener('click',()=>live48OpenDialog('幹事権限の確認',[live48TextBlock(name+'\n'+(enabled?'幹事に任命する':'幹事権限を解除する'))],{label:enabled?'任命する':'解除する',agree:'対象者と権限を確認しました',commit:async()=>{await live48Call('setOrganizer',{requestId:c.requestId,enabled});return live48LoadRoles;}}));card.append(b);
+    b.addEventListener('click',()=>live48OpenDialog('幹事権限の確認',[live48TextBlock(name+'\n'+(enabled?'幹事に任命する':'幹事権限を解除する'))],{label:enabled?'任命する':'解除する',agree:'対象者と権限を確認しました',commit:async()=>{await live48Call('setOrganizer',{requestId:c.requestId,enabled});return async()=>{await live48LoadRoles();await live55RefreshAfterWrite('幹事権限を更新しました。',{admin:true});};}}));card.append(b);
    }root.append(card);
   }
   if(!r.candidates.length)opsEmpty(root,'承認済みの卒業生がまだいません。');
@@ -2203,6 +2294,7 @@ $('live48RoleRefresh').addEventListener('click',live48LoadRoles);
 for(const button of document.querySelectorAll('[data-live48]')){
  button.addEventListener('click',async()=>{
   if(!live48Admin())return;const id=button.dataset.live48;
+  if(id==='live55PracticePanel'&&(!live48Owner()||auth.rehearsalEnabled!==true))return;
   if((id==='live48SettingsPanel'||id==='live48NoticePanel')&&!live48CanSettings()||id==='live48RolesPanel'&&!live48Owner()||id==='live48ReceiptPanel'&&!auth.receptionEnabled)return;
   for(const b of document.querySelectorAll('[data-live48]'))$(b.dataset.live48).hidden=b.dataset.live48!==id;
   $(id).scrollIntoView({block:'start'});
@@ -2210,8 +2302,98 @@ for(const button of document.querySelectorAll('[data-live48]')){
   else if(id==='live48SettingsPanel')await live48LoadSettings();
   else if(id==='live48NoticePanel')await live48LoadNotices();
   else if(id==='live48RolesPanel')await live48LoadRoles();
+  else if(id==='live55PracticePanel')live55PracticeRender();
  });
 }
+
+let live55ToastTimer=null;
+function live55Toast(msg,warn=false){
+ const el=$('live55Toast');el.textContent=msg;el.dataset.warn=String(warn);el.hidden=false;clearTimeout(live55ToastTimer);live55ToastTimer=setTimeout(()=>{el.hidden=true;},6000);
+}
+async function live55RefreshAfterWrite(msg,{profile=false,admin=false,receipt=false}={}){
+ live55Toast(msg+' 最新情報を更新中…');
+ const jobs=[];
+ if(profile)jobs.push(loadLive48Profile(true));
+ if(admin&&live48Admin()&&(live48Snapshot||live55AdminTask||['live48RosterPanel','live48PendingPanel','live48ReceiptPanel'].some(id=>!$(id).hidden)))jobs.push(live48LoadAdmin(true));
+ if(receipt&&live48Admin()&&!$('live48ReceiptPanel').hidden)jobs.push(live48ReceiptSummary());
+ const results=await Promise.allSettled(jobs),ok=results.every(x=>x.status==='fulfilled'&&x.value!==false);
+ live55Toast(ok?msg:msg+'（保存済み。最新情報の取得に失敗しました。画面を再確認してください）',!ok);return ok;
+}
+let live55PracticeState=null,live55PracticeBusy=false;
+function live55CanPractice(){return live48Owner()&&auth.ownerOnly===true&&auth.rehearsalEnabled===true;}
+function live55PracticeClearQR(){
+ $('live55PracticeCanvas').hidden=true;$('live55PracticeTokenBox').hidden=true;text('live55PracticeToken','');$('live55PracticeInput').value='';
+}
+function live55PracticeRender(){
+ const s=live55CanPractice()?live55PracticeState:null,b=live55PracticeBusy;
+ $('live55PracticeActive').hidden=!s;$('live55PracticeStart').disabled=b||!live55CanPractice();$('live55PracticeCategory').disabled=b;
+ if(!s){live55PracticeClearQR();return;}
+ live48Fields($('live55PracticeStatus'),[['練習対象',s.category==='alumni'?'卒業生':'先生'],['正式出欠',s.formalAttendance],['入金状況',s.payment],['練習参加費',s.fee.toLocaleString('ja-JP')+'円'],['受付状況',s.checkedIn?'受付済み':'未受付'],['現金集計（練習）',s.cash.toLocaleString('ja-JP')+'円'],['受付件数（練習）',s.receiptCount+'件']]);
+ text('live55PracticePolicy',s.policy?.text||'');
+ $('live55PracticeYes').disabled=b||!s.canApply||s.formalAttendance==='参加';$('live55PracticeNo').disabled=b||!s.canApply||s.formalAttendance==='不参加';
+ $('live55PracticeCancel').hidden=!s.canCancel;$('live55PracticeCancel').disabled=b;
+ $('live55PracticePaid').hidden=s.formalAttendance!=='参加'||s.payment!=='未入金'||s.fee===0||s.checkedIn;$('live55PracticePaid').disabled=b;
+ $('live55PracticeTicket').hidden=s.formalAttendance!=='参加';$('live55PracticeReception').hidden=s.formalAttendance!=='参加';
+ if(s.formalAttendance!=='参加')live55PracticeClearQR();
+ for(const id of ['live55PracticeQR','live55PracticeScan','live55PracticeManual','live55PracticeLookup','live55PracticeEnd'])$(id).disabled=b;
+}
+async function live55PracticeCall(operation,extra={}){
+ if(!live55CanPractice())throw Error('オーナー限定・非公開時のみ練習できます');
+ const r=await live48Call('rehearsal55',{operation,...(live55PracticeState?{session:live55PracticeState.session}:{}),...extra});
+ if(r.practice!==true)throw Error('練習データを確認できません');return r;
+}
+async function live55PracticeRun(op,extra={},msg='練習データを更新しました。'){
+ if(live55PracticeBusy||!live55CanPractice()||$('live48Dialog').open)return;
+ live55PracticeBusy=true;live55PracticeRender();text('live55PracticeMessage','練習データを取得中…');
+ try{
+  if(op==='start'||op==='end')live55PracticeClearQR();
+  if(op==='start'&&live55PracticeState){try{await live55PracticeCall('end');}catch(e){}live55PracticeState=null;}
+  const r=await live55PracticeCall(op,extra);live55PracticeState=op==='end'?null:r;
+  if(op==='getQR'){if(!/^DEMO55\.[A-Za-z0-9_-]{43}$/.test(r.qrToken))throw Error('練習QRではありません');live55DrawQRCanvas(r.qrToken,$('live55PracticeCanvas'));text('live55PracticeToken',r.qrToken);$('live55PracticeTokenBox').hidden=false;}
+  text('live55PracticeMessage',msg);
+ }catch(e){text('live55PracticeMessage',live48Error(e));}
+ finally{live55PracticeBusy=false;live55PracticeRender();}
+}
+function live55PracticeIntent(op,extra,title,message,label){
+ if(!live55CanPractice()||!live55PracticeState||live55PracticeBusy)return;
+ live48OpenDialog(title,[live48TextBlock('【練習専用】本番には反映されません。\n'+message)],{
+  label,agree:'練習内容を確認しました',commit:async()=>{
+   const r=await live55PracticeCall(op,{...extra,confirmed:true,policyVersion:'DEMO55'});
+   return ()=>{live55PracticeState=r;live55PracticeRender();text('live55PracticeMessage','練習データを更新しました。');live55Toast('練習データを更新しました。');};
+ }});
+}
+async function live55PracticeLookup(payload){
+ if(!live55CanPractice()||!live55PracticeState||live55PracticeBusy||$('live48Dialog').open)return;
+ live55PracticeBusy=true;live55PracticeRender();
+ try{
+ const r=await live55PracticeCall('scanReception',payload),body=[opsNode('div',r.checkedIn?'受付済み・再受付不要':r.canReceiveCash?'現金受領が必要':'受付可能','qr41state'),opsNode('h2',r.currentName||r.oldName||'架空の参加者'),live48TextBlock('練習専用・本番への反映なし')];
+ const dl=document.createElement('dl');dl.className='kv';for(const [k,v] of [['区分',r.classNo],['参加費',r.fee.toLocaleString('ja-JP')+'円'],['入金状況',r.payment],['受付状況',r.checkedIn?'受付済み':'未受付']])field(dl,k,v);body.push(dl);
+ const can=!r.checkedIn&&(r.payment==='入金済'||r.payment==='対象外'&&r.fee===0||r.canReceiveCash&&r.fee>0);
+ let cashBox=null;if(can&&r.canReceiveCash){const label=opsNode('label','','check-agree');cashBox=document.createElement('input');cashBox.type='checkbox';cashBox.addEventListener('change',live48DialogUpdate);label.append(cashBox,opsNode('span','練習として '+r.fee.toLocaleString('ja-JP')+'円を受領しました'));body.push(label);}
+ live48OpenDialog('練習：受付照合',body,can?{label:r.canReceiveCash?'現金受領・受付を確定':'受付を確定する',agree:'架空の本人・参加状況を確認しました',allowed:()=>!cashBox||cashBox.checked,commit:async()=>{
+ const result=await live55PracticeCall('confirmReception',{...payload,confirmed:true,expectedPayment:r.payment,cashReceived:!!cashBox,amount:cashBox?r.fee:0});
+ return ()=>{live55PracticeState=result;$('live55PracticeInput').value='';live55PracticeRender();text('live55PracticeMessage','練習の受付が完了しました。');live55Toast('練習の受付が完了しました。');};
+ }}:{});
+ }catch(e){live48OpenDialog('練習：受付できません',[live48TextBlock(live48Error(e))]);}
+ finally{live55PracticeBusy=false;live55PracticeRender();}
+}
+$('live55PracticeStart').addEventListener('click',()=>{if(live55PracticeState&&!window.confirm('現在の練習を終了し、新しい練習を始めますか？'))return;return live55PracticeRun('start',{category:$('live55PracticeCategory').value},'練習を開始しました。');});
+$('live55PracticeEnd').addEventListener('click',()=>live55PracticeRun('end',{},'練習を終了しました。'));
+$('live55PracticeYes').addEventListener('click',()=>live55PracticeIntent('submitFormal',{choice:'参加'},'練習：正式参加申込','回答：参加\n'+(live55PracticeState?.policy?.text||''),'回答を確定する'));
+$('live55PracticeNo').addEventListener('click',()=>live55PracticeIntent('submitFormal',{choice:'不参加'},'練習：正式不参加','回答：不参加\n'+(live55PracticeState?.policy?.text||''),'回答を確定する'));
+$('live55PracticeCancel').addEventListener('click',()=>live55PracticeIntent('cancelFormal',{},'練習：キャンセルの最終確認','参加を取り消します。練習QRは無効になります。','参加を取り消す'));
+$('live55PracticePaid').addEventListener('click',()=>live55PracticeIntent('correctPayment',{expectedPayment:'未入金',nextPayment:'入金済',reason:'架空の事前入金'},'練習：事前入金の記録','練習の入金状態を入金済みに変更します。','入金を記録する'));
+$('live55PracticeQR').addEventListener('click',()=>live55PracticeRun('getQR',{},'練習専用QRを表示しました。'));
+$('live55PracticeManual').addEventListener('click',()=>live55PracticeLookup({manual:true}));
+$('live55PracticeLookup').addEventListener('click',()=>{const token=$('live55PracticeInput').value.trim();if(/^DEMO55\.[A-Za-z0-9_-]{43}$/.test(token))return live55PracticeLookup({manual:false,qrToken:token});else live48OpenDialog('練習：無効なコード',[live48TextBlock('DEMO55.で始まる練習専用QRを確認してください。')]);});
+$('live55PracticeScan').addEventListener('click',async()=>{
+ if(!live55CanPractice()||live55PracticeBusy||$('live48Dialog').open)return;
+ live55PracticeBusy=true;live55PracticeRender();let r;
+ try{if(typeof liff.scanCodeV2!=='function'||(typeof liff.isApiAvailable==='function'&&!liff.isApiAvailable('scanCodeV2')))throw Error();r=await liff.scanCodeV2();}
+ catch(e){text('live55PracticeMessage','カメラが利用できません。架空の参加者を照合するかコードを入力してください。');}
+ finally{live55PracticeBusy=false;live55PracticeRender();}
+ if(r?.value){if(/^DEMO55\.[A-Za-z0-9_-]{43}$/.test(r.value))await live55PracticeLookup({manual:false,qrToken:r.value});else live48OpenDialog('練習：無効なコード',[live48TextBlock('本番QRは使用できません。')]);}
+});
 
 (async()=>{try{
  await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}
@@ -2219,10 +2401,10 @@ for(const button of document.querySelectorAll('[data-live48]')){
  if(!auth?.ok){gate('認証・通信を確認できませんでした。少し待って再試行してください。',true);return;}
  const preview=auth.role==='admin'&&auth.readOnly===true&&auth.adminToolsEnabled===true&&auth.registrationEnabled===false;
  if(!preview&&!live48()){gate('現在準備中です。公開までお待ちください。',true);return;}
- if(auth.patch!==50){gate('STEP50のAPI更新を確認してください。',true);return;}
+ if(auth.patch!==55){gate('STEP55のAPI更新を確認してください。',true);return;}
  eventData=auth.event;if(!eventData?.ok||eventData.date!=='2027-12-30'){gate('開催情報を取得できません。再度お試しください。',true);return;}
  renderEvent();
- if(live48()){live48Init();}else{text('previewBadge',auth.release===48?'STEP50 API確認済み':'管理者プレビュー');$('designPreview').hidden=false;$('adminPanel').hidden=false;$('lot43PublicPreview').hidden=false;$('photo44Public').hidden=false;$('album46Public').hidden=false;$('notice47Public').hidden=false;text('role','最高管理者');$('survey').disabled=false;text('survey','参加希望アンケートを試す　›');$('startRegistration').hidden=false;$('openFormalPreview').hidden=false;}
+ if(live48()){live48Init();}else{text('previewBadge',auth.release===48?'STEP55 API確認済み':'管理者プレビュー');$('designPreview').hidden=false;$('adminPanel').hidden=false;$('lot43PublicPreview').hidden=false;$('photo44Public').hidden=false;$('album46Public').hidden=false;$('notice47Public').hidden=false;text('role','最高管理者');$('survey').disabled=false;text('survey','参加希望アンケートを試す　›');$('startRegistration').hidden=false;$('openFormalPreview').hidden=false;}
  $('gate').hidden=true;$('app').hidden=false;
  }catch{gate('LINE認証または通信に失敗しました。LINEから開き直してください。',true)}})();
 </script></body></html>
