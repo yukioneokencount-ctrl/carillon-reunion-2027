@@ -163,6 +163,13 @@ body:has(.live48-dialog[open]){overflow:hidden}
  #mypage .section > .panel.settings40,#mypage .section > .panel{padding:15px}
  #mypage .kv{grid-template-columns:minmax(80px,34%) minmax(0,1fr)}
 }
+
+/* STEP67: Quiet blue surfaces identify operator-only areas. */
+#live48Admin,#adminPanel{background:#edf5f8;border-color:#c2d7e1}
+#live48Admin > .live48-panel:not(.live55-practice){background:#f8fbfc;border-color:#c9dce5}
+#live48Admin > .live48-panel:not(.live55-practice) .setting-block,
+#adminPanel .setting-block{background:#f1f7f9;border-color:#cddfe7}
+#designPreview{background:#edf5f8;border-color:#b8cedb}
 </style></head><body>
 <div id="gate" class="gate"><div><strong>WE ARE THE 26TH GENERATION.</strong><h1>CARILLON<br>REUNION 2027</h1><p id="gateMessage" role="status">LINEアカウントを確認しています…</p><button id="retry" class="primary" hidden>もう一度確認する</button><details id="live60PilotGate" hidden><summary>限定テスト招待コードをお持ちの方</summary><label for="live60InviteInput">招待コード</label><input id="live60InviteInput" maxlength="32" autocomplete="off" autocapitalize="characters"><button id="live60InviteSubmit" class="secondary-btn" type="button">限定テストを開始</button><p id="live60InviteMessage" role="status"></p></details></div></div>
 <div id="app" class="app" hidden><header class="top"><span>CARILLON REUNION 2027</span><span id="previewBadge" class="preview">管理者プレビュー</span></header><div id="connection" class="status" role="status" hidden></div><div id="draft40Banner" class="draft40banner" hidden>管理者専用：設定の表示プレビュー中（未公開・未保存） <button type="button" id="draft40Exit" class="secondary-btn">実データの表示に戻す</button></div>
